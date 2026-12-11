@@ -1,0 +1,28 @@
+model,vs,comparison,diff,lo,hi,verdict
+m1_binoculars,m0_tfidf_logreg,Test A → Test B,0.3603504770969801,0.3372243445828506,0.38354509623229366,supported
+m1_binoculars,m0_tfidf_logreg,Test A on-topic → Test B,0.3862381414227032,0.3597517696175914,0.4119556923208581,supported
+m1_binoculars,m0_tfidf_logreg,Test A prompt-balanced → Test B prompt-balanced,0.4382233243708892,0.40383110947022177,0.472510318967996,supported
+m1_binoculars,m0_style_hgb,Test A → Test B,0.3670956795232577,0.3400212018469033,0.3928261049495116,supported
+m1_binoculars,m0_style_hgb,Test A on-topic → Test B,0.40158603377453217,0.3703175429516854,0.43352304679859166,supported
+m1_binoculars,m0_style_hgb,Test A prompt-balanced → Test B prompt-balanced,0.4237285007913797,0.38005078076832294,0.4667265657460113,supported
+m1_binoculars,m0_tfidf_style_logreg,Test A → Test B,0.17699145127344096,0.15557124899496308,0.19869833851124458,supported
+m1_binoculars,m0_tfidf_style_logreg,Test A on-topic → Test B,0.2052919410575732,0.17989971148203693,0.23098504128088942,supported
+m1_binoculars,m0_tfidf_style_logreg,Test A prompt-balanced → Test B prompt-balanced,0.2563683151897207,0.22261637007621465,0.28945866119968017,supported
+m1_binoculars,m3_text,Test A → Test B,-0.04427212657948476,-0.0635683506455885,-0.024582934274520882,contradicted
+m1_binoculars,m3_text,Test A on-topic → Test B,-0.015313593488513577,-0.03883189957292833,0.007884069162808835,not supported
+m1_binoculars,m3_text,Test A prompt-balanced → Test B prompt-balanced,0.037038159122461556,0.0076072025965894215,0.0661937327850918,supported
+m3_fusion,m0_tfidf_logreg,Test A → Test B,0.411000154696873,0.39306228864662895,0.42850311130390734,supported
+m3_fusion,m0_tfidf_logreg,Test A on-topic → Test B,0.4079292859316249,0.38954350759872636,0.4255770529058268,supported
+m3_fusion,m0_tfidf_logreg,Test A prompt-balanced → Test B prompt-balanced,0.407546095476931,0.38978222947766067,0.42487984602695344,supported
+m3_fusion,m0_style_hgb,Test A → Test B,0.41774535712315064,0.3959806525449113,0.4390026073074073,supported
+m3_fusion,m0_style_hgb,Test A on-topic → Test B,0.4232771782834539,0.4009554440785898,0.4463662476771858,supported
+m3_fusion,m0_style_hgb,Test A prompt-balanced → Test B prompt-balanced,0.3930512718974215,0.36483664322125553,0.42019493838473954,supported
+m3_fusion,m0_tfidf_style_logreg,Test A → Test B,0.22764112887333388,0.21295750122180968,0.2424751056274189,supported
+m3_fusion,m0_tfidf_style_logreg,Test A on-topic → Test B,0.22698308556649494,0.21151470572254472,0.2422397718072853,supported
+m3_fusion,m0_tfidf_style_logreg,Test A prompt-balanced → Test B prompt-balanced,0.2256910862957625,0.2109733957609742,0.23983303238955053,supported
+m3_fusion,m3_text,Test A → Test B,0.0063775510204081565,0.004145408163265252,0.00882227891156451,supported
+m3_fusion,m3_text,Test A on-topic → Test B,0.0063775510204081565,0.004145408163265252,0.00882227891156451,supported
+m3_fusion,m3_text,Test A prompt-balanced → Test B prompt-balanced,0.00636093022850337,0.004136709719503864,0.008696587075083834,supported
+m3_fusion_knn,m3_text_knn,Test A → Test B,0.0037202380952381375,0.0014880952380953438,0.006058673469387823,supported
+m3_fusion_knn,m3_text_knn,Test A on-topic → Test B,0.0037202380952381375,0.0014880952380953438,0.006058673469387823,supported
+m3_fusion_knn,m3_text_knn,Test A prompt-balanced → Test B prompt-balanced,0.003712384746243025,0.0015868224845956235,0.005842561424374457,supported

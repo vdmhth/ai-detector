@@ -56,14 +56,19 @@ def test_eda_features():
     assert f["sent_len_mean"] == pytest.approx(11 / 3)
 
 
-def test_run_s1_lets_the_model_select_on_val_before_scoring():
+def test_run_s1_lets_the_model_select_on_val_before_scoring(tmp_path):
     class Selecting(KeywordModel):
         def select(self, val):
             self.selected_on = sorted(val["id"])
 
         def score(self, texts):
             assert hasattr(self, "selected_on"), "select must run before scoring"
+            assert self.saved == tmp_path / "S1" / self.name
             return super().score(texts)
+
+        def save(self, path):
+            assert self.selected_on == ["h1", "v1"]
+            self.saved = path
 
     rows = [("train", "daigt", "t1", "ai"), ("train", "daigt", "t2", "human"), ("val", "human", "h1", "human"),
             ("val", "daigt", "v1", "ai"), ("test_A", "human", "h2", "human"), ("test_A", "daigt", "a1", "ai"),
@@ -72,5 +77,21 @@ def test_run_s1_lets_the_model_select_on_val_before_scoring():
                                  "family": lab} for p, t, i, lab in rows])
     texts = {(t, i): "robot" if lab == "ai" else "kid" for _, t, i, lab in rows}
     model = Selecting()
+    model.checkpoint_dir = tmp_path
     run_s1(model, assignments, texts, typo_rate=None)
     assert model.selected_on == ["h1", "v1"]
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), -float("inf")])
+def test_metrics_reject_nonfinite_scores_and_thresholds(bad):
+    from src.evaluation.metrics import tpr_ci
+    with pytest.raises(ValueError, match="scores contain"):
+        threshold_at_fpr([0.1, bad])
+    with pytest.raises(ValueError, match="scores contain"):
+        evaluate([0, 1], [0.1, bad], 0.5)
+    with pytest.raises(ValueError, match="threshold must be finite"):
+        evaluate([0, 1], [0.1, 0.9], bad)
+    with pytest.raises(ValueError, match="scores contain"):
+        tpr_ci([0.9, bad], 0.5)
+    with pytest.raises(ValueError, match="threshold must be finite"):
+        tpr_ci([0.9], bad)

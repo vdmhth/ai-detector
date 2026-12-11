@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "kind": "m0",
+  "name": "m0_tfidf_logreg_s2",
+  "pair": "olmo2_1b"
+}

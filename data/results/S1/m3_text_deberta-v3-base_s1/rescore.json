@@ -1,0 +1,390 @@
+{
+  "precision": "fp32",
+  "before": {
+    "inference_precision": "bf16",
+    "k": 20,
+    "calibration": {
+      "softmax": 0.3182732164859772,
+      "target_fpr": 0.01,
+      "knn": 0.08059637993574142
+    }
+  },
+  "k": 20,
+  "calibration": {
+    "softmax": 0.31402820348739624,
+    "target_fpr": 0.01,
+    "knn": 0.08059235662221909
+  },
+  "max_abs_score_change": {
+    "softmax": 0.07141247391700745,
+    "knn": 0.08058816939592361
+  },
+  "results": {
+    "softmax": [
+      {
+        "part": "val",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9999308613364233,
+        "tpr": 0.9982618771726536,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "val",
+        "family": "daigt_ai",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9999308613364233,
+        "tpr": 0.9982618771726536,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_A",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9997952877558904,
+        "tpr": 0.9976825028968713,
+        "fpr": 0.006
+      },
+      {
+        "part": "test_A",
+        "family": "daigt_ai",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9997952877558904,
+        "tpr": 0.9976825028968713,
+        "fpr": 0.006
+      },
+      {
+        "part": "test_B",
+        "family": "all",
+        "n_ai": 3136,
+        "n_human": 1500,
+        "auroc": 0.9991785714285714,
+        "tpr": 0.9878826530612245,
+        "fpr": 0.006
+      },
+      {
+        "part": "test_B",
+        "family": "deepseek_flash",
+        "n_ai": 149,
+        "n_human": 1500,
+        "auroc": 0.9991185682326622,
+        "tpr": 0.9530201342281879,
+        "fpr": 0.006
+      },
+      {
+        "part": "test_B",
+        "family": "gemma4_e4b",
+        "n_ai": 600,
+        "n_human": 1500,
+        "auroc": 0.9997944444444445,
+        "tpr": 0.9933333333333333,
+        "fpr": 0.006
+      },
+      {
+        "part": "test_B",
+        "family": "gpt_oss_20b",
+        "n_ai": 597,
+        "n_human": 1500,
+        "auroc": 0.9999486320491345,
+        "tpr": 1.0,
+        "fpr": 0.006
+      },
+      {
+        "part": "test_B",
+        "family": "llama_8b",
+        "n_ai": 600,
+        "n_human": 1500,
+        "auroc": 0.9979377777777777,
+        "tpr": 0.99,
+        "fpr": 0.006
+      },
+      {
+        "part": "test_B",
+        "family": "mistral_8b",
+        "n_ai": 593,
+        "n_human": 1500,
+        "auroc": 0.9985756042720629,
+        "tpr": 0.9763912310286678,
+        "fpr": 0.006
+      },
+      {
+        "part": "test_B",
+        "family": "qwen_9b",
+        "n_ai": 597,
+        "n_human": 1500,
+        "auroc": 0.9996504745951982,
+        "tpr": 0.9882747068676717,
+        "fpr": 0.006
+      },
+      {
+        "part": "test_A_typos",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.999786404016995,
+        "tpr": 0.9976825028968713,
+        "fpr": 0.002
+      },
+      {
+        "part": "test_A_typos",
+        "family": "daigt_ai",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.999786404016995,
+        "tpr": 0.9976825028968713,
+        "fpr": 0.002
+      },
+      {
+        "part": "test_B_typos",
+        "family": "all",
+        "n_ai": 3136,
+        "n_human": 1500,
+        "auroc": 0.9990378401360545,
+        "tpr": 0.9748086734693877,
+        "fpr": 0.002
+      },
+      {
+        "part": "test_B_typos",
+        "family": "deepseek_flash",
+        "n_ai": 149,
+        "n_human": 1500,
+        "auroc": 0.9983668903803132,
+        "tpr": 0.8859060402684564,
+        "fpr": 0.002
+      },
+      {
+        "part": "test_B_typos",
+        "family": "gemma4_e4b",
+        "n_ai": 600,
+        "n_human": 1500,
+        "auroc": 0.9997588888888889,
+        "tpr": 0.9883333333333333,
+        "fpr": 0.002
+      },
+      {
+        "part": "test_B_typos",
+        "family": "gpt_oss_20b",
+        "n_ai": 597,
+        "n_human": 1500,
+        "auroc": 0.9998336125069793,
+        "tpr": 0.9865996649916248,
+        "fpr": 0.002
+      },
+      {
+        "part": "test_B_typos",
+        "family": "llama_8b",
+        "n_ai": 600,
+        "n_human": 1500,
+        "auroc": 0.9981011111111111,
+        "tpr": 0.9883333333333333,
+        "fpr": 0.002
+      },
+      {
+        "part": "test_B_typos",
+        "family": "mistral_8b",
+        "n_ai": 593,
+        "n_human": 1500,
+        "auroc": 0.9983766160764475,
+        "tpr": 0.9713322091062394,
+        "fpr": 0.002
+      },
+      {
+        "part": "test_B_typos",
+        "family": "qwen_9b",
+        "n_ai": 597,
+        "n_human": 1500,
+        "auroc": 0.999283082077052,
+        "tpr": 0.9614740368509213,
+        "fpr": 0.002
+      }
+    ],
+    "knn": [
+      {
+        "part": "val",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9996855928930088,
+        "tpr": 0.9988412514484357,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "val",
+        "family": "daigt_ai",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9996855928930088,
+        "tpr": 0.9988412514484357,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_A",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.998821166473542,
+        "tpr": 0.9976825028968713,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_A",
+        "family": "daigt_ai",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.998821166473542,
+        "tpr": 0.9976825028968713,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_B",
+        "family": "all",
+        "n_ai": 3136,
+        "n_human": 1500,
+        "auroc": 0.9937721088435375,
+        "tpr": 0.9869260204081632,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_B",
+        "family": "deepseek_flash",
+        "n_ai": 149,
+        "n_human": 1500,
+        "auroc": 0.975758389261745,
+        "tpr": 0.9463087248322147,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_B",
+        "family": "gemma4_e4b",
+        "n_ai": 600,
+        "n_human": 1500,
+        "auroc": 0.9965755555555555,
+        "tpr": 0.9933333333333333,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_B",
+        "family": "gpt_oss_20b",
+        "n_ai": 597,
+        "n_human": 1500,
+        "auroc": 0.9999318816303742,
+        "tpr": 0.998324958123953,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_B",
+        "family": "llama_8b",
+        "n_ai": 600,
+        "n_human": 1500,
+        "auroc": 0.9957355555555556,
+        "tpr": 0.9916666666666667,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_B",
+        "family": "mistral_8b",
+        "n_ai": 593,
+        "n_human": 1500,
+        "auroc": 0.9879673974142777,
+        "tpr": 0.9763912310286678,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_B",
+        "family": "qwen_9b",
+        "n_ai": 597,
+        "n_human": 1500,
+        "auroc": 0.9930831937465103,
+        "tpr": 0.9849246231155779,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_A_typos",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9988331402085747,
+        "tpr": 0.9976825028968713,
+        "fpr": 0.004
+      },
+      {
+        "part": "test_A_typos",
+        "family": "daigt_ai",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9988331402085747,
+        "tpr": 0.9976825028968713,
+        "fpr": 0.004
+      },
+      {
+        "part": "test_B_typos",
+        "family": "all",
+        "n_ai": 3136,
+        "n_human": 1500,
+        "auroc": 0.9844730017006801,
+        "tpr": 0.9633290816326531,
+        "fpr": 0.004
+      },
+      {
+        "part": "test_B_typos",
+        "family": "deepseek_flash",
+        "n_ai": 149,
+        "n_human": 1500,
+        "auroc": 0.9186353467561521,
+        "tpr": 0.8322147651006712,
+        "fpr": 0.004
+      },
+      {
+        "part": "test_B_typos",
+        "family": "gemma4_e4b",
+        "n_ai": 600,
+        "n_human": 1500,
+        "auroc": 0.9931455555555555,
+        "tpr": 0.9766666666666667,
+        "fpr": 0.004
+      },
+      {
+        "part": "test_B_typos",
+        "family": "gpt_oss_20b",
+        "n_ai": 597,
+        "n_human": 1500,
+        "auroc": 0.9923182579564489,
+        "tpr": 0.981574539363484,
+        "fpr": 0.004
+      },
+      {
+        "part": "test_B_typos",
+        "family": "llama_8b",
+        "n_ai": 600,
+        "n_human": 1500,
+        "auroc": 0.99158,
+        "tpr": 0.9816666666666667,
+        "fpr": 0.004
+      },
+      {
+        "part": "test_B_typos",
+        "family": "mistral_8b",
+        "n_ai": 593,
+        "n_human": 1500,
+        "auroc": 0.9837796514896008,
+        "tpr": 0.9645868465430016,
+        "fpr": 0.004
+      },
+      {
+        "part": "test_B_typos",
+        "family": "qwen_9b",
+        "n_ai": 597,
+        "n_human": 1500,
+        "auroc": 0.9778894472361809,
+        "tpr": 0.9447236180904522,
+        "fpr": 0.004
+      }
+    ]
+  },
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.11.0+cu130"
+}

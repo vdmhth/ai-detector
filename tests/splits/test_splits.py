@@ -72,7 +72,8 @@ def test_s1_assignments_and_leakage_check():
              {"id": "H3", "pool": "C", "part": None}]
     daigt = [{"id": "d1", "label": "ai", "part": "train"}, {"id": "d2", "label": "ai", "part": "test"},
              {"id": "d3", "label": "human", "part": "train"}, {"id": "d4", "label": "ai", "part": None}]
-    ai = [{"id": "n1", "model_key": "qwen_9b", "drop_reasons": []}, {"id": "n2", "model_key": "qwen_9b", "drop_reasons": ["too_short"]}]
+    ai = [{"id": "n1", "model_key": "qwen_9b", "family_role": "main", "drop_reasons": []},
+          {"id": "n2", "model_key": "qwen_9b", "family_role": "main", "drop_reasons": ["too_short"]}]
     rows = make_s1(pools, daigt, ai)
     got = Counter((r["part"], r["table"], r["id"]) for r in rows)
     assert set(got) == {("train", "daigt", "d1"), ("train", "daigt", "d3"), ("test_A", "daigt", "d2"),
@@ -84,6 +85,27 @@ def test_s1_assignments_and_leakage_check():
     texts[("human", "H2")] = "Two!"          # same words as a training text
     with pytest.raises(ValueError, match="also in train"):
         check(rows, texts)
+
+
+def test_s1_test_c_holds_control_essays_and_leaves_other_parts_unchanged():
+    pools = [{"id": "H1", "pool": "A", "part": "val"}, {"id": "H2", "pool": "A", "part": "test"}]
+    daigt = [{"id": "d1", "label": "ai", "part": "train"}, {"id": "d2", "label": "ai", "part": "test"}]
+    ai = [{"id": "n1", "model_key": "llama_8b", "family_role": "main", "drop_reasons": []}]
+    before = make_s1(pools, daigt, ai)
+    control = [{"id": "c1", "model_key": "llama2_7b", "family_role": "control", "drop_reasons": []},
+               {"id": "c2", "model_key": "llama2_7b", "family_role": "control", "drop_reasons": ["too_short"]}]
+    after = make_s1(pools, daigt, ai + control)
+    added = [r for r in after if r not in before]
+    assert all(r in after for r in before)
+    assert {(r["part"], r["table"], r["id"], r["family"]) for r in added} == {
+        ("test_C", "human", "H2", "human"), ("test_C", "ai", "c1", "llama2_7b")}
+    # The within-family model (llama_3b) is S3-only: it never enters S1.
+    l3b = [{"id": "l1", "model_key": "llama_3b", "family_role": "within_family", "drop_reasons": []}]
+    assert make_s1(pools, daigt, ai + l3b) == before
+    # Only dropped control essays: no test_C part at all.
+    assert make_s1(pools, daigt, ai + control[1:]) == before
+    s3 = make_s3(pools, [new_ai(f"q{i}", "qwen") for i in range(10)] + control)
+    assert not any(r["id"].startswith("c") for r in s3)
 
 
 def new_ai(essay_id, model, role="main", prompt="P1", drop=()):

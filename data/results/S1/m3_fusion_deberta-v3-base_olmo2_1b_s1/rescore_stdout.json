@@ -1,0 +1,82 @@
+{
+  "out": "/kaggle/working/tmp/m3_fusion_deberta-v3-base_olmo2_1b_s1_fp32",
+  "k": 10,
+  "calibration": {
+    "softmax": 0.014166024513542652,
+    "target_fpr": 0.01,
+    "knn": 0.1561305969953537
+  },
+  "before": {
+    "inference_precision": "bf16",
+    "k": 10,
+    "calibration": {
+      "softmax": 0.013636834919452667,
+      "target_fpr": 0.01,
+      "knn": 0.1561451405286789
+    }
+  },
+  "max_abs_score_change": {
+    "softmax": 0.11185985803604126,
+    "knn": 0.15614835917949677
+  },
+  "results_all": {
+    "softmax": [
+      {
+        "part": "val",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9999277713402859,
+        "tpr": 0.9988412514484357,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_A",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9997977983777521,
+        "tpr": 0.9976825028968713,
+        "fpr": 0.012666666666666666
+      },
+      {
+        "part": "test_B",
+        "family": "all",
+        "n_ai": 3136,
+        "n_human": 1500,
+        "auroc": 0.9984781037414965,
+        "tpr": 0.9926658163265306,
+        "fpr": 0.012666666666666666
+      }
+    ],
+    "knn": [
+      {
+        "part": "val",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9997018153727308,
+        "tpr": 0.9994206257242179,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_A",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9984967168791039,
+        "tpr": 0.9976825028968713,
+        "fpr": 0.008666666666666666
+      },
+      {
+        "part": "test_B",
+        "family": "all",
+        "n_ai": 3136,
+        "n_human": 1500,
+        "auroc": 0.9929310161564626,
+        "tpr": 0.9830994897959183,
+        "fpr": 0.008666666666666666
+      }
+    ]
+  }
+}
