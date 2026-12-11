@@ -1,0 +1,31 @@
+{
+  "daigt_path": "../deep-learning-project/data/input/daigt.csv",
+  "n_human": 27371,
+  "n_prompts": 15,
+  "n_eligible": 27369,
+  "min_eligible_per_prompt": 1168,
+  "pool_need_per_prompt": 600,
+  "prompts_below_pool_need": [],
+  "median_words": 383.0,
+  "share_clipped_900": 0.021959150864116338,
+  "share_sep_double": 0.9602864345475138,
+  "share_no_newline": 0.03971356545248621,
+  "share_letter_open": 0.17175112345182858,
+  "share_with_placeholder": 0.1278360308355559,
+  "top_placeholders": {
+    "Generic_Name": 3776,
+    "STUDENT_NAME": 1998,
+    "TEACHER_NAME": 1067,
+    "SCHOOL_NAME": 458,
+    "Generic_School": 410,
+    "PROPER_NAME": 398,
+    "Generic_City": 178,
+    "RELATIVE_NAME": 118,
+    "OTHER_NAME": 104,
+    "LOCATION_NAME": 18
+  },
+  "spell_method": "rare-word proxy (word in < 3 essays); pip install pyspellchecker for a dictionary check",
+  "mean_spell_rate": 0.005778120681160928,
+  "lower_i_per100w": 0.16418972084562752,
+  "median_fk_grade": 9.254253750062713
+}
