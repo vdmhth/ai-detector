@@ -1,0 +1,10 @@
+comparison,diff,lo,hi,verdict,model
+Test A → Test B,0.42868301723934077,0.40682650142183174,0.44975736854707116,supported,m0_style_hgb
+Test A on-topic → Test B,0.4346535339375367,0.41278013851307305,0.4566806884495012,supported,m0_style_hgb
+Test A prompt-balanced → Test B prompt-balanced,0.40545824310970535,0.3761029864558311,0.4323384678304948,supported,m0_style_hgb
+Test A → Test B,0.4165483038522477,0.3980520572220778,0.4340602146493011,supported,m0_tfidf_logreg
+Test A on-topic → Test B,0.4141974881006715,0.39601408155115075,0.43221865423485684,supported,m0_tfidf_logreg
+Test A prompt-balanced → Test B prompt-balanced,0.4136966314353846,0.39634061411131943,0.4309259644457767,supported,m0_tfidf_logreg
+Test A → Test B,0.23446478823279016,0.21852091068176982,0.24901785344786811,supported,m0_tfidf_style_logreg
+Test A on-topic → Test B,0.23452679793962306,0.21858284398024386,0.24935613222924946,supported,m0_tfidf_style_logreg
+Test A prompt-balanced → Test B prompt-balanced,0.23313290492260652,0.2177652528717117,0.24829449442029713,supported,m0_tfidf_style_logreg
