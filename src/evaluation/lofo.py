@@ -1,0 +1,46 @@
+"""S3 LOFO: per fold, fit, threshold on its val humans, score val, test and a typo copy.
+The mean leaves out fold "all" (the unseen generators, reported per generator)."""
+
+import pandas as pd
+
+from ..preprocessing.typos import TYPO_RATE, with_typos
+from ..splits.load import load_split
+from .metrics import evaluate, threshold_at_fpr
+
+PARTS = ("val", "test")
+
+
+def run_s3(model, assignments, texts, fpr=0.01, typo_rate=TYPO_RATE):
+    folds = sorted(assignments.loc[assignments["scenario"] == "S3", "fold"].unique())
+    scored, results, taus = [], [], {}
+    for fold in folds:
+        model.fit(load_split(assignments, texts, "S3", "train", fold))
+        parts = [(part, load_split(assignments, texts, "S3", part, fold)) for part in PARTS]
+        if hasattr(model, "select"):   # kNN: choose K
+            model.select(dict(parts)["val"])
+        if typo_rate:
+            parts.append(("test_typos", with_typos(load_split(assignments, texts, "S3", "test", fold), typo_rate)))
+        fold_scores = []
+        for name, rows in parts:
+            rows["part"] = name
+            rows["score"] = model.score(rows["text"])
+            fold_scores.append(rows.drop(columns="text"))
+        fold_scores = pd.concat(fold_scores, ignore_index=True)
+        val_humans = fold_scores[(fold_scores["part"] == "val") & (fold_scores["y"] == 0)]["score"]
+        taus[fold] = tau = threshold_at_fpr(val_humans, fpr)
+        for name, _ in parts:
+            rows = fold_scores[fold_scores["part"] == name]
+            results.append({"fold": fold, "part": name, "family": "all", **evaluate(rows["y"], rows["score"], tau)})
+            families = sorted(rows.loc[rows["y"] == 1, "family"].unique())
+            if name.startswith("test") and len(families) > 1:
+                humans = rows[rows["y"] == 0]
+                for family in families:
+                    subset = pd.concat([humans, rows[rows["family"] == family]])
+                    results.append({"fold": fold, "part": name, "family": family,
+                                    **evaluate(subset["y"], subset["score"], tau)})
+        scored.append(fold_scores)
+    lofo = [r for r in results if r["fold"] != "all" and r["part"] == "test" and r["family"] == "all"]
+    mean = {key: sum(r[key] for r in lofo) / len(lofo) if lofo else None for key in ("auroc", "tpr", "fpr")}
+    return ({"model": model.name, "scenario": "S3", "target_fpr": fpr, "typo_rate": typo_rate, "tau": taus,
+             "lofo_mean": {"n_folds": len(lofo), **mean}, "results": results},
+            pd.concat(scored, ignore_index=True))
