@@ -1,0 +1,140 @@
+{
+  "date": "2026-11-07",
+  "eda_scope": "Saved s1_* CSVs: five main generators only; no DeepSeek. Current S1 split figure includes DeepSeek.",
+  "formats": [
+    "PNG (300 dpi)"
+  ],
+  "sources": {
+    "data/eda/s1_composition_by_prompt.csv": {
+      "sha256": "c8c02dc6090b0ec043226703750af23f598fb7a5f415f3daa59f90cea87ae1ba"
+    },
+    "data/eda/s1_daigt_persuade_overlap.csv": {
+      "sha256": "8c9d01046d59b4b730b31e01aee9caa3e875e94be09571342e8f3dd95318b62e"
+    },
+    "data/eda/s1_features_by_group.csv": {
+      "sha256": "9993e4a47de3fda09940ddc7572db12fdf30052cc87d656d928f1831735c35aa"
+    },
+    "data/eda/s1_off_topic_by_daigt_source.csv": {
+      "sha256": "c2364bc64b7085d81e31a4d31ed03284b90c204f88019d42822e0bc93a1cc8a3"
+    },
+    "data/eda/s1_shortcut_auroc.csv": {
+      "sha256": "8717b75b713bbb9f060cda74930d6b3fdd9eacf54f242ce7dd24b725e873c8fb"
+    },
+    "data/eda/s1_split_composition.csv": {
+      "sha256": "57ca33e6a8f20148b1001fa83c05649ae861396488f4632c90c56c8bf03b2bcd"
+    },
+    "data/processed/s1/test_A.parquet": {
+      "sha256": "70d0dcd43f993c99a9d07d22d50f5bae6b3e1696f3e341f0c2c7be6844b6f808"
+    },
+    "data/processed/s1/test_B.parquet": {
+      "sha256": "b0fd81118b9a4e4ebd90d3a24750c5d14ccbf7981d37ed97c105975420a46ae9"
+    },
+    "data/processed/s1/train.parquet": {
+      "sha256": "fb379b3770defccdab1a4b5590c05856821864ea03e220427bbedf4315d5d78b"
+    },
+    "data/processed/s1/val.parquet": {
+      "sha256": "bbe3618179a9f0e1fbff091435c3872ec77fe9c657a5848804e99c9927a40ede"
+    }
+  },
+  "figures": [
+    {
+      "file": "s1_features_by_group__style_medians",
+      "title": "Median writing characteristics",
+      "caption_vi": "Trung vị bảy đặc trưng văn phong trên các nhóm EDA sau làm sạch. Số trong ô là giá trị gốc; màu biểu thị tỷ số so với trung vị PERSUADE human. Các generator mới có TTR cao hơn human, trong khi mức độ chênh lệch về độ dài từ và mật độ dấu phẩy khác nhau theo generator. Đây là mô tả phân phối, không phải kết quả phát hiện AI.",
+      "caption_en": "Median writing characteristics in the cleaned EDA populations. Cell annotations are raw medians; colors encode ratios to the PERSUADE human median. Higher lexical diversity is common among the new generators, while word-length and comma differences vary by generator. These are descriptive statistics, not detector performance.",
+      "sources": [
+        "data/eda/s1_features_by_group.csv"
+      ],
+      "data_csv": [
+        "data/eda/s1_features_by_group.csv"
+      ]
+    },
+    {
+      "file": "s1_shortcut_auroc__signal_shift",
+      "title": "Single-feature signal shift",
+      "caption_vi": "AUROC của từng đặc trưng khi phân biệt DAIGT AI hoặc AI mới với cùng nhóm PERSUADE human trong EDA. Điểm được giữ theo chiều gốc, nên AUROC dưới 0,5 vẫn có thể mang tín hiệu theo chiều ngược. Prompt prior giảm từ 0,712 xuống 0,490; TTR tăng từ 0,591 lên 0,896. Các tập này là quần thể EDA đầy đủ, không phải Test A/B đã chia; không dùng để chọn model hay ngưỡng.",
+      "caption_en": "Single-feature AUROC for DAIGT AI or new AI against the same PERSUADE human population. Raw feature direction is retained; AUROC below 0.5 indicates inverse ranking. Prompt-prior AUROC falls from 0.712 to 0.490, while TTR rises from 0.591 to 0.896. These full EDA populations are not the held-out S1 Test A/B sets and are not used for model or threshold selection.",
+      "sources": [
+        "data/eda/s1_shortcut_auroc.csv"
+      ],
+      "data_csv": [
+        "data/eda/s1_shortcut_auroc.csv"
+      ]
+    },
+    {
+      "file": "s1_shortcut_auroc__by_generator",
+      "title": "Feature AUROC by generator",
+      "caption_vi": "AUROC từng đặc trưng theo generator, luôn đối chiếu với PERSUADE human. TTR đạt 0,976 với Qwen nhưng chỉ 0,682 với Llama; vì vậy giá trị gộp có thể che khuất khác biệt giữa các generator. Màu trung tâm tương ứng AUROC 0,5; giá trị thấp hơn 0,5 biểu thị xếp hạng ngược, không phải không có tín hiệu. Không có khoảng tin cậy và không kiểm định ý nghĩa thống kê trong hình này.",
+      "caption_en": "Single-feature AUROC by generator, each against PERSUADE human. TTR reaches 0.976 for Qwen but 0.682 for Llama, showing that pooled summaries can hide generator differences. The color midpoint is 0.5; lower values indicate inverse ranking. No confidence intervals or significance tests are shown.",
+      "sources": [
+        "data/eda/s1_shortcut_auroc.csv"
+      ],
+      "data_csv": [
+        "data/eda/s1_shortcut_auroc.csv"
+      ]
+    },
+    {
+      "file": "s1_composition_by_prompt__imbalance",
+      "title": "Prompt composition",
+      "caption_vi": "Tỷ lệ AI theo đề trong DAIGT sau làm sạch dao động từ 14,4% đến 69,4%; tập AI mới có 196–200 bài mỗi đề trên năm generator chính sau làm sạch. Hai panel dùng đơn vị khác nhau: tỷ lệ nhãn của DAIGT và số bài AI mới. Sự mất cân bằng cho thấy prompt có thể là một tín hiệu gây nhiễu, nhưng hình không chứng minh detector cụ thể đã học tín hiệu này.",
+      "caption_en": "DAIGT's AI share varies from 14.4% to 69.4% across prompts; the five main new generators contribute 196–200 cleaned essays per prompt. The panels use different units: DAIGT label share and new-AI counts. This imbalance identifies a possible confound, not proof that a particular detector uses it.",
+      "sources": [
+        "data/eda/s1_composition_by_prompt.csv"
+      ],
+      "data_csv": [
+        "data/eda/s1_composition_by_prompt.csv"
+      ]
+    },
+    {
+      "file": "s1_off_topic_by_daigt_source__prompt_mismatch",
+      "title": "Nearest-prompt mismatch by source",
+      "caption_vi": "Tỷ lệ đề gần nhất theo centroid TF-IDF khác nhãn đề đã cho, phân theo nguồn DAIGT AI. Trung bình có trọng số theo số bài là 28.1%; PERSUADE human trong DAIGT có tỷ lệ 0.26%. Đây là chỉ báo heuristic về lệch đề, không phải nhãn được con người xác nhận; không diễn giải tỷ lệ này như sai số chính xác của dataset.",
+      "caption_en": "Share of essays whose nearest TF-IDF prompt centroid differs from the provided prompt, by DAIGT AI source. The essay-weighted AI mean is 28.1%; the PERSUADE human reference rate is 0.26%. This is a mismatch heuristic, not human-validated off-topic annotation or an exact dataset error rate.",
+      "sources": [
+        "data/eda/s1_off_topic_by_daigt_source.csv"
+      ],
+      "data_csv": [
+        "data/eda/s1_off_topic_by_daigt_source.csv"
+      ]
+    },
+    {
+      "file": "s1_features_by_group__preprocessing_rates",
+      "title": "Preprocessing intervention rates",
+      "caption_vi": "Tỷ lệ bài được giữ lại có từng cờ tiền xử lý, theo nhóm EDA. Cùng một quy tắc được áp dụng cho mọi lớp, nhưng tần suất greeting, sign-off, markdown và placeholder khác nhau giữa human và các generator. Một bài có thể có nhiều cờ nên các tỷ lệ không cộng thành 100%; đây không phải tỷ lệ bài bị loại hoặc mức độ lỗi còn sót sau làm sạch.",
+      "caption_en": "Percentage of retained essays carrying each preprocessing flag. The same rules apply to all classes, but intervention frequencies vary across human and generated text. Flags can co-occur, so percentages do not sum to 100%; they are neither drop rates nor rates of residual errors after cleaning.",
+      "sources": [
+        "data/eda/s1_features_by_group.csv"
+      ],
+      "data_csv": [
+        "data/eda/s1_features_by_group.csv"
+      ]
+    },
+    {
+      "file": "s1_daigt_persuade_overlap__exact_human_overlap",
+      "title": "Exact human overlap",
+      "caption_vi": "Cả 25.996 bài thuộc nguồn persuade_corpus trong DAIGT đều là bản sao PERSUADE theo chuỗi từ đã chuẩn hóa. Nguồn train_essays có 13/1.375 bản sao chính xác; phần không khớp chính xác vẫn có thể chứa near-copy. Hình minh họa nhu cầu kiểm tra overlap trước khi dùng PERSUADE làm tập validation/test; không phải số bài thực tế đã loại khi tạo split.",
+      "caption_en": "All 25,996 DAIGT persuade_corpus rows exactly match PERSUADE under normalized word sequences. The train_essays source has 13/1,375 exact matches; non-exact rows may still contain near-copies. This motivates overlap checks before using PERSUADE for validation/test. Counts are not the number removed when constructing the final splits.",
+      "sources": [
+        "data/eda/s1_daigt_persuade_overlap.csv"
+      ],
+      "data_csv": [
+        "data/eda/s1_daigt_persuade_overlap.csv"
+      ]
+    },
+    {
+      "file": "s1_splits__composition",
+      "title": "Actual S1 split composition",
+      "caption_vi": "Thành phần các split S1 thực tế: train 36.801 bài, validation 3.226, Test A 3.226 và Test B 4.636. Test A dùng DAIGT AI, Test B dùng 3.136 bài AI mới, gồm 2.987 bài từ năm generator chính và 149 bài DeepSeek. Hai tập test dùng chung 1.500 bài human; validation dùng 1.500 bài human khác. Chiều dài thanh biểu thị tỷ lệ trong mỗi split, không biểu thị số lượng tuyệt đối.",
+      "caption_en": "Actual S1 split composition: 36,801 training, 3,226 validation, 3,226 Test A and 4,636 Test B essays. Test A contains DAIGT AI; Test B contains 2,987 essays from five main generators plus 149 DeepSeek essays. Both tests share the same 1,500 humans; validation uses a disjoint set of 1,500 humans. Bar lengths encode within-split proportions, not absolute sizes.",
+      "sources": [
+        "data/processed/s1/train.parquet",
+        "data/processed/s1/val.parquet",
+        "data/processed/s1/test_A.parquet",
+        "data/processed/s1/test_B.parquet"
+      ],
+      "data_csv": [
+        "data/eda/s1_split_composition.csv"
+      ]
+    }
+  ]
+}

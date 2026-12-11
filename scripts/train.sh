@@ -7,11 +7,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"   # the `src` package
+export PYTHONUNBUFFERED=1                              # output goes through tee
 MODEL=$1
 SCENARIO=$2
 SEEDS=${3:-0}
 shift $(( $# < 3 ? $# : 3 ))
 mkdir -p data/results
 for seed in $SEEDS; do
+  echo "=== $MODEL $SCENARIO seed $seed $* ($(date +%H:%M:%S))" | tee -a "data/results/log_${SCENARIO}_${MODEL}.txt"
   python -m src.evaluation "$SCENARIO" --model "$MODEL" --seed "$seed" "$@" 2>&1 | tee -a "data/results/log_${SCENARIO}_${MODEL}.txt"
 done

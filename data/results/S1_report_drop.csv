@@ -8,3 +8,6 @@ Test A prompt-balanced → Test B prompt-balanced,0.4136966314353846,0.396340614
 Test A → Test B,0.23446478823279016,0.21852091068176982,0.24901785344786811,supported,m0_tfidf_style_logreg
 Test A on-topic → Test B,0.23452679793962306,0.21858284398024386,0.24935613222924946,supported,m0_tfidf_style_logreg
 Test A prompt-balanced → Test B prompt-balanced,0.23313290492260652,0.2177652528717117,0.24829449442029713,supported,m0_tfidf_style_logreg
+Test A → Test B,0.05619782675526763,0.03648388726145149,0.07537555868233736,partially supported,m1_binoculars_olmo2_1b
+Test A on-topic → Test B,0.02795934667796829,0.004332965214839979,0.04998948111592883,partially supported,m1_binoculars_olmo2_1b
+Test A prompt-balanced → Test B prompt-balanced,-0.02452669293550458,-0.054530944885056575,0.004195925480108487,not supported,m1_binoculars_olmo2_1b

@@ -1,7 +1,7 @@
 """Log-prob features (GPU; run from the repo root):
 
     python -m src.models pairs                       compare scorer pairs as Binoculars on S1 val
-    python -m src.models extract --pair falcon3_1b   cache features of every essay in assignments.parquet
+    python -m src.models extract --pair olmo2_1b    cache features of every essay in assignments.parquet
 
 Essays are cut to the head + tail span first. The store is keyed by text, so a rerun only scores new essays."""
 
@@ -31,7 +31,7 @@ def parser():
     pairs = commands.add_parser("pairs", help="Binoculars of each pair on S1 val → data/eda/s1_scorer_pairs_val.csv")
     pairs.add_argument("--pairs", nargs="+", default=list(PAIRS), choices=list(PAIRS))
     extract = commands.add_parser("extract", help="features of every essay → data/processed/logprob/<pair>/")
-    extract.add_argument("--pair", default="falcon3_1b", choices=list(PAIRS))
+    extract.add_argument("--pair", default="olmo2_1b", choices=list(PAIRS))
     for command in (pairs, extract):
         command.add_argument("--span-tokenizer", default="microsoft/deberta-v3-base")
         command.add_argument("--batch-size", type=int, default=16)
