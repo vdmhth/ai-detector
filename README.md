@@ -131,5 +131,5 @@ the same training (K chosen on validation). Other options: `--seed`, `--backbone
 
 ## Status
 
-M0 is trained and evaluated on S1 and S3; M1–M4 are implemented and tested on small synthetic models but not trained
-yet. Current numbers and open points are in `architecture.md` (§8 results, §10 next steps).
+M0 is trained and evaluated on S1 and S3; M1 (Binoculars, OLMo-2-1B pair) is evaluated on S1 and S3 from the log-prob
+store; M2–M4 are implemented and tested on small synthetic models but not trained yet. Current numbers and open points are in `architecture.md` (§8 results, §10 next steps).

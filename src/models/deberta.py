@@ -168,7 +168,7 @@ class KnnView:
 
 
 class M3Fusion(M3Text):
-    def __init__(self, backbone, store_dir, pair="falcon3_1b", epochs=2, batch_size=16, lr=2e-5, lp_lr=1e-4,
+    def __init__(self, backbone, store_dir, pair="olmo2_1b", epochs=2, batch_size=16, lr=2e-5, lp_lr=1e-4,
                  head_lr=1e-3, max_len=512, m2_epochs=5, modality_dropout=0.2, supcon="none", supcon_weight=0.1,
                  temperature=0.07, knn=False, seed=0):
         super().__init__(backbone, epochs, batch_size, lr, head_lr, max_len, supcon, supcon_weight, temperature, knn,

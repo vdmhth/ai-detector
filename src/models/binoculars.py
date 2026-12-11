@@ -4,7 +4,7 @@ from .logprob import Store
 
 
 class M1:
-    def __init__(self, store_dir, pair="falcon3_1b"):
+    def __init__(self, store_dir, pair="olmo2_1b"):
         self.name = f"m1_binoculars_{pair}"
         self.store = Store(store_dir)
 

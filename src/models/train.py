@@ -4,6 +4,7 @@ Optional SupCon on z, with P x K batches so every batch has positives."""
 
 import math
 import random
+import time
 from pathlib import Path
 
 import numpy as np
@@ -82,7 +83,7 @@ def _autocast(dev):
     return torch.autocast("cuda", dtype=torch.bfloat16) if dev == "cuda" else torch.autocast("cpu", enabled=False)
 
 
-def train(module, collate, n, y, groups, epochs, batch_size, seed=0, warmup=0.1, clip=1.0, log_every=200,
+def train(module, collate, n, y, groups, epochs, batch_size, seed=0, warmup=0.1, clip=1.0, log_every=100,
           supcon_labels=None, supcon_weight=0.1, temperature=0.07):
     """`collate(indices)` -> (inputs, labels); `module(**inputs)` -> logits, or (logits, z) with `supcon_labels`.
     `groups`: AdamW parameter groups, each with its own lr."""
@@ -99,7 +100,8 @@ def train(module, collate, n, y, groups, epochs, batch_size, seed=0, warmup=0.1,
     loss_fn = torch.nn.CrossEntropyLoss(weight=class_weights(np.asarray(y)[drawn]).to(dev))
     sc_labels = torch.as_tensor(np.unique(supcon_labels, return_inverse=True)[1]) if supcon_labels is not None else None
     params = [p for g in groups for p in g["params"]]
-    step = 0
+    step, start = 0, time.time()
+    print(f"  train: {n:,} essays, {epochs} epochs, {steps:,} steps, batch {batch_size}, {dev}", flush=True)
     for epoch in range(epochs):
         for indices in epoch_batches(epoch):
             inputs, labels = collate(indices)
@@ -116,7 +118,9 @@ def train(module, collate, n, y, groups, epochs, batch_size, seed=0, warmup=0.1,
             optimizer.zero_grad(set_to_none=True)
             step += 1
             if step % log_every == 0 or step == steps:
-                print(f"  epoch {epoch + 1}/{epochs} step {step}/{steps} loss {loss.item():.4f}", flush=True)
+                elapsed = time.time() - start
+                print(f"  epoch {epoch + 1}/{epochs} step {step}/{steps} loss {loss.item():.4f} | "
+                      f"{elapsed / 60:.1f} min, ETA {elapsed / step * (steps - step) / 60:.1f} min", flush=True)
     return module
 
 

@@ -70,7 +70,7 @@ def test_store_get_and_missing_text(store_dir):
 
 def test_m2_learns_logprob_signal(store_dir):
     model = M2(store_dir, epochs=10, batch_size=8, lr=3e-3).fit(TRAIN)
-    assert model.name == "m2_logprob_cnn_falcon3_1b_s0"
+    assert model.name == "m2_logprob_cnn_olmo2_1b_s0"
     assert separates(model.score(TRAIN["text"]))
 
 
@@ -83,7 +83,7 @@ def test_m3_text_learns_and_names(deberta_dir):
 
 def test_m3_fusion_trains_m2_first_and_scores(deberta_dir, store_dir):
     model = M3Fusion(deberta_dir, store_dir, epochs=8, batch_size=8, lr=1e-3, m2_epochs=2).fit(TRAIN)
-    assert model.name == "m3_fusion_deberta_falcon3_1b_s0"
+    assert model.name == "m3_fusion_deberta_olmo2_1b_s0"
     assert model.net.lp is model.m2.net.encoder
     assert separates(model.score(TRAIN["text"]))
 
@@ -164,6 +164,6 @@ def test_evaluation_cli_builds_models(store_dir):
     args = parser().parse_args(["s1", "--model", "m3_fusion", "--seed", "2", "--supcon", "binary", "--knn",
                                 "--store", str(store_dir), "--epochs", "3"])
     model = build(args)
-    assert model.name == "m3_fusion_deberta-v3-base_supcon-binary_falcon3_1b_s2"
+    assert model.name == "m3_fusion_deberta-v3-base_supcon-binary_olmo2_1b_s2"
     assert model.knn and model.epochs == 3 and model.supcon == "binary"
-    assert build(parser().parse_args(["s3", "--model", "m1", "--store", str(store_dir)])).name == "m1_binoculars_falcon3_1b"
+    assert build(parser().parse_args(["s3", "--model", "m1", "--store", str(store_dir)])).name == "m1_binoculars_olmo2_1b"

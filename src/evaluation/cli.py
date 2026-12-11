@@ -31,7 +31,7 @@ def parser():
         command.add_argument("--seed", type=int, default=0)
         command.add_argument("--backbone", default="microsoft/deberta-v3-base", help="DeBERTa-v3 id or local dir")
         command.add_argument("--m4-backbone", default="HuggingFaceTB/SmolLM2-1.7B", help="LLM id or local dir (M4)")
-        command.add_argument("--pair", default="falcon3_1b", help="scorer pair of the log-prob store (M1, M2, M3 fusion)")
+        command.add_argument("--pair", default="olmo2_1b", help="scorer pair of the log-prob store (M1, M2, M3 fusion)")
         command.add_argument("--store", help="log-prob store dir (default data/processed/logprob/<pair>)")
         command.add_argument("--supcon", choices=["none", "binary", "source"], default="none", help="M3 loss")
         command.add_argument("--knn", action="store_true", help="M3: also write the kNN-inference variant")

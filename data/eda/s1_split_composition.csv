@@ -1,0 +1,5 @@
+,Human,DAIGT AI,New AI
+train,22994,13807,0
+val,1500,1726,0
+test_A,1500,1726,0
+test_B,1500,0,3136

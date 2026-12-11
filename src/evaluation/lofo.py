@@ -3,6 +3,8 @@ The mean leaves out fold "all" (the unseen generators, reported per generator)."
 
 import pandas as pd
 
+from .drift import log
+
 from ..preprocessing.typos import TYPO_RATE, with_typos
 from ..splits.load import load_split
 from .metrics import evaluate, threshold_at_fpr
@@ -13,15 +15,19 @@ PARTS = ("val", "test")
 def run_s3(model, assignments, texts, fpr=0.01, typo_rate=TYPO_RATE):
     folds = sorted(assignments.loc[assignments["scenario"] == "S3", "fold"].unique())
     scored, results, taus = [], [], {}
-    for fold in folds:
-        model.fit(load_split(assignments, texts, "S3", "train", fold))
+    for i, fold in enumerate(folds, 1):
+        train = load_split(assignments, texts, "S3", "train", fold)
+        log(f"S3 {model.name}: fold {fold} ({i}/{len(folds)}), fit on {len(train):,} essays")
+        model.fit(train)
         parts = [(part, load_split(assignments, texts, "S3", part, fold)) for part in PARTS]
         if hasattr(model, "select"):   # kNN: choose K
+            log("choosing K on val")
             model.select(dict(parts)["val"])
         if typo_rate:
             parts.append(("test_typos", with_typos(load_split(assignments, texts, "S3", "test", fold), typo_rate)))
         fold_scores = []
         for name, rows in parts:
+            log(f"score {name}: {len(rows):,} essays")
             rows["part"] = name
             rows["score"] = model.score(rows["text"])
             fold_scores.append(rows.drop(columns="text"))

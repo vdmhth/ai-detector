@@ -72,7 +72,7 @@ class LogProbInputs:
 
 
 class M2:
-    def __init__(self, store_dir, pair="falcon3_1b", epochs=5, batch_size=64, lr=1e-3, max_tokens=1024, seed=0):
+    def __init__(self, store_dir, pair="olmo2_1b", epochs=5, batch_size=64, lr=1e-3, max_tokens=1024, seed=0):
         self.name = f"m2_logprob_cnn_{pair}_s{seed}"
         self.inputs = LogProbInputs(Store(store_dir), max_tokens)
         self.epochs, self.batch_size, self.lr, self.seed = epochs, batch_size, lr, seed
