@@ -28,7 +28,10 @@ for meta in $(find /kaggle/input -path '*/logprob/*/meta.json' 2>/dev/null || tr
 done
 PYTHONPATH=. python - <<'PY'
 import torch
+import transformers
 from src.models.assets import local_models
+print("PyTorch:", torch.__version__, "Transformers:", transformers.__version__, "CUDA build:", torch.version.cuda)
 print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none")
+print("BF16 supported:", torch.cuda.is_bf16_supported() if torch.cuda.is_available() else False)
 print("offline models:", sorted(local_models()) or "none (Hugging Face ids need internet)")
 PY

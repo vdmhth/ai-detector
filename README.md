@@ -68,7 +68,7 @@ Run the notebooks in this order (each finds the repo root by itself):
 | `notebooks/preprocess_s1` | clean → human pools → DAIGT cleaning and overlap removal → S1 / S3 assignments | `data/processed/` (incl. `s1/{train,val,test_A,test_B}.parquet`) |
 | `notebooks/features_s1` | stylometric, TF-IDF and log-prob features on train / val only | `data/eda/` |
 | `notebooks/models/train_m0_s1` | the three M0 baselines on S1 | `data/results/` |
-| `notebooks/models/report_s1` | TPR with bootstrap CIs, Test A → Test B drops | `data/results/S1_report_*.csv` |
+| `notebooks/models/report_s1` | 3-seed S1 report: TPR with bootstrap CIs, Test A → Test B drops (H1a), paired H1c | `data/results/S1_report_*.csv` |
 
 The same steps are available as commands (run from the repo root; the `src` package is found there without installing):
 
@@ -92,8 +92,13 @@ GPU sessions have no internet, so code, data and model weights are attached as K
 3. In a GPU notebook with both inputs attached, a single cell runs everything:
    ```bash
    %%bash
-   D=$(dirname "$(dirname "$(find /kaggle/input -path '*/scripts/setup.sh' | head -1)")")
-   cp -r "$D" /kaggle/working/dl && cd /kaggle/working/dl
+   set -euo pipefail
+   SETUP=$(find /kaggle/input -path '*/scripts/setup.sh' -print -quit)
+   [ -n "$SETUP" ] || { echo "No research repo with scripts/setup.sh found in Kaggle inputs" >&2; exit 1; }
+   D=$(dirname "$(dirname "$SETUP")")
+   mkdir -p /kaggle/working/dl
+   cp -r "$D/." /kaggle/working/dl/
+   cd /kaggle/working/dl
    bash scripts/setup.sh                            # offline setup, lists the models it found
    PAIR=olmo2_1b bash scripts/logprob.sh            # log-prob features of every essay
    bash scripts/train.sh m3_text s1 "0 1 2" --knn   # one model, three seeds
@@ -103,6 +108,12 @@ GPU sessions have no internet, so code, data and model weights are attached as K
 
 `bash scripts/run_all.sh` runs every GPU model in order; split it over several sessions (S3 trains one model per fold).
 On a server with internet the same scripts work after `pip install -e ".[gpu]"`; models are then downloaded by id.
+
+M3 explicitly loads DeBERTa weights in FP32 for AdamW; BF16 is used for autocast only. Training stops on
+non-finite loss or gradients and reports the epoch, step and row indices. Predictions, kNN
+embeddings and metrics also reject NaN/Inf. To compare M3's default BF16 autocast with FP32 on the same seed,
+run `bash scripts/train.sh m3_text s1 0 --m3-precision fp32`; FP32 results have `_fp32` in their names.
+The precision option also applies to M3 fusion, including scoring and embeddings; its M2 pretraining is unchanged.
 
 ## Models
 
@@ -131,5 +142,63 @@ the same training (K chosen on validation). Other options: `--seed`, `--backbone
 
 ## Status
 
-M0 is trained and evaluated on S1 and S3; M1 (Binoculars, OLMo-2-1B pair) is evaluated on S1 and S3 from the log-prob
-store; M2–M4 are implemented and tested on small synthetic models but not trained yet. Current numbers and open points are in `architecture.md` (§8 results, §10 next steps).
+S1: M0 (3 variants), M1, M2, M3-text and M3 fusion (softmax + kNN) are trained with 3 seeds, checkpointed and
+reported (`notebooks/models/report_s1`). S3: M0 and M1 only. M4 is implemented but not trained. Current numbers and open points are in `architecture.md` (§8 results, §10 next steps, §11 current state).
+
+
+### Reproducible training and checkpoint evaluation
+
+Use the upload `E:\2026.1\Projects\PlanDL_upload\dl-data.zip` (rebuilt after every change) for Kaggle. After the usual `scripts/setup.sh`, run:
+
+```bash
+# All core models: M0 variants, M1 once, M2, M3-text and M3-fusion (+ kNN).
+bash scripts/train_reproducible.sh s1 "0 1 2"
+# Later, repeat for S3; checkpoints are separate for every fold.
+# bash scripts/train_reproducible.sh s3 "0 1 2"
+# A subset of models: MODELS="m2 m3_text m3_fusion" bash scripts/train_reproducible.sh s3 "0"
+# Score a part added after training (e.g. Test C) with a saved checkpoint and its frozen thresholds:
+# python -m src.evaluation.score CHECKPOINT OUT --part test_C [--store data/processed/logprob/olmo2_1b]
+```
+
+Start with seed `"0"` to confirm the GPU environment. This script reloads every saved checkpoint in a separate Python process and fails if replayed scores/metrics do not match. M4 (optional) can be run separately with `scripts/train.sh m4 s1 0`; its full unmerged base/LoRA/classifier state is exported too, so allow disk space for the full model.
+
+Individual runs still work:
+
+```bash
+bash scripts/train.sh m2 s1 0 --run-id s1_m2_seed0_v1
+bash scripts/train.sh m3_text s1 0 --knn --run-id s1_text_seed0_v1
+bash scripts/train.sh m3_fusion s1 0 --knn --run-id s1_fusion_seed0_v1
+```
+
+Every invocation creates a unique UTC run ID by default. Explicit run IDs must be new; existing run directories are rejected, not overwritten. Download **both** `checkpoints/` and `data/results/`, and retain the original offline model assets and the exact log-prob store used during training:
+
+- `checkpoints/<run_id>/S1/<model_name>/` (S3 adds `<fold>/`): weights/tokenizers, metadata, exact ordered `train.parquet`, `evaluation.parquet` including actual typo inputs, validation `calibration.json`, `run.json`, captured `source.zip`, and artifact hashes in `sha256.json`.
+- `data/results/<run_id>/`: metrics JSON, per-essay scores, run manifest with result hashes, and `replay_*.json` from the reproducible script.
+- M0 stores the fitted vectorizers/scalers/classifier; M1 is zero-shot and records its store dependency; M2 stores the complete encoder/classifier and training normalization; M3 stores fine-tuned backbone/head, fusion normalization and optional train kNN embeddings/labels/K; M4 stores the full unmerged model and both tokenizers.
+
+Replay the frozen evaluation, without fitting or selecting K again:
+
+```bash
+python -m src.evaluation.reproduce checkpoints/s1_m2_seed0_v1/S1/m2_logprob_cnn_olmo2_1b_s0 --store data/processed/logprob/olmo2_1b
+python -m src.evaluation.reproduce checkpoints/s1_text_seed0_v1/S1/m3_text_deberta-v3-base_s0
+```
+
+The verifier checks artifact/source/store hashes, recomputes the threshold from saved validation humans, and requires score agreement (absolute tolerance 1e-6), identical threshold decisions and identical AUROC/TPR/FPR overall and by family. It fails on changes instead of silently accepting new numbers. Use the captured source and recorded Python/package versions for replay; an environment or GPU change may fail this check even with deterministic training.
+
+Inference on new preprocessed texts:
+
+```python
+from src.models.checkpoint import load
+model = load("checkpoints/s1_text_seed0_v1/S1/m3_text_deberta-v3-base_s0")
+scores = model.score(["An essay to score."])
+# model.score_knn(texts) is available for M3 checkpoints trained with --knn.
+# For M1/M2/fusion, pass store_dir=... containing features for the new texts.
+```
+
+For fresh training reproduction, use the run manifest's CLI arguments, ordered data snapshots, captured source, matching initial assets (SHA-256 recorded for local assets), and matching feature store. Keep the original dataset/assignments matching the recorded hash, or reconstruct scenario inputs from the saved rows. Training defaults to strict deterministic torch algorithms, cuDNN benchmarking off and TF32 off. Unsupported deterministic GPU operations raise; `--non-deterministic` is an explicit recorded opt-out, not a guarantee of identical training. The wrapper also fixes `PYTHONHASHSEED`, OMP/MKL thread counts and cuBLAS workspace. Seeds are passed to M0 too, and M0 result names now include their seed.
+
+These are final inference checkpoints, not optimizer/scheduler snapshots for interrupted-training resume. Same seed across different libraries/hardware is not a promise of bitwise-identical results. Previous runs without checkpoints must be rerun; this deterministic run may differ from the older nondeterministic numbers. Only report the newly exported and verified run's metrics. Load joblib M0 artifacts only from trusted runs.
+
+### Kaggle notebook: three seeds and competition inference
+
+Import `notebooks/models/train_s1_kaggle.ipynb` into Kaggle. Attach the latest reproducible source dataset, DeBERTa assets, **both OLMo-2-1B base/instruct assets**, training feature store and competition data. Run All with GPU and internet off. Defaults train S1 seeds 0/1/2, verify checkpoints, then infer the attached `test_essays.csv`. Set `SOURCE_ROOT`/`TEST_CSV` in the first cell if discovery is ambiguous. The notebook exports per-seed scores and per-model means; final `submission.csv` is the predeclared M3-text softmax mean. Download checkpoints and results as described in its last cell. Public dummy test rows verify inference only, not accuracy. End-to-end Kaggle execution remains to be verified.

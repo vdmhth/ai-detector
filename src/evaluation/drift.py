@@ -24,6 +24,12 @@ def run_s1(model, assignments, texts, fpr=0.01, typo_rate=TYPO_RATE):
     if hasattr(model, "select"):   # kNN: choose K
         log("choosing K on val")
         model.select(dict(parts)["val"])
+    if getattr(model, "checkpoint_dir", None) is not None:
+        checkpoint = model.checkpoint_dir / "S1" / model.name
+        model.save(checkpoint)
+        from .reproduce import prepare
+        prepare(model, checkpoint, train)
+        log(f"checkpoint saved: {checkpoint}")
     if typo_rate:
         parts += [(f"{part}_typos", with_typos(load_split(assignments, texts, "S1", part), typo_rate))
                   for part in TYPO_PARTS]
@@ -36,7 +42,6 @@ def run_s1(model, assignments, texts, fpr=0.01, typo_rate=TYPO_RATE):
     scores = pd.concat(scored, ignore_index=True)
     val_humans = scores[(scores["part"] == "val") & (scores["y"] == 0)]["score"]
     tau = threshold_at_fpr(val_humans, fpr)
-    log("S1 done")
     results = []
     for name, _ in parts:
         rows = scores[scores["part"] == name]
@@ -46,5 +51,9 @@ def run_s1(model, assignments, texts, fpr=0.01, typo_rate=TYPO_RATE):
             for family in sorted(rows.loc[rows["y"] == 1, "family"].unique()):
                 subset = pd.concat([humans, rows[rows["family"] == family]])
                 results.append({"part": name, "family": family, **evaluate(subset["y"], subset["score"], tau)})
+    if getattr(model, "checkpoint_dir", None) is not None:
+        from .reproduce import finish
+        finish(model, checkpoint, parts, tau, fpr)
+    log("S1 done")
     return {"model": model.name, "scenario": "S1", "target_fpr": fpr, "tau": tau, "typo_rate": typo_rate,
             "results": results}, scores

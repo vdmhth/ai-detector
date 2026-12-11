@@ -1,7 +1,7 @@
 """Split assignments: one long table (scenario, fold, part, table, id, label, family).
 
-S1: train / val / test_A = DAIGT (val and test humans from pool A); test_B = the new AI essays, with the same
-pool A test humans.
+S1: train / val / test_A = DAIGT (val and test humans from pool A); test_B = the new main and test-only generators,
+test_C = the control models, each with the pool A test humans; the within-family model (llama_3b) is for S3 only.
 S3 (LOFO): fold <model_key> holds out one main generator (AI train / val = 90 / 10 by prompt; humans: pool C train,
 pool A val / test); fold "all" trains on every main generator and tests the test-only and within-family ones."""
 
@@ -22,17 +22,19 @@ def _row(scenario, fold, part, table, row_id, label, family):
 def make_s1(pools, daigt, ai):
     """pools: assign_pools rows; daigt: rows with `part`; ai: cleaned new AI rows (src.preprocessing clean)."""
     out = []
+    control = any(row["family_role"] == "control" and not row["drop_reasons"] for row in ai)
     for row in daigt:
         if row["part"]:
             out.append(_row("S1", None, "test_A" if row["part"] == "test" else row["part"], "daigt", row["id"],
                             row["label"], "daigt_" + row["label"]))
     for row in pools:
         if row["pool"] == "A":
-            for part in ("val",) if row["part"] == "val" else ("test_A", "test_B"):
+            for part in ("val",) if row["part"] == "val" else ("test_A", "test_B") + (("test_C",) if control else ()):
                 out.append(_row("S1", None, part, "human", row["id"], "human", "human"))
     for row in ai:
-        if not row["drop_reasons"]:
-            out.append(_row("S1", None, "test_B", "ai", row["id"], "ai", row["model_key"]))
+        if not row["drop_reasons"] and row["family_role"] != "within_family":
+            part = "test_C" if row["family_role"] == "control" else "test_B"
+            out.append(_row("S1", None, part, "ai", row["id"], "ai", row["model_key"]))
     return out
 
 

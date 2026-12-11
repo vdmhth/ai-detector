@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "kind": "text",
+  "name": "m3_text_deberta-v3-base_s0",
+  "batch_size": 16,
+  "max_len": 512,
+  "seed": 0,
+  "precision": "bf16",
+  "knn": true,
+  "supcon": "none",
+  "k": 200,
+  "inference_precision": "fp32"
+}

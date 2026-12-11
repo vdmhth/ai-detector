@@ -79,12 +79,12 @@ def supcon_loss(z, labels, temperature=0.07):
     return -mean_log_prob.mean()
 
 
-def _autocast(dev):
-    return torch.autocast("cuda", dtype=torch.bfloat16) if dev == "cuda" else torch.autocast("cpu", enabled=False)
+def _autocast(dev, precision="bf16"):
+    return torch.autocast(dev, dtype=torch.bfloat16, enabled=dev == "cuda" and precision == "bf16")
 
 
 def train(module, collate, n, y, groups, epochs, batch_size, seed=0, warmup=0.1, clip=1.0, log_every=100,
-          supcon_labels=None, supcon_weight=0.1, temperature=0.07):
+          supcon_labels=None, supcon_weight=0.1, temperature=0.07, precision="bf16"):
     """`collate(indices)` -> (inputs, labels); `module(**inputs)` -> logits, or (logits, z) with `supcon_labels`.
     `groups`: AdamW parameter groups, each with its own lr."""
     dev = device()
@@ -101,23 +101,35 @@ def train(module, collate, n, y, groups, epochs, batch_size, seed=0, warmup=0.1,
     sc_labels = torch.as_tensor(np.unique(supcon_labels, return_inverse=True)[1]) if supcon_labels is not None else None
     params = [p for g in groups for p in g["params"]]
     step, start = 0, time.time()
-    print(f"  train: {n:,} essays, {epochs} epochs, {steps:,} steps, batch {batch_size}, {dev}", flush=True)
+    print(f"  train: {n:,} essays, {epochs} epochs, {steps:,} steps, batch {batch_size}, {dev}, "
+          f"{precision if dev == 'cuda' else 'fp32'}", flush=True)
+    print(f"  trainable parameter dtypes: {sorted({str(p.dtype) for p in params if p.requires_grad})}", flush=True)
     for epoch in range(epochs):
         for indices in epoch_batches(epoch):
             inputs, labels = collate(indices)
-            with _autocast(dev):
+            with _autocast(dev, precision):
                 out = module(**{k: v.to(dev) for k, v in inputs.items()})
             logits, z = out if isinstance(out, tuple) else (out, None)
             loss = loss_fn(logits.float(), labels.to(dev))
             if sc_labels is not None:
                 loss = loss + supcon_weight * supcon_loss(z.float(), sc_labels[indices].to(dev), temperature)
+            if not torch.isfinite(loss).item():
+                raise FloatingPointError(f"{type(module).__name__}: non-finite loss at epoch {epoch + 1}, "
+                                         f"step {step + 1}; row indices {indices}")
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(params, clip)
+            try:
+                torch.nn.utils.clip_grad_norm_(params, clip, error_if_nonfinite=True)
+            except RuntimeError as exc:
+                bad = [name for name, p in module.named_parameters()
+                       if p.grad is not None and not torch.isfinite(p.grad).all().item()]
+                raise FloatingPointError(f"{type(module).__name__}: gradient clipping failed at epoch {epoch + 1}, "
+                                         f"step {step + 1}; row indices {indices}; "
+                                         f"non-finite gradients: {bad[:8]}") from exc
             optimizer.step()
             schedule.step()
             optimizer.zero_grad(set_to_none=True)
             step += 1
-            if step % log_every == 0 or step == steps:
+            if step == 1 or step % log_every == 0 or step == steps:
                 elapsed = time.time() - start
                 print(f"  epoch {epoch + 1}/{epochs} step {step}/{steps} loss {loss.item():.4f} | "
                       f"{elapsed / 60:.1f} min, ETA {elapsed / step * (steps - step) / 60:.1f} min", flush=True)
@@ -125,7 +137,7 @@ def train(module, collate, n, y, groups, epochs, batch_size, seed=0, warmup=0.1,
 
 
 @torch.inference_mode()
-def predict(module, collate, n, batch_size, lengths=None, output=None):
+def predict(module, collate, n, batch_size, lengths=None, output=None, precision="bf16"):
     """Rows in the original order: P(AI) by default, else `output(module, inputs)` (e.g. embeddings)."""
     dev = device()
     module.to(dev).eval()
@@ -133,8 +145,10 @@ def predict(module, collate, n, batch_size, lengths=None, output=None):
     out = None
     for indices in batches(n, batch_size, shuffle=False, lengths=lengths):
         inputs, _ = collate(indices)
-        with _autocast(dev):
+        with _autocast(dev, precision):
             values = output(module, {k: v.to(dev) for k, v in inputs.items()}).float().cpu().numpy()
+        if not np.isfinite(values).all():
+            raise FloatingPointError(f"{type(module).__name__}: non-finite prediction/embedding; row indices {indices}")
         if out is None:
             out = np.zeros((n, *values.shape[1:]), dtype=np.float32)
         out[indices] = values

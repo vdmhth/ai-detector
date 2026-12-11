@@ -180,7 +180,8 @@ def clean_human(essay, text, flags):
 
 AI_FIELDS = ("group_id", "model_key", "generator", "generator_version", "revision", "family", "family_name",
              "developer", "family_role", "essay_prompt_name", "task", "grade", "source_level", "persona",
-             "prompt_template_id", "n_words_target", "status", "finish_reason")
+             "prompt_template_id", "n_words_target", "status", "finish_reason",
+             "paired_job_id", "paired_model_key", "paired_sequence")   # Test C controls only (None otherwise)
 
 
 def clean_ai(record, text, flags):
