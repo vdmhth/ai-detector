@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from src.evaluation.metrics import difference_ci, tpr_ci, verdict
-from src.evaluation.report import drop_difference, s1_report
+from src.evaluation.report import drop_difference, h1b_pairs, h1b_report, s1_report
 
 
 def test_tpr_ci_and_prompt_balanced_mean():
@@ -68,3 +68,68 @@ def test_s1_report_averages_seeds_and_pairs_drop_differences():
         drop_difference(mismatch, cis)
     with pytest.raises(ValueError, match="different essays"):
         s1_report([(s0, 0.5), (other, 0.5)], meta, n_boot=50)
+
+
+def _ai_rows():
+    """Two control models, 6 jobs each; one control and one main essay dropped by clean."""
+    rows = []
+    for control, main in (("llama2_7b", "llama_8b"), ("mistral_7b_v01", "mistral_8b")):
+        for k, target in enumerate([150, 300, 325, 500, 525, 900]):
+            job = f"{main}-{k}"
+            rows.append({"id": job, "model_key": main, "family_role": "main", "paired_job_id": None,
+                         "paired_model_key": None, "drop_reasons": ["too_short"] if (main, k) == ("mistral_8b", 5) else [],
+                         "n_words_target": target, "n_words": target, "essay_prompt_name": f"p{k % 2}"})
+            rows.append({"id": f"{control}-{k}", "model_key": control, "family_role": "control", "paired_job_id": job,
+                         "paired_model_key": main, "drop_reasons": ["emoji"] if (control, k) == ("llama2_7b", 0) else [],
+                         "n_words_target": target, "n_words": 400, "essay_prompt_name": f"p{k % 2}"})
+    return pd.DataFrame(rows)
+
+
+def test_h1b_pairs_keeps_jobs_valid_on_both_sides_and_bands_targets():
+    pairs, filters = h1b_pairs(_ai_rows())
+    f = filters.set_index("control_model")
+    assert f.loc["llama2_7b", ["jobs", "old_dropped", "new_dropped", "valid_pairs"]].tolist() == [6, 1, 0, 5]
+    assert f.loc["mistral_7b_v01", ["jobs", "old_dropped", "new_dropped", "valid_pairs"]].tolist() == [6, 0, 1, 5]
+    assert "llama2_7b-0" not in set(pairs["control_id"]) and "mistral_8b-5" not in set(pairs["main_id"])
+    band = pairs.set_index("control_id")["band"]
+    assert [band[f"mistral_7b_v01-{k}"] for k in range(5)] == ["≤ 300", "≤ 300", "325–500", "325–500", "≥ 525"]
+    row = pairs.set_index("control_id").loc["llama2_7b-5"]
+    assert row["main_id"] == "llama_8b-5" and row["words_old"] == 400 and row["words_new"] == 900
+    broken = _ai_rows()
+    broken.loc[broken["id"] == "llama2_7b-1", "paired_model_key"] = "qwen_9b"
+    with pytest.raises(ValueError, match="paired_model_key"):
+        h1b_pairs(broken)
+    broken = _ai_rows()
+    broken.loc[broken["id"] == "llama2_7b-1", "paired_job_id"] = "nope"
+    with pytest.raises(ValueError, match="no main-model essay"):
+        h1b_pairs(broken)
+
+
+def _h1b_scores(pairs, old_hits, new_hits):
+    rows = [{"part": "test_C", "id": i, "y": 1, "family": m, "score": float(h)}
+            for i, m, h in zip(pairs["control_id"], pairs["control_model"], old_hits)]
+    rows += [{"part": "test_B", "id": i, "y": 1, "family": m, "score": float(h)}
+             for i, m, h in zip(pairs["main_id"], pairs["main_model"], new_hits)]
+    rows.append({"part": "test_C", "id": "h0", "y": 0, "family": "human", "score": 0.0})
+    return pd.DataFrame(rows)
+
+
+def test_h1b_report_pairs_jobs_and_averages_seeds():
+    pairs, _ = h1b_pairs(_ai_rows())
+    n = len(pairs)
+    old = np.ones(n)                                   # every old-model essay detected
+    new0, new1 = np.r_[np.ones(n - 4), np.zeros(4)], np.r_[np.zeros(4), np.ones(n - 4)]
+    report = h1b_report([(_h1b_scores(pairs, old, new0), 0.5), (_h1b_scores(pairs, old, new1), 0.5)], pairs, n_boot=300)
+    llama = report[report["control_model"] == "llama2_7b"].set_index("band")
+    assert set(llama.index) == {"all", "≤ 300", "325–500", "≥ 525"}
+    assert llama.loc["all", "jobs"] == 5 and llama.loc["all", "tpr_old"] == 1.0
+    assert llama.loc["all", "seeds"] == 2 and llama.loc["all", "main_model"] == "llama_8b"
+    assert llama.loc["≥ 525", "words_old"] == 400 and llama.loc["≥ 525", "words_new"] == pytest.approx(712.5)
+    # Old and new scored identically: the paired difference is exactly 0 in every resample.
+    same = h1b_report([(_h1b_scores(pairs, new0, new0), 0.5)], pairs, n_boot=300).set_index(["control_model", "band"])
+    assert (same["diff"] == 0).all() and (same["lo"] == 0).all() and (same["hi"] == 0).all()
+    # Every old essay detected, no new one: supported with the CI above 0.
+    clear = h1b_report([(_h1b_scores(pairs, old, np.zeros(n)), 0.5)], pairs, n_boot=300).set_index(["control_model", "band"])
+    assert clear.loc[("mistral_7b_v01", "all"), "diff"] == 1.0 and clear.loc[("mistral_7b_v01", "all"), "verdict"] == "supported"
+    with pytest.raises(ValueError, match="not scored"):
+        h1b_report([(_h1b_scores(pairs, old, new0).iloc[1:], 0.5)], pairs, n_boot=50)
