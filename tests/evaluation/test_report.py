@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from src.evaluation.metrics import difference_ci, tpr_ci, verdict
-from src.evaluation.report import drop_difference, h1b_pairs, h1b_report, s1_report
+from src.evaluation.report import drop_difference, h1b_pairs, h1b_report, s1_exports, s1_report, s1_test_c
 
 
 def test_tpr_ci_and_prompt_balanced_mean():
@@ -133,3 +133,39 @@ def test_h1b_report_pairs_jobs_and_averages_seeds():
     assert clear.loc[("mistral_7b_v01", "all"), "diff"] == 1.0 and clear.loc[("mistral_7b_v01", "all"), "verdict"] == "supported"
     with pytest.raises(ValueError, match="not scored"):
         h1b_report([(_h1b_scores(pairs, old, new0).iloc[1:], 0.5)], pairs, n_boot=50)
+
+
+def _export(folder, name, calibration, scores, test_c=None):
+    """A checkpoint export like dl-infer-s1 writes it, optionally with Test C scores like src.evaluation.score."""
+    import json
+    d = folder / name
+    d.mkdir(parents=True)
+    scores.to_parquet(d / "scores.parquet", index=False)
+    (d / "calibration.json").write_text(json.dumps(calibration))
+    results = [{"method": m, "part": "val", "family": "all", "tpr": 1.0} for m in calibration if m != "target_fpr"]
+    (d / "replay.json").write_text(json.dumps({"results": results}))
+    if test_c is not None:
+        (d / "test_C").mkdir()
+        test_c.to_parquet(d / "test_C" / "scores.parquet", index=False)
+        (d / "test_C" / "score.json").write_text(json.dumps({"calibration": {k: v + 1e-7 for k, v in calibration.items()}}))
+
+
+def test_s1_exports_and_test_c_loaders(tmp_path):
+    rows = pd.DataFrame({"part": ["val", "test_B", "test_B"], "id": ["h", "b1", "h"], "family": ["human", "llama_8b", "human"],
+                         "y": [0, 1, 0], "score": [0.1, 0.9, 0.2], "knn_score": [0.3, 0.7, 0.1]})
+    test_c = pd.DataFrame({"part": ["test_C", "test_C"], "id": ["c1", "h"], "family": ["llama2_7b", "human"], "y": [1, 0],
+                           "score": [0.8, 0.1], "knn_score": [0.6, 0.2]})
+    _export(tmp_path, "m3_text_deberta-v3-base_s0", {"softmax": 0.5, "knn": 0.4, "target_fpr": 0.01}, rows, test_c)
+    _export(tmp_path, "m3_text_deberta-v3-base_s1", {"softmax": 0.5, "knn": 0.4, "target_fpr": 0.01}, rows)
+    _export(tmp_path, "m0_tfidf_logreg_s0", {"softmax": 0.5, "target_fpr": 0.01}, rows.drop(columns="knn_score"))
+    runs, replays = s1_exports(tmp_path)
+    assert {m: len(r) for m, r in runs.items()} == {"m0_tfidf_logreg": 1, "m3_text": 2, "m3_text_knn": 2}
+    knn_scores, knn_tau = runs["m3_text_knn"][0]
+    assert knn_tau == 0.4 and knn_scores["score"].tolist() == [0.3, 0.7, 0.1]
+    assert set(replays["m3_text_knn"][0]["method"]) == {"knn"}
+    tc_runs, taus = s1_test_c(tmp_path)
+    assert list(tc_runs) == ["m3_text", "m3_text_knn"] and len(tc_runs["m3_text"]) == 1   # only seed 0 has Test C
+    rows_c, tau = tc_runs["m3_text_knn"][0]
+    assert tau == 0.4 and sorted(rows_c["part"].unique()) == ["test_B", "test_C"]
+    assert rows_c.set_index("id").loc["c1", "score"] == 0.6
+    assert (taus["tau_test_C"] - taus["tau_S1"]).abs().max() == pytest.approx(1e-7)

@@ -507,3 +507,52 @@ def test_score_part_uses_frozen_threshold_and_replays_val_first(kind, deberta_di
         (directory / "sha256.json").write_text(json.dumps(inventory))
         with pytest.raises(ValueError, match="rescore it to FP32"):
             score_part(directory, "test_C", store=store, atol=1e-5, assignments=later, texts=texts)
+
+
+@pytest.mark.parametrize("kind", ["m3_text", "m3_fusion"])
+def test_embed_parts_exports_embeddings_that_reproduce_knn_scores(kind, deberta_dir, store_dir, tmp_path):
+    from functools import partial
+    from src.models.checkpoint import load, save
+    from src.models.deberta import knn_scores
+    from src.evaluation.cli import build, parser
+    from src.evaluation.drift import run_s1
+    from src.evaluation.embed import embed_parts
+    from src.evaluation.reproduce import context
+    ordered = [t for pair in zip(AI, HUMAN) for t in pair]
+    texts = {("sample", str(i)): t for i, t in enumerate(ordered)}
+    records = []
+    for i in range(len(ordered)):
+        part = "train" if i < 32 else "val" if i < 40 else "test_A"
+        record = dict(scenario="S1", fold=None, part=part, table="sample", id=str(i),
+                      label="ai" if i % 2 == 0 else "human", family="old_ai" if i % 2 == 0 else "human")
+        records.append(record)
+        if part == "test_A":
+            records.append({**record, "part": "test_B"})
+    rows = pd.DataFrame(records)
+    rows.to_parquet(tmp_path / "assignments.parquet")
+    for knn in (True, False):
+        args = parser().parse_args(["s1", "--model", kind, "--store", str(store_dir), "--backbone", deberta_dir,
+                                    "--epochs", "1", "--batch-size", "8", "--m3-precision", "fp32",
+                                    "--assignments", str(tmp_path / "assignments.parquet"), *(["--knn"] if knn else []),
+                                    "--seed", "0" if knn else "1"])
+        model = build(args)
+        model.run_context = context(args, model)
+        model.checkpoint_dir = tmp_path / f"checkpoints_{knn}"
+        model.save = partial(save, model, kind=kind, pair=args.pair) if not hasattr(model, "save") else model.save
+        run_s1(model, rows, texts, typo_rate=None)
+        directory = model.checkpoint_dir / "S1" / model.name
+        store = str(store_dir) if kind == "m3_fusion" else None
+        if not knn:
+            with pytest.raises(ValueError, match="no kNN index"):
+                embed_parts(directory, store=store, assignments=rows, texts=texts)
+            continue
+        arrays, report = embed_parts(directory, store=store, atol=1e-5, assignments=rows, texts=texts)
+        assert report["parts"] == {"val": 8, "test_A": 8, "test_B": 8} and report["replay_max_abs_change_knn"] <= 1e-5
+        np.savez(tmp_path / "e.npz", **arrays)
+        saved = np.load(tmp_path / "e.npz")
+        reference = load(directory, store_dir=store)
+        test_b = rows[rows["part"] == "test_B"]
+        assert saved["test_B/id"].tolist() == test_b["id"].tolist() and saved["test_B/y"].tolist() == [1, 0] * 4
+        assert saved["index"].shape == (32, saved["test_B/z"].shape[1]) and int(saved["k"]) == reference.k
+        np.testing.assert_allclose(knn_scores(saved["test_B/z"], saved["index"], saved["index_y"], int(saved["k"])),
+                                   reference.score_knn([texts[("sample", i)] for i in test_b["id"]]), atol=1e-5)

@@ -4,7 +4,11 @@ and the Test A -> Test B drop. Test C pairs each old-model essay with the main-m
 An essay's hit is the share of seeds that flag it (each seed with its own val threshold). Each set is resampled
 with a seed derived from its name, so two models scored on the same essays are paired."""
 
+import json
+import re
 import zlib
+from collections import defaultdict
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -14,6 +18,50 @@ from .metrics import difference_ci, hits_ci, verdict
 H1A_DROP = 0.20  # fixed before the runs
 DROPS = (("Test A", "Test B"), ("Test A on-topic", "Test B"), ("Test A prompt-balanced", "Test B prompt-balanced"))
 H1B_BANDS = ((0, 300, "≤ 300"), (300, 500, "325–500"), (500, np.inf, "≥ 525"))  # target words, multiples of 25
+
+
+METHODS = (("softmax", "score"), ("knn", "knn_score"))
+
+
+def _model_name(checkpoint):
+    """Checkpoint folder -> model name without seed, backbone and scorer pair."""
+    return re.sub(r"_s\d+$", "", checkpoint).replace("_deberta-v3-base", "").replace("_olmo2_1b", "")
+
+
+def s1_exports(folder):
+    """S1 exports in `folder` -> ({model: [(scores, tau)]}, {model: [replay rows]}), one entry per seed."""
+    runs, replays = defaultdict(list), defaultdict(list)
+    for checkpoint in sorted(p for p in Path(folder).iterdir() if p.is_dir()):
+        base = _model_name(checkpoint.name)
+        scores = pd.read_parquet(checkpoint / "scores.parquet")
+        calibration = json.loads((checkpoint / "calibration.json").read_text(encoding="utf-8"))
+        results = pd.DataFrame(json.loads((checkpoint / "replay.json").read_text(encoding="utf-8"))["results"])
+        for method, column in METHODS:
+            if method in calibration:
+                model = base if method == "softmax" else f"{base}_knn"
+                runs[model].append((scores.assign(score=scores[column]), calibration[method]))
+                replays[model].append(results[results["method"] == method].assign(checkpoint=checkpoint.name))
+    return runs, replays
+
+
+def s1_test_c(folder):
+    """Checkpoints with `test_C/` scores -> ({model: [(test_B + test_C rows, S1 tau)]}, thresholds table)."""
+    runs, taus = defaultdict(list), []
+    for report in sorted(Path(folder).glob("*/test_C/score.json")):
+        checkpoint = report.parent.parent
+        calibration = json.loads((checkpoint / "calibration.json").read_text(encoding="utf-8"))
+        replayed = json.loads(report.read_text(encoding="utf-8"))["calibration"]
+        test_b = pd.read_parquet(checkpoint / "scores.parquet")
+        parts = (test_b[test_b["part"] == "test_B"], pd.read_parquet(report.parent / "scores.parquet"))
+        for method, column in METHODS:
+            if method in calibration:
+                model = _model_name(checkpoint.name) + ("" if method == "softmax" else "_knn")
+                rows = pd.concat([p[["part", "id", "family", "y", column]].rename(columns={column: "score"}) for p in parts],
+                                 ignore_index=True)
+                runs[model].append((rows, calibration[method]))
+                taus.append({"checkpoint": checkpoint.name, "method": method, "tau_S1": calibration[method],
+                             "tau_test_C": replayed.get(method)})
+    return runs, pd.DataFrame(taus)
 
 
 def s1_meta(s1_dir="data/processed/s1"):
