@@ -17,8 +17,8 @@ from .metrics import evaluate
 from .reproduce import configure_torch, sha256
 
 
-def score_part(directory, part, scenario="S1", fold=None, store=None, atol=1e-6, assignments=None, texts=None):
-    """-> (scored rows of the part, report)"""
+def load_checked(directory, store=None):
+    """Load a checkpoint after checking its sha256 inventory."""
     from ..models.checkpoint import load
     directory = Path(directory)
     inventory = json.loads((directory / "sha256.json").read_text(encoding="utf-8"))
@@ -31,6 +31,13 @@ def score_part(directory, part, scenario="S1", fold=None, store=None, atol=1e-6,
     model = load(directory, store_dir=store)
     if getattr(model, "inference_precision", "fp32") != "fp32":
         raise ValueError("M3 checkpoint scores in BF16: rescore it to FP32 first (src.evaluation.rescore)")
+    return model
+
+
+def score_part(directory, part, scenario="S1", fold=None, store=None, atol=1e-6, assignments=None, texts=None):
+    """-> (scored rows of the part, report)"""
+    directory = Path(directory)
+    model = load_checked(directory, store)
     calibration = json.loads((directory / "calibration.json").read_text(encoding="utf-8"))
     stored = pd.read_parquet(directory / "evaluation.parquet")
     methods = [("softmax", "score", model.score)]
