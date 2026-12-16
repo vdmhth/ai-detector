@@ -1,0 +1,229 @@
+$ python -m src.evaluation s3 --model m3_text --seed 0 --folds all --run-id s3_m3_text_s0_all --checkpoint-dir /kaggle/working/checkpoints --knn
+Run: s3_m3_text_s0_all
+Results: data/results/s3_m3_text_s0_all
+Checkpoints: /kaggle/working/checkpoints/s3_m3_text_s0_all
+[13:46:27] S3 m3_text_deberta-v3-base_s0: fold all (1/1), fit on 8,687 essays
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:07, 26.33it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1621.11it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: /tmp/assets/microsoft__deberta-v3-base
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] The tokenizer you are loading from '/tmp/assets/microsoft__deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+  train: 8,687 essays, 2 epochs, 1,086 steps, batch 16, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/2 step 1/1086 loss 0.6987 | 0.1 min, ETA 81.4 min
+  epoch 1/2 step 100/1086 loss 0.1444 | 6.5 min, ETA 64.4 min
+  epoch 1/2 step 200/1086 loss 0.0429 | 13.0 min, ETA 57.8 min
+  epoch 1/2 step 300/1086 loss 0.0222 | 19.6 min, ETA 51.3 min
+  epoch 1/2 step 400/1086 loss 0.0147 | 26.1 min, ETA 44.7 min
+  epoch 1/2 step 500/1086 loss 0.0115 | 32.6 min, ETA 38.2 min
+  epoch 2/2 step 600/1086 loss 0.0097 | 39.1 min, ETA 31.7 min
+  epoch 2/2 step 700/1086 loss 0.0077 | 45.6 min, ETA 25.2 min
+  epoch 2/2 step 800/1086 loss 0.0066 | 52.1 min, ETA 18.6 min
+  epoch 2/2 step 900/1086 loss 0.0060 | 58.7 min, ETA 12.1 min
+  epoch 2/2 step 1000/1086 loss 0.0056 | 65.2 min, ETA 5.6 min
+  epoch 2/2 step 1086/1086 loss 0.0056 | 70.8 min, ETA 0.0 min
+[15:00:48] choosing K on val
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.70it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.70it/s]
+[15:01:32] checkpoint saved: /kaggle/working/checkpoints/s3_m3_text_s0_all/S3/m3_text_deberta-v3-base_s0/all
+[15:01:33] score val: 1,800 essays
+[15:02:58] score test: 1,747 essays
+[15:04:20] score test_typos: 1,747 essays
+-> data/results/s3_m3_text_s0_all/S3_m3_text_deberta-v3-base_s0.json
+{
+  "model": "m3_text_deberta-v3-base_s0",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "all": 0.006145056802779436
+  },
+  "lofo_mean": {
+    "n_folds": 0,
+    "auroc": null,
+    "tpr": null,
+    "fpr": null
+  },
+  "results": [
+    {
+      "fold": "all",
+      "part": "val",
+      "family": "all",
+      "n_ai": 300,
+      "n_human": 1500,
+      "auroc": 0.9999933333333333,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "all",
+      "n_ai": 247,
+      "n_human": 1500,
+      "auroc": 0.9998488529014845,
+      "tpr": 0.9959514170040485,
+      "fpr": 0.007333333333333333
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.007333333333333333
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9996190476190476,
+      "tpr": 0.9897959183673469,
+      "fpr": 0.007333333333333333
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 247,
+      "n_human": 1500,
+      "auroc": 0.9997408906882591,
+      "tpr": 0.9959514170040485,
+      "fpr": 0.005333333333333333
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 0.9999999999999999,
+      "tpr": 1.0,
+      "fpr": 0.005333333333333333
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9993469387755103,
+      "tpr": 0.9897959183673469,
+      "fpr": 0.005333333333333333
+    }
+  ]
+}
+[15:05:46] S3 m3_text_deberta-v3-base_knn_s0: fold all (1/1), fit on 8,687 essays
+[15:05:47] score val: 1,800 essays
+[15:05:47] score test: 1,747 essays
+[15:05:47] score test_typos: 1,747 essays
+-> data/results/s3_m3_text_s0_all/S3_m3_text_deberta-v3-base_knn_s0.json
+{
+  "model": "m3_text_deberta-v3-base_knn_s0",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "all": 0.0
+  },
+  "lofo_mean": {
+    "n_folds": 0,
+    "auroc": null,
+    "tpr": null,
+    "fpr": null
+  },
+  "results": [
+    {
+      "fold": "all",
+      "part": "val",
+      "family": "all",
+      "n_ai": 300,
+      "n_human": 1500,
+      "auroc": 0.9999933333333333,
+      "tpr": 1.0,
+      "fpr": 0.002
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "all",
+      "n_ai": 247,
+      "n_human": 1500,
+      "auroc": 0.9979730094466936,
+      "tpr": 0.9959514170040485,
+      "fpr": 0.0013333333333333333
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.0013333333333333333
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9948911564625851,
+      "tpr": 0.9897959183673469,
+      "fpr": 0.0013333333333333333
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 247,
+      "n_human": 1500,
+      "auroc": 0.9979716599190281,
+      "tpr": 0.9959514170040485,
+      "fpr": 0.0006666666666666666
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.0006666666666666666
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9948877551020409,
+      "tpr": 0.9897959183673469,
+      "fpr": 0.0006666666666666666
+    }
+  ],
+  "k": [
+    5
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s3_m3_text_s0_all/S3/m3_text_deberta-v3-base_s0/all --atol 1e-4 --auroc-atol 1e-4
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 5284.55it/s]

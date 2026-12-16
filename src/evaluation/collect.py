@@ -3,12 +3,13 @@
 python -m src.evaluation.collect ZIP [--root .]
 
 Destinations by top folder in the zip:
-  S3/<job>/                     -> data/results/S3/<job>/
+  S3/ S4/ S4C/<job>/            -> data/results/<scenario>/<job>/
   S1/<run>/                     -> data/results/S1_supcon/<checkpoint>/ (SupCon runs), as an S1 export
-  test_C/<checkpoint>/          -> data/results/S1/<checkpoint>/test_C/
+  test_C/ test_W/<checkpoint>/  -> data/results/S1/<checkpoint>/<part>/
+  tfia/ tfia_s3/                -> data/results/<folder>/
   logprob/<pair>/               -> data/processed/logprob/<pair>/ (meta.json must match)
   anything else                 -> data/results/kaggle/<zip name>/
-The report lists unfinished jobs, S3 runs without a replay report and Test C thresholds vs the S1 export."""
+The report lists unfinished jobs, runs without a replay report and Test C / test_W thresholds vs the S1 export."""
 
 import argparse
 import io
@@ -20,6 +21,7 @@ from pathlib import Path, PurePosixPath
 import pandas as pd
 
 JOIN = ["part", "table", "id"]
+FOLD_SCENARIOS = ("S3", "S4", "S4C")
 
 
 def _s1_export(members):
@@ -61,10 +63,12 @@ def plan(zip_path, root="."):
             if top == "S1" and len(parts) > 2:
                 supcon.setdefault(parts[1], {})["/".join(parts[2:])] = data
                 continue
-            if top == "S3" and len(parts) > 2:
-                destination = root / "data/results/S3" / Path(*parts[1:])
-            elif top == "test_C" and len(parts) > 2:
-                destination = root / "data/results/S1" / parts[1] / "test_C" / Path(*parts[2:])
+            if top in FOLD_SCENARIOS and len(parts) > 2:
+                destination = root / "data/results" / top / Path(*parts[1:])
+            elif top in ("test_C", "test_W") and len(parts) > 2:
+                destination = root / "data/results/S1" / parts[1] / top / Path(*parts[2:])
+            elif top in ("tfia", "tfia_s3") and len(parts) > 1:
+                destination = root / "data/results" / top / Path(*parts[1:])
             elif top == "logprob" and len(parts) > 2:
                 destination = root / "data/processed/logprob" / Path(*parts[1:])
             else:
@@ -77,22 +81,25 @@ def plan(zip_path, root="."):
 
 
 def checks(files, root="."):
-    """Job status, S3 runs without a replay report, Test C tau vs the S1 export of the same checkpoint."""
+    """Unfinished jobs, runs without a replay report, Test C / test_W thresholds vs the S1 export."""
     root = Path(root)
     out = {"jobs_not_ok": [], "s3_runs_without_replay": [], "test_C_tau": []}
     for path, data in files.items():
         if path.name == "jobs.csv":
             jobs = pd.read_csv(io.BytesIO(data))
-            out["jobs_not_ok"] += jobs.loc[~jobs["status"].isin(["OK", "done earlier"]), ["job", "status"]].values.tolist()
-    s3 = root / "data/results/S3"
+            name = jobs.columns[0]                       # `job` or `checkpoint`
+            out["jobs_not_ok"] += jobs.loc[~jobs["status"].isin(["OK", "done earlier"]), [name, "status"]].values.tolist()
     for path in files:
-        if path.parent.parent == s3 and re.fullmatch(r"S3_.+\.json", path.name):
+        scenario = path.parent.parent.name
+        if (scenario in FOLD_SCENARIOS and path.parent.parent.parent == root / "data/results"
+                and re.fullmatch(rf"{scenario}_.+\.json", path.name)):
             if not any(p.parent == path.parent and p.name.startswith("replay_") and files[p] for p in files):
                 out["s3_runs_without_replay"].append(path.parent.name)
-        if path.name == "score.json" and path.parent.name == "test_C":
+        if path.name == "score.json" and path.parent.name in ("test_C", "test_W"):
             stored = path.parent.parent / "calibration.json"
             tau = json.loads(files[path])["calibration"]
-            row = {"checkpoint": path.parent.parent.name, **{f"tau_{k}": tau[k] for k in ("softmax", "knn") if k in tau}}
+            row = {"checkpoint": path.parent.parent.name, "part": path.parent.name,
+                   **{f"tau_{k}": tau[k] for k in ("softmax", "knn") if k in tau}}
             if stored.exists():
                 s1 = json.loads(stored.read_text(encoding="utf-8"))
                 row["max_abs_diff_vs_S1"] = max(abs(tau[k] - s1[k]) for k in ("softmax", "knn") if k in tau and k in s1)

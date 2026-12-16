@@ -1,0 +1,160 @@
+$ python -m src.evaluation.rescore /tmp/run_all/testC_m3_text_deberta-v3-base_s2/m3_text_deberta-v3-base_s2 /tmp/run_all/testC_m3_text_deberta-v3-base_s2/m3_text_deberta-v3-base_s2_fp32
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 5797.48it/s]
+{
+  "out": "/tmp/run_all/testC_m3_text_deberta-v3-base_s2/m3_text_deberta-v3-base_s2_fp32",
+  "k": 200,
+  "calibration": {
+    "softmax": 0.006737100426107645,
+    "target_fpr": 0.01,
+    "knn": 0.024739088490605354
+  },
+  "before": {
+    "inference_precision": "bf16",
+    "k": 200,
+    "calibration": {
+      "softmax": 0.006903838366270065,
+      "target_fpr": 0.01,
+      "knn": 0.02473522536456585
+    }
+  },
+  "max_abs_score_change": {
+    "softmax": 0.06394493579864502,
+    "knn": 0.13338738679885864
+  },
+  "results_all": {
+    "softmax": [
+      {
+        "part": "val",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9999536500579375,
+        "tpr": 0.9982618771726536,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_A",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9998122827346465,
+        "tpr": 0.9976825028968713,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_B",
+        "family": "all",
+        "n_ai": 3136,
+        "n_human": 1500,
+        "auroc": 0.9979633290816328,
+        "tpr": 0.9872448979591837,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_A_typos",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9997925840092701,
+        "tpr": 0.9971031286210892,
+        "fpr": 0.004
+      },
+      {
+        "part": "test_B_typos",
+        "family": "all",
+        "n_ai": 3136,
+        "n_human": 1500,
+        "auroc": 0.9976195790816327,
+        "tpr": 0.967155612244898,
+        "fpr": 0.004
+      }
+    ],
+    "knn": [
+      {
+        "part": "val",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9999354963306295,
+        "tpr": 0.9982618771726536,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_A",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.999031865585168,
+        "tpr": 0.9976825028968713,
+        "fpr": 0.007333333333333333
+      },
+      {
+        "part": "test_B",
+        "family": "all",
+        "n_ai": 3136,
+        "n_human": 1500,
+        "auroc": 0.9966319090136054,
+        "tpr": 0.9853316326530612,
+        "fpr": 0.007333333333333333
+      },
+      {
+        "part": "test_A_typos",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9996021629972963,
+        "tpr": 0.9971031286210892,
+        "fpr": 0.005333333333333333
+      },
+      {
+        "part": "test_B_typos",
+        "family": "all",
+        "n_ai": 3136,
+        "n_human": 1500,
+        "auroc": 0.9937752976190476,
+        "tpr": 0.9630102040816326,
+        "fpr": 0.005333333333333333
+      }
+    ]
+  }
+}
+$ python -m src.evaluation.score /tmp/run_all/testC_m3_text_deberta-v3-base_s2/m3_text_deberta-v3-base_s2_fp32 /tmp/run_all_export/test_C/m3_text_deberta-v3-base_s2 --part test_C --atol 1e-4
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 5322.79it/s]
+{
+  "checkpoint": "m3_text_deberta-v3-base_s2_fp32",
+  "scenario": "S1",
+  "part": "test_C",
+  "fold": null,
+  "calibration": {
+    "softmax": 0.006737100426107645,
+    "target_fpr": 0.01,
+    "knn": 0.024739088490605354
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0,
+    "knn": 0.0
+  },
+  "atol": 0.0001,
+  "results_all": [
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "all",
+      "n_ai": 289,
+      "n_human": 1500,
+      "auroc": 0.9999815455594002,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "method": "knn",
+      "part": "test_C",
+      "family": "all",
+      "n_ai": 289,
+      "n_human": 1500,
+      "auroc": 0.9999815455594003,
+      "tpr": 1.0,
+      "fpr": 0.007333333333333333
+    }
+  ]
+}

@@ -44,10 +44,10 @@ def s1_exports(folder):
     return runs, replays
 
 
-def s1_test_c(folder):
-    """Checkpoints with `test_C/` scores -> ({model: [(test_B + test_C rows, S1 tau)]}, thresholds table)."""
+def s1_test_c(folder, part="test_C"):
+    """Checkpoints with `<part>/` scores -> ({model: [(test_B + part rows, S1 tau)]}, thresholds table)."""
     runs, taus = defaultdict(list), []
-    for report in sorted(Path(folder).glob("*/test_C/score.json")):
+    for report in sorted(Path(folder).glob(f"*/{part}/score.json")):
         checkpoint = report.parent.parent
         calibration = json.loads((checkpoint / "calibration.json").read_text(encoding="utf-8"))
         replayed = json.loads(report.read_text(encoding="utf-8"))["calibration"]
@@ -60,7 +60,7 @@ def s1_test_c(folder):
                                  ignore_index=True)
                 runs[model].append((rows, calibration[method]))
                 taus.append({"checkpoint": checkpoint.name, "method": method, "tau_S1": calibration[method],
-                             "tau_test_C": replayed.get(method)})
+                             f"tau_{part}": replayed.get(method)})
     return runs, pd.DataFrame(taus)
 
 

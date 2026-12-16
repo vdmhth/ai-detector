@@ -1,0 +1,47 @@
+$ python -m src.evaluation s3 --model m1 --seed 0 --folds gemma4_e4b --run-id s3_m1_s0_gemma4_e4b --checkpoint-dir /kaggle/working/checkpoints
+Run: s3_m1_s0_gemma4_e4b
+Results: data/results/s3_m1_s0_gemma4_e4b
+Checkpoints: /kaggle/working/checkpoints/s3_m1_s0_gemma4_e4b
+[17:20:36] S3 m1_binoculars_olmo2_1b: fold gemma4_e4b (1/1), fit on 8,147 essays
+[17:20:36] checkpoint saved: /kaggle/working/checkpoints/s3_m1_s0_gemma4_e4b/S3/m1_binoculars_olmo2_1b/gemma4_e4b
+[17:20:36] score val: 1,740 essays
+[17:20:36] score test: 2,100 essays
+-> data/results/s3_m1_s0_gemma4_e4b/S3_m1_binoculars_olmo2_1b.json
+{
+  "model": "m1_binoculars_olmo2_1b",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "gemma4_e4b": -0.8283702731132507
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.987508888888889,
+    "tpr": 0.8616666666666667,
+    "fpr": 0.01
+  },
+  "results": [
+    {
+      "fold": "gemma4_e4b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 0.9620333333333333,
+      "tpr": 0.8458333333333333,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "gemma4_e4b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.987508888888889,
+      "tpr": 0.8616666666666667,
+      "fpr": 0.01
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s3_m1_s0_gemma4_e4b/S3/m1_binoculars_olmo2_1b/gemma4_e4b --store /tmp/dl/data/processed/logprob/olmo2_1b

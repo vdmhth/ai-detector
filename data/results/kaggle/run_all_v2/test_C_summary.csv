@@ -1,0 +1,10 @@
+checkpoint,method,family,tpr,fpr,auroc,model
+m2_logprob_cnn_olmo2_1b_s0,softmax,all,0.9619377162629758,0.007333333333333333,0.9968304498269898,m2_logprob_cnn_olmo2_1b
+m2_logprob_cnn_olmo2_1b_s0,softmax,llama2_7b,0.9722222222222222,0.007333333333333333,0.9975555555555556,m2_logprob_cnn_olmo2_1b
+m2_logprob_cnn_olmo2_1b_s0,softmax,mistral_7b_v01,0.9517241379310345,0.007333333333333333,0.9961103448275862,m2_logprob_cnn_olmo2_1b
+m2_logprob_cnn_olmo2_1b_s1,softmax,all,0.9619377162629758,0.007333333333333333,0.9976885813148789,m2_logprob_cnn_olmo2_1b
+m2_logprob_cnn_olmo2_1b_s1,softmax,llama2_7b,0.9722222222222222,0.007333333333333333,0.9987152777777778,m2_logprob_cnn_olmo2_1b
+m2_logprob_cnn_olmo2_1b_s1,softmax,mistral_7b_v01,0.9517241379310345,0.007333333333333333,0.9966689655172414,m2_logprob_cnn_olmo2_1b
+m2_logprob_cnn_olmo2_1b_s2,softmax,all,0.9757785467128027,0.008,0.9984555940023068,m2_logprob_cnn_olmo2_1b
+m2_logprob_cnn_olmo2_1b_s2,softmax,llama2_7b,0.9791666666666666,0.008,0.9993981481481481,m2_logprob_cnn_olmo2_1b
+m2_logprob_cnn_olmo2_1b_s2,softmax,mistral_7b_v01,0.9724137931034482,0.008,0.9975195402298851,m2_logprob_cnn_olmo2_1b

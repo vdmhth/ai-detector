@@ -1,0 +1,98 @@
+$ python -m src.evaluation s3 --model m0_style --seed 0 --folds all --run-id s3_m0_style_s0_all --checkpoint-dir /kaggle/working/checkpoints
+Run: s3_m0_style_s0_all
+Results: data/results/s3_m0_style_s0_all
+Checkpoints: /kaggle/working/checkpoints/s3_m0_style_s0_all
+[17:13:40] S3 m0_style_hgb_s0: fold all (1/1), fit on 8,687 essays
+[17:13:51] checkpoint saved: /kaggle/working/checkpoints/s3_m0_style_s0_all/S3/m0_style_hgb_s0/all
+[17:13:51] score val: 1,800 essays
+[17:13:53] score test: 1,747 essays
+[17:13:55] score test_typos: 1,747 essays
+-> data/results/s3_m0_style_s0_all/S3_m0_style_hgb_s0.json
+{
+  "model": "m0_style_hgb_s0",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "all": 0.8534531671673639
+  },
+  "lofo_mean": {
+    "n_folds": 0,
+    "auroc": null,
+    "tpr": null,
+    "fpr": null
+  },
+  "results": [
+    {
+      "fold": "all",
+      "part": "val",
+      "family": "all",
+      "n_ai": 300,
+      "n_human": 1500,
+      "auroc": 0.994488888888889,
+      "tpr": 0.9166666666666666,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "all",
+      "n_ai": 247,
+      "n_human": 1500,
+      "auroc": 0.9781349527665318,
+      "tpr": 0.680161943319838,
+      "fpr": 0.010666666666666666
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 0.9763266219239374,
+      "tpr": 0.6375838926174496,
+      "fpr": 0.010666666666666666
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9808843537414966,
+      "tpr": 0.7448979591836735,
+      "fpr": 0.010666666666666666
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 247,
+      "n_human": 1500,
+      "auroc": 0.9762375168690958,
+      "tpr": 0.708502024291498,
+      "fpr": 0.012
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 0.9771901565995527,
+      "tpr": 0.6711409395973155,
+      "fpr": 0.012
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9747891156462586,
+      "tpr": 0.7653061224489796,
+      "fpr": 0.012
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s3_m0_style_s0_all/S3/m0_style_hgb_s0/all

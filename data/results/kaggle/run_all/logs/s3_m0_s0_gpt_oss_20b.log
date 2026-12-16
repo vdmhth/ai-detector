@@ -1,0 +1,58 @@
+$ python -m src.evaluation s3 --model m0 --seed 0 --folds gpt_oss_20b --run-id s3_m0_s0_gpt_oss_20b --checkpoint-dir /kaggle/working/checkpoints
+Run: s3_m0_s0_gpt_oss_20b
+Results: data/results/s3_m0_s0_gpt_oss_20b
+Checkpoints: /kaggle/working/checkpoints/s3_m0_s0_gpt_oss_20b
+[17:11:02] S3 m0_tfidf_logreg_s0: fold gpt_oss_20b (1/1), fit on 8,150 essays
+[17:11:35] checkpoint saved: /kaggle/working/checkpoints/s3_m0_s0_gpt_oss_20b/S3/m0_tfidf_logreg_s0/gpt_oss_20b
+[17:11:35] score val: 1,740 essays
+[17:11:41] score test: 2,097 essays
+[17:11:47] score test_typos: 2,097 essays
+-> data/results/s3_m0_s0_gpt_oss_20b/S3_m0_tfidf_logreg_s0.json
+{
+  "model": "m0_tfidf_logreg_s0",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "gpt_oss_20b": 0.18429515385967465
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.999997766610832,
+    "tpr": 1.0,
+    "fpr": 0.014
+  },
+  "results": [
+    {
+      "fold": "gpt_oss_20b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 0.9999972222222222,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "gpt_oss_20b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.999997766610832,
+      "tpr": 1.0,
+      "fpr": 0.014
+    },
+    {
+      "fold": "gpt_oss_20b",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.999997766610832,
+      "tpr": 1.0,
+      "fpr": 0.014666666666666666
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s3_m0_s0_gpt_oss_20b/S3/m0_tfidf_logreg_s0/gpt_oss_20b

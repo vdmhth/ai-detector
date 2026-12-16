@@ -1,0 +1,149 @@
+$ python -m src.evaluation s3 --model m3_text --seed 1 --folds mistral_8b --run-id s3_m3_text_s1_mistral_8b --checkpoint-dir /tmp/run_all/checkpoints --knn
+Run: s3_m3_text_s1_mistral_8b
+Results: data/results/s3_m3_text_s1_mistral_8b
+Checkpoints: /tmp/run_all/checkpoints/s3_m3_text_s1_mistral_8b
+[20:16:27] S3 m3_text_deberta-v3-base_s1: fold mistral_8b (1/1), fit on 8,154 essays
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:07, 25.73it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1585.50it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: /tmp/assets/microsoft__deberta-v3-base
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] The tokenizer you are loading from '/tmp/assets/microsoft__deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+  train: 8,154 essays, 2 epochs, 1,020 steps, batch 16, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/2 step 1/1020 loss 0.6807 | 0.1 min, ETA 76.0 min
+  epoch 1/2 step 100/1020 loss 0.3563 | 6.5 min, ETA 59.7 min
+  epoch 1/2 step 200/1020 loss 0.1620 | 13.0 min, ETA 53.2 min
+  epoch 1/2 step 300/1020 loss 0.0232 | 19.5 min, ETA 46.7 min
+  epoch 1/2 step 400/1020 loss 0.0152 | 26.0 min, ETA 40.2 min
+  epoch 1/2 step 500/1020 loss 0.0105 | 32.5 min, ETA 33.8 min
+  epoch 2/2 step 600/1020 loss 0.0092 | 38.9 min, ETA 27.2 min
+  epoch 2/2 step 700/1020 loss 0.0076 | 45.4 min, ETA 20.8 min
+  epoch 2/2 step 800/1020 loss 0.0066 | 51.9 min, ETA 14.3 min
+  epoch 2/2 step 900/1020 loss 0.0063 | 58.4 min, ETA 7.8 min
+  epoch 2/2 step 1000/1020 loss 0.0061 | 64.9 min, ETA 1.3 min
+  epoch 2/2 step 1020/1020 loss 0.0059 | 66.2 min, ETA 0.0 min
+[21:25:58] choosing K on val
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.65it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.65it/s]
+[21:26:41] checkpoint saved: /tmp/run_all/checkpoints/s3_m3_text_s1_mistral_8b/S3/m3_text_deberta-v3-base_s1/mistral_8b
+[21:26:42] score val: 1,740 essays
+[21:28:04] score test: 2,093 essays
+[21:29:45] score test_typos: 2,093 essays
+-> data/results/s3_m3_text_s1_mistral_8b/S3_m3_text_deberta-v3-base_s1.json
+{
+  "model": "m3_text_deberta-v3-base_s1",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "mistral_8b": 0.016070490702986717
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9999910061832489,
+    "tpr": 1.0,
+    "fpr": 0.008
+  },
+  "results": [
+    {
+      "fold": "mistral_8b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "mistral_8b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 0.9999910061832489,
+      "tpr": 1.0,
+      "fpr": 0.008
+    },
+    {
+      "fold": "mistral_8b",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 0.9999932546374368,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    }
+  ]
+}
+[21:31:29] S3 m3_text_deberta-v3-base_knn_s1: fold mistral_8b (1/1), fit on 8,154 essays
+[21:31:29] score val: 1,740 essays
+[21:31:29] score test: 2,093 essays
+[21:31:29] score test_typos: 2,093 essays
+-> data/results/s3_m3_text_s1_mistral_8b/S3_m3_text_deberta-v3-base_knn_s1.json
+{
+  "model": "m3_text_deberta-v3-base_knn_s1",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "mistral_8b": 0.0
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9974704890387858,
+    "tpr": 0.9949409780775716,
+    "fpr": 0.0
+  },
+  "results": [
+    {
+      "fold": "mistral_8b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.0
+    },
+    {
+      "fold": "mistral_8b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 0.9974704890387858,
+      "tpr": 0.9949409780775716,
+      "fpr": 0.0
+    },
+    {
+      "fold": "mistral_8b",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 0.9971371557054524,
+      "tpr": 0.9949409780775716,
+      "fpr": 0.0006666666666666666
+    }
+  ],
+  "k": [
+    1
+  ]
+}
+$ python -m src.evaluation.reproduce /tmp/run_all/checkpoints/s3_m3_text_s1_mistral_8b/S3/m3_text_deberta-v3-base_s1/mistral_8b --atol 1e-4 --auroc-atol 1e-4
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 5467.77it/s]

@@ -1,0 +1,98 @@
+job,status
+s3_m3_fusion_s0_all,OK
+s3_m3_fusion_s0_gemma4_e4b,OK
+s3_m3_fusion_s0_gpt_oss_20b,OK
+s3_m3_fusion_s0_llama_8b,OK
+s3_m3_fusion_s0_mistral_8b,OK
+s3_m3_fusion_s0_qwen_9b,OK
+s3_m3_text_s0_all,OK
+s3_m3_text_s0_gemma4_e4b,OK
+s3_m3_text_s0_gpt_oss_20b,OK
+s3_m3_text_s0_llama_8b,OK
+s3_m3_text_s0_mistral_8b,OK
+s3_m3_text_s0_qwen_9b,OK
+testC_m3_fusion_deberta-v3-base_olmo2_1b_s0,OK
+testC_m3_fusion_deberta-v3-base_olmo2_1b_s1,OK
+testC_m3_fusion_deberta-v3-base_olmo2_1b_s2,OK
+testC_m3_text_deberta-v3-base_s0,OK
+testC_m3_text_deberta-v3-base_s1,OK
+testC_m3_text_deberta-v3-base_s2,OK
+s3_m2_s0_all,OK
+s3_m2_s0_gemma4_e4b,OK
+s3_m2_s0_gpt_oss_20b,OK
+s3_m2_s0_llama_8b,OK
+s3_m2_s0_mistral_8b,OK
+s3_m2_s0_qwen_9b,OK
+s3_m0_s0_all,OK
+s3_m0_s0_gemma4_e4b,OK
+s3_m0_s0_gpt_oss_20b,OK
+s3_m0_s0_llama_8b,OK
+s3_m0_s0_mistral_8b,OK
+s3_m0_s0_qwen_9b,OK
+s3_m0_style_s0_all,OK
+s3_m0_style_s0_gemma4_e4b,OK
+s3_m0_style_s0_gpt_oss_20b,OK
+s3_m0_style_s0_llama_8b,OK
+s3_m0_style_s0_mistral_8b,OK
+s3_m0_style_s0_qwen_9b,OK
+s3_m0_tfidf_style_s0_all,OK
+s3_m0_tfidf_style_s0_gemma4_e4b,OK
+s3_m0_tfidf_style_s0_gpt_oss_20b,OK
+s3_m0_tfidf_style_s0_llama_8b,OK
+s3_m0_tfidf_style_s0_mistral_8b,OK
+s3_m0_tfidf_style_s0_qwen_9b,OK
+s3_m1_s0_all,OK
+s3_m1_s0_gemma4_e4b,OK
+s3_m1_s0_gpt_oss_20b,OK
+s3_m1_s0_llama_8b,OK
+s3_m1_s0_mistral_8b,OK
+s3_m1_s0_qwen_9b,OK
+testC_m0_tfidf_logreg_s0,OK
+testC_m0_tfidf_logreg_s1,OK
+testC_m0_tfidf_logreg_s2,OK
+testC_m0_style_hgb_s0,OK
+testC_m0_style_hgb_s1,OK
+testC_m0_style_hgb_s2,OK
+testC_m0_tfidf_style_logreg_s0,OK
+testC_m0_tfidf_style_logreg_s1,OK
+testC_m0_tfidf_style_logreg_s2,OK
+testC_m1_binoculars_olmo2_1b,OK
+testC_m2_logprob_cnn_olmo2_1b_s0,FAIL exit 1: src.evaluation.score /tmp/run_all/testC_m2_logprob_cnn_olmo2_1b_s0/m2_logprob_cnn_olmo2_1b_s0 (see logs/testC_m2_logprob_cnn_olmo2_1b_s0.log)
+testC_m2_logprob_cnn_olmo2_1b_s1,FAIL exit 1: src.evaluation.score /tmp/run_all/testC_m2_logprob_cnn_olmo2_1b_s1/m2_logprob_cnn_olmo2_1b_s1 (see logs/testC_m2_logprob_cnn_olmo2_1b_s1.log)
+testC_m2_logprob_cnn_olmo2_1b_s2,FAIL exit 1: src.evaluation.score /tmp/run_all/testC_m2_logprob_cnn_olmo2_1b_s2/m2_logprob_cnn_olmo2_1b_s2 (see logs/testC_m2_logprob_cnn_olmo2_1b_s2.log)
+s3_m3_fusion_s1_all,OK
+s3_m3_fusion_s1_gemma4_e4b,OK
+s3_m3_fusion_s1_gpt_oss_20b,OK
+s3_m3_fusion_s1_llama_8b,OK
+s3_m3_fusion_s1_mistral_8b,OK
+s3_m3_fusion_s1_qwen_9b,OK
+s3_m3_text_s1_all,OK
+s3_m3_text_s1_gemma4_e4b,OK
+s3_m3_text_s1_gpt_oss_20b,OK
+s3_m3_text_s1_llama_8b,OK
+s3_m3_text_s1_mistral_8b,OK
+s3_m3_text_s1_qwen_9b,OK
+s3_m2_s1_all,OK
+s3_m2_s1_gemma4_e4b,OK
+s3_m2_s1_gpt_oss_20b,OK
+s3_m2_s1_llama_8b,OK
+s3_m2_s1_mistral_8b,OK
+s3_m2_s1_qwen_9b,OK
+s3_m3_fusion_s2_all,OK
+s3_m3_fusion_s2_gemma4_e4b,OK
+s3_m3_fusion_s2_gpt_oss_20b,OK
+s3_m3_fusion_s2_llama_8b,OK
+s3_m3_fusion_s2_mistral_8b,SKIPPED (time)
+s3_m3_fusion_s2_qwen_9b,SKIPPED (time)
+s3_m3_text_s2_all,SKIPPED (time)
+s3_m3_text_s2_gemma4_e4b,SKIPPED (time)
+s3_m3_text_s2_gpt_oss_20b,SKIPPED (time)
+s3_m3_text_s2_llama_8b,SKIPPED (time)
+s3_m3_text_s2_mistral_8b,SKIPPED (time)
+s3_m3_text_s2_qwen_9b,SKIPPED (time)
+s3_m2_s2_all,OK
+s3_m2_s2_gemma4_e4b,OK
+s3_m2_s2_gpt_oss_20b,OK
+s3_m2_s2_llama_8b,OK
+s3_m2_s2_mistral_8b,OK
+s3_m2_s2_qwen_9b,OK

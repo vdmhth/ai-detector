@@ -1,0 +1,78 @@
+{
+  "checkpoint": "m3_fusion_deberta-v3-base_olmo2_1b_s1_fp32",
+  "scenario": "S1",
+  "part": "test_C",
+  "fold": null,
+  "calibration": {
+    "softmax": 0.014166058041155338,
+    "target_fpr": 0.01,
+    "knn": 0.1561306267976761
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0,
+    "knn": 0.0
+  },
+  "atol": 0.0001,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "all",
+      "n_ai": 289,
+      "n_human": 1500,
+      "auroc": 0.9999469434832756,
+      "tpr": 1.0,
+      "fpr": 0.012666666666666666
+    },
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "llama2_7b",
+      "n_ai": 144,
+      "n_human": 1500,
+      "auroc": 0.9999537037037036,
+      "tpr": 1.0,
+      "fpr": 0.012666666666666666
+    },
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "mistral_7b_v01",
+      "n_ai": 145,
+      "n_human": 1500,
+      "auroc": 0.9999402298850575,
+      "tpr": 1.0,
+      "fpr": 0.012666666666666666
+    },
+    {
+      "method": "knn",
+      "part": "test_C",
+      "family": "all",
+      "n_ai": 289,
+      "n_human": 1500,
+      "auroc": 0.9996643598615917,
+      "tpr": 1.0,
+      "fpr": 0.008666666666666666
+    },
+    {
+      "method": "knn",
+      "part": "test_C",
+      "family": "llama2_7b",
+      "n_ai": 144,
+      "n_human": 1500,
+      "auroc": 0.9996666666666667,
+      "tpr": 1.0,
+      "fpr": 0.008666666666666666
+    },
+    {
+      "method": "knn",
+      "part": "test_C",
+      "family": "mistral_7b_v01",
+      "n_ai": 145,
+      "n_human": 1500,
+      "auroc": 0.9996620689655172,
+      "tpr": 1.0,
+      "fpr": 0.008666666666666666
+    }
+  ]
+}

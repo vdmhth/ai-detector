@@ -1,0 +1,47 @@
+{
+  "model": "m0_tfidf_style_logreg_s0",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "qwen_9b": 0.35379925851535365
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9987660524846455,
+    "tpr": 0.9865996649916248,
+    "fpr": 0.01
+  },
+  "results": [
+    {
+      "fold": "qwen_9b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 0.9998944444444444,
+      "tpr": 0.9958333333333333,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "qwen_9b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9987660524846455,
+      "tpr": 0.9865996649916248,
+      "fpr": 0.01
+    },
+    {
+      "fold": "qwen_9b",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9987236180904523,
+      "tpr": 0.9849246231155779,
+      "fpr": 0.011333333333333334
+    }
+  ]
+}

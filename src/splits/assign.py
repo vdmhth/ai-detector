@@ -1,9 +1,11 @@
 """Split assignments: one long table (scenario, fold, part, table, id, label, family).
 
 S1: train / val / test_A = DAIGT (val and test humans from pool A); test_B = the new main and test-only generators,
-test_C = the control models, each with the pool A test humans; the within-family model (llama_3b) is for S3 only.
+test_C = the control models, test_W = the within-family model (llama_3b), each with the pool A test humans.
 S3 (LOFO): fold <model_key> holds out one main generator (AI train / val = 90 / 10 by prompt; humans: pool C train,
-pool A val / test); fold "all" trains on every main generator and tests the test-only and within-family ones."""
+pool A val / test); fold "all" trains on every main generator and tests the test-only and within-family ones.
+S4: 5 folds of 3 test prompts mixing both task types, val = one prompt per task type. S4C: the same folds on random
+pseudo-prompts, so every test essay's real prompt is also in train."""
 
 import random
 from collections import Counter
@@ -22,18 +24,19 @@ def _row(scenario, fold, part, table, row_id, label, family):
 def make_s1(pools, daigt, ai):
     """pools: assign_pools rows; daigt: rows with `part`; ai: cleaned new AI rows (src.preprocessing clean)."""
     out = []
-    control = any(row["family_role"] == "control" and not row["drop_reasons"] for row in ai)
+    extra = tuple(part for part, role in (("test_C", "control"), ("test_W", "within_family"))
+                  if any(row["family_role"] == role and not row["drop_reasons"] for row in ai))
     for row in daigt:
         if row["part"]:
             out.append(_row("S1", None, "test_A" if row["part"] == "test" else row["part"], "daigt", row["id"],
                             row["label"], "daigt_" + row["label"]))
     for row in pools:
         if row["pool"] == "A":
-            for part in ("val",) if row["part"] == "val" else ("test_A", "test_B") + (("test_C",) if control else ()):
+            for part in ("val",) if row["part"] == "val" else ("test_A", "test_B") + extra:
                 out.append(_row("S1", None, part, "human", row["id"], "human", "human"))
     for row in ai:
-        if not row["drop_reasons"] and row["family_role"] != "within_family":
-            part = "test_C" if row["family_role"] == "control" else "test_B"
+        if not row["drop_reasons"]:
+            part = {"control": "test_C", "within_family": "test_W"}.get(row["family_role"], "test_B")
             out.append(_row("S1", None, part, "ai", row["id"], "ai", row["model_key"]))
     return out
 
@@ -72,6 +75,59 @@ def make_s3(pools, ai, seed=42, val=0.1):
             else:
                 continue
             out.append(_row("S3", fold, part, "ai", row["id"], "ai", row["model_key"]))
+    return out
+
+
+S4_FOLDS = 5
+
+
+def s4_layout(prompt_task, seed=42):
+    """{prompt: task} -> [(test prompts, val prompts)] per fold; prompts are dealt by task type so folds mix both."""
+    rng = random.Random(f"{seed}:s4")
+    by_task = {}
+    for prompt, task in sorted(prompt_task.items()):
+        by_task.setdefault(task, []).append(prompt)
+    tasks = sorted(by_task, key=lambda t: (-len(by_task[t]), t))
+    for task in tasks:
+        rng.shuffle(by_task[task])
+    order = [p for task in tasks for p in by_task[task]]
+    layout = []
+    for i in range(S4_FOLDS):
+        test = sorted(order[i::S4_FOLDS])
+        val = sorted(rng.choice(sorted(p for p in by_task[task] if p not in test)) for task in tasks)
+        layout.append((test, val))
+    return layout
+
+
+def make_s4(pools, ai, seed=42, control=False):
+    """S4 (or S4C with `control`) assignments; pools / ai rows need `essay_prompt_name`, ai rows also `task`."""
+    kept = [row for row in ai if not row["drop_reasons"] and row["family_role"] == "main"]
+    humans = [row for row in pools if row["pool"] in ("A", "C")]
+    prompt_task = {row["essay_prompt_name"]: row["task"] for row in kept}
+    prompt = {("ai", r["id"]): r["essay_prompt_name"] for r in kept}
+    prompt.update({("human", r["id"]): r["essay_prompt_name"] for r in humans})
+    if control:
+        names, strata = sorted(prompt_task), {}
+        for r in kept:
+            strata.setdefault(("ai", r["model_key"], r["essay_prompt_name"]), []).append(("ai", r["id"]))
+        for r in humans:
+            strata.setdefault(("human", r["pool"], r["essay_prompt_name"]), []).append(("human", r["id"]))
+        for key, members in sorted(strata.items()):
+            members.sort()
+            rng = random.Random(f"{seed}:s4c:{'/'.join(key)}")
+            rng.shuffle(members)
+            offset = rng.randrange(len(names))
+            prompt.update({m: names[(offset + i) % len(names)] for i, m in enumerate(members)})
+    scenario, out = "S4C" if control else "S4", []
+    for i, (test, val) in enumerate(s4_layout(prompt_task, seed)):
+        part_of = {**{p: "test" for p in test}, **{p: "val" for p in val}}
+        for r in humans:
+            part = part_of.get(prompt[("human", r["id"])], "train")
+            if part != "train" or r["pool"] == "C":            # training humans: pool C only
+                out.append(_row(scenario, f"p{i}", part, "human", r["id"], "human", "human"))
+        for r in kept:
+            out.append(_row(scenario, f"p{i}", part_of.get(prompt[("ai", r["id"])], "train"), "ai", r["id"], "ai",
+                            r["model_key"]))
     return out
 
 

@@ -1,0 +1,95 @@
+{
+  "verified": true,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 0.9958333333333333,
+      "tpr": 0.9083333333333333,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "gpt_oss_20b",
+      "n_ai": 60,
+      "n_human": 1500,
+      "auroc": 0.9983777777777778,
+      "tpr": 0.9666666666666667,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "llama_8b",
+      "n_ai": 60,
+      "n_human": 1500,
+      "auroc": 0.9882333333333333,
+      "tpr": 0.7166666666666667,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "mistral_8b",
+      "n_ai": 60,
+      "n_human": 1500,
+      "auroc": 0.9991888888888889,
+      "tpr": 0.9666666666666667,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "qwen_9b",
+      "n_ai": 60,
+      "n_human": 1500,
+      "auroc": 0.9975333333333334,
+      "tpr": 0.9833333333333333,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "all",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9724555555555555,
+      "tpr": 0.6466666666666666,
+      "fpr": 0.010666666666666666
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9724555555555555,
+      "tpr": 0.6466666666666666,
+      "fpr": 0.010666666666666666
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9714988888888888,
+      "tpr": 0.6683333333333333,
+      "fpr": 0.011333333333333334
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "gemma4_e4b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9714988888888888,
+      "tpr": 0.6683333333333333,
+      "fpr": 0.011333333333333334
+    }
+  ]
+}

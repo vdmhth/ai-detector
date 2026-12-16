@@ -1,0 +1,57 @@
+{
+  "model": "m3_fusion_deberta-v3-base_olmo2_1b_s1",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "all": 0.006795278284698725
+  },
+  "lofo_mean": {
+    "n_folds": 0,
+    "auroc": null,
+    "tpr": null,
+    "fpr": null
+  },
+  "results": [
+    {
+      "fold": "all",
+      "part": "val",
+      "family": "all",
+      "n_ai": 300,
+      "n_human": 1500,
+      "auroc": 0.999991111111111,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "all",
+      "n_ai": 247,
+      "n_human": 1500,
+      "auroc": 0.9999433198380566,
+      "tpr": 0.9959514170040485,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 0.9999821029082774,
+      "tpr": 1.0,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9998843537414965,
+      "tpr": 0.9897959183673469,
+      "fpr": 0.006666666666666667
+    }
+  ]
+}

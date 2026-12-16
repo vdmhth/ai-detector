@@ -1,0 +1,27 @@
+$ python -m src.evaluation.score /tmp/run_all/testC_m2_logprob_cnn_olmo2_1b_s0/m2_logprob_cnn_olmo2_1b_s0 /tmp/run_all_export/test_C/m2_logprob_cnn_olmo2_1b_s0 --part test_C --store /tmp/dl/data/processed/logprob/olmo2_1b --atol 1e-3
+{
+  "checkpoint": "m2_logprob_cnn_olmo2_1b_s0",
+  "scenario": "S1",
+  "part": "test_C",
+  "fold": null,
+  "calibration": {
+    "softmax": 0.17981843650341034,
+    "target_fpr": 0.01
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.000643506646156311
+  },
+  "atol": 0.001,
+  "results_all": [
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "all",
+      "n_ai": 289,
+      "n_human": 1500,
+      "auroc": 0.9968304498269898,
+      "tpr": 0.9619377162629758,
+      "fpr": 0.007333333333333333
+    }
+  ]
+}

@@ -58,6 +58,21 @@ def test_collect_places_files_and_reports_checks(tmp_path):
     assert report["s3_runs_without_replay"] == ["s3_m1_s0_all"]
     assert report["test_C_tau"][0]["max_abs_diff_vs_S1"] == pytest.approx(0.05)
     assert collect(tmp_path / "run_all.zip", root)[:2] == ([], 10)     # running it again changes nothing
+    score_w = _zip(tmp_path / "score_w.zip", {"test_W/m3_text_s0/score.json": json.dumps({"calibration": {"softmax": 0.30}}),
+                                              "test_W/m3_text_s0/scores.parquet": b"w"})
+    tau = collect(score_w, root)[2]["test_C_tau"]
+    assert (root / "data/results/S1/m3_text_s0/test_W/scores.parquet").read_bytes() == b"w"
+    assert tau[0]["part"] == "test_W" and tau[0]["max_abs_diff_vs_S1"] == pytest.approx(0)
+    assert collect(_zip(tmp_path / "s.zip", {"tfia_s3/s3_m3_text_s0_qwen_9b.npz": b"z"}), root)[0] == [
+        root / "data/results/tfia_s3/s3_m3_text_s0_qwen_9b.npz"]
+    s4 = collect(_zip(tmp_path / "s4.zip", {"S4C/s4c_m2_s0_p1/S4C_m2_s0.json": "{}", "S4/s4_m2_s0_p0/S4_m2_s0.json": "{}",
+                                            "S4/s4_m2_s0_p0/replay_p0.json": "{}"}), root)
+    assert (root / "data/results/S4C/s4c_m2_s0_p1/S4C_m2_s0.json").exists()
+    assert s4[2]["s3_runs_without_replay"] == ["s4c_m2_s0_p1"]
+    tfia = _zip(tmp_path / "tfia_embed.zip", {"tfia/m3_text_s0.npz": b"npz",
+                                              "tfia/jobs.csv": "checkpoint,status\nm3_text_s0,OK\nm3_text_s1,FAIL x\n"})
+    assert collect(tfia, root)[2]["jobs_not_ok"] == [["m3_text_s1", "FAIL x"]]
+    assert (root / "data/results/tfia/m3_text_s0.npz").read_bytes() == b"npz"
 
 
 def test_collect_refuses_conflicts_and_unsafe_paths(tmp_path):

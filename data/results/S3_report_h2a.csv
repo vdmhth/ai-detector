@@ -1,0 +1,13 @@
+x,y,set,diff,lo,hi,sd,verdict
+m3_fusion,m3_text,LOFO mean,0.01722615701705088,0.013777777777777778,0.021002655986509234,0.015976765200993726,partially supported
+m3_fusion,m3_text,all → deepseek_flash,0.0,0.0,0.0,0.0,not supported
+m3_fusion,m3_text,all → llama_3b,0.0,0.0,0.0,0.0,not supported
+m3_fusion,m2_logprob_cnn,LOFO mean,0.04105814250190443,0.0344970640395154,0.04797341285309814,0.00288851276136176,supported
+m3_fusion,m2_logprob_cnn,all → deepseek_flash,0.1297539149888144,0.08277404921700215,0.17897091722595082,0.016890009922305955,supported
+m3_fusion,m2_logprob_cnn,all → llama_3b,0.0,0.0,0.0,0.0,not supported
+m3_fusion_knn,m3_text_knn,LOFO mean,0.022658433633409913,0.017773833896859263,0.027995729678936224,0.02122525094332464,partially supported
+m3_fusion_knn,m3_text_knn,all → deepseek_flash,0.0,0.0,0.0,0.0,not supported
+m3_fusion_knn,m3_text_knn,all → llama_3b,0.0,0.0,0.0,0.0,not supported
+m3_fusion_knn,m2_logprob_cnn,LOFO mean,-0.013407650958558892,-0.021422344554890012,-0.005182057090775337,0.014734351908044632,contradicted
+m3_fusion_knn,m2_logprob_cnn,all → deepseek_flash,0.1297539149888144,0.08277404921700215,0.17897091722595082,0.016890009922305955,supported
+m3_fusion_knn,m2_logprob_cnn,all → llama_3b,0.0,0.0,0.0,0.0,not supported

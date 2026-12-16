@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from src.evaluation.lofo import run_s3
+from src.evaluation.lofo import run_folds, run_s3
 
 
 class KeywordModel:
@@ -57,3 +57,27 @@ def test_run_s3_fits_each_fold_and_averages_lofo_only(tmp_path):
     got = {(r["fold"], r["part"], r["family"]): r for r in metrics["results"]}
     assert got[("llama_8b", "test_typos", "all")]["tpr"] == 0.0  # "robot" changed by a typo
     assert metrics["lofo_mean"]["tpr"] == 0.5  # the average uses the original test part only
+
+
+def test_run_folds_on_s4_averages_every_fold(tmp_path):
+    rows = []
+    for fold, test_ai in (("p0", "a1"), ("p1", "a2")):
+        rows += [("S4", fold, "train", "human", "c1", "human", "human"), ("S4", fold, "val", "human", "h1", "human", "human"),
+                 ("S4", fold, "test", "human", "h2", "human", "human"), ("S4", fold, "train", "ai", "a0", "ai", "qwen_9b"),
+                 ("S4", fold, "test", "ai", test_ai, "ai", "qwen_9b"), ("S4", fold, "test", "ai", test_ai + "l", "ai", "llama_8b")]
+    rows.append(("S3", "qwen_9b", "train", "human", "c1", "human", "human"))
+    assignments = pd.DataFrame([dict(zip(("scenario", "fold", "part", "table", "id", "label", "family"), r)) for r in rows])
+    texts = {("human", "c1"): "kid", ("human", "h1"): "kid", ("human", "h2"): "kid", ("ai", "a0"): "robot",
+             ("ai", "a1"): "robot", ("ai", "a1l"): "robot", ("ai", "a2"): "plain", ("ai", "a2l"): "robot"}
+    model = KeywordModel()
+    model.checkpoint_dir = tmp_path
+    saved = []
+    model.save = lambda path: saved.append(path)
+    metrics, _ = run_folds(model, assignments, texts, "S4", typo_rate=None)
+    assert saved == [tmp_path / "S4" / "keyword" / "p0", tmp_path / "S4" / "keyword" / "p1"]
+    assert metrics["scenario"] == "S4" and "lofo_mean" not in metrics
+    assert metrics["fold_mean"]["n_folds"] == 2 and metrics["fold_mean"]["tpr"] == 0.75
+    got = {(r["fold"], r["part"], r["family"]): r["tpr"] for r in metrics["results"]}
+    assert got[("p1", "test", "qwen_9b")] == 0.0 and got[("p1", "test", "llama_8b")] == 1.0    # per family in a fold
+    with pytest.raises(ValueError, match="Unknown S4C folds"):
+        run_folds(KeywordModel(), assignments, texts, "S4C")

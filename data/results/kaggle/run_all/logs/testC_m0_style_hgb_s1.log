@@ -1,0 +1,27 @@
+$ python -m src.evaluation.score /tmp/run_all/testC_m0_style_hgb_s1/m0_style_hgb_s1 /tmp/run_all_export/test_C/m0_style_hgb_s1 --part test_C
+{
+  "checkpoint": "m0_style_hgb_s1",
+  "scenario": "S1",
+  "part": "test_C",
+  "fold": null,
+  "calibration": {
+    "softmax": 0.8209334087869525,
+    "target_fpr": 0.01
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0
+  },
+  "atol": 1e-06,
+  "results_all": [
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "all",
+      "n_ai": 289,
+      "n_human": 1500,
+      "auroc": 0.9899469434832757,
+      "tpr": 0.8477508650519031,
+      "fpr": 0.013333333333333334
+    }
+  ]
+}

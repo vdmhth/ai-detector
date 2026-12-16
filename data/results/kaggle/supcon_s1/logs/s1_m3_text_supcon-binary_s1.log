@@ -1,0 +1,421 @@
+$ python -m src.evaluation s1 --model m3_text --seed 1 --supcon binary --knn --run-id s1_m3_text_supcon-binary_s1 --checkpoint-dir /kaggle/working/checkpoints
+Run: s1_m3_text_supcon-binary_s1
+Results: data/results/s1_m3_text_supcon-binary_s1
+Checkpoints: /kaggle/working/checkpoints/s1_m3_text_supcon-binary_s1
+[14:17:01] S1 m3_text_deberta-v3-base_supcon-binary_s1: fit on 36,801 essays
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 3490.73it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: /tmp/assets/microsoft__deberta-v3-base
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] The tokenizer you are loading from '/tmp/assets/microsoft__deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+  train: 36,801 essays, 2 epochs, 4,602 steps, batch 16, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/2 step 1/4602 loss 0.9267 | 0.1 min, ETA 384.5 min
+  epoch 1/2 step 100/4602 loss 0.7847 | 6.6 min, ETA 295.0 min
+  epoch 1/2 step 200/4602 loss 0.3259 | 13.1 min, ETA 288.0 min
+  epoch 1/2 step 300/4602 loss 0.2521 | 19.6 min, ETA 281.3 min
+  epoch 1/2 step 400/4602 loss 0.2257 | 26.1 min, ETA 274.6 min
+  epoch 1/2 step 500/4602 loss 0.2114 | 32.7 min, ETA 268.0 min
+  epoch 1/2 step 600/4602 loss 0.2087 | 39.2 min, ETA 261.5 min
+  epoch 1/2 step 700/4602 loss 0.2040 | 45.7 min, ETA 254.9 min
+  epoch 1/2 step 800/4602 loss 0.2043 | 52.2 min, ETA 248.3 min
+  epoch 1/2 step 900/4602 loss 0.2016 | 58.8 min, ETA 241.7 min
+  epoch 1/2 step 1000/4602 loss 0.2005 | 65.3 min, ETA 235.2 min
+  epoch 1/2 step 1100/4602 loss 0.2009 | 71.8 min, ETA 228.6 min
+  epoch 1/2 step 1200/4602 loss 0.1999 | 78.4 min, ETA 222.1 min
+  epoch 1/2 step 1300/4602 loss 0.2007 | 84.9 min, ETA 215.5 min
+  epoch 1/2 step 1400/4602 loss 0.2013 | 91.4 min, ETA 209.0 min
+  epoch 1/2 step 1500/4602 loss 0.1972 | 97.9 min, ETA 202.5 min
+  epoch 1/2 step 1600/4602 loss 0.2002 | 104.4 min, ETA 195.9 min
+  epoch 1/2 step 1700/4602 loss 0.1983 | 110.9 min, ETA 189.4 min
+  epoch 1/2 step 1800/4602 loss 0.1992 | 117.4 min, ETA 182.8 min
+  epoch 1/2 step 1900/4602 loss 0.1980 | 124.0 min, ETA 176.3 min
+  epoch 1/2 step 2000/4602 loss 0.2036 | 130.5 min, ETA 169.8 min
+  epoch 1/2 step 2100/4602 loss 0.1977 | 137.0 min, ETA 163.2 min
+  epoch 1/2 step 2200/4602 loss 0.1976 | 143.5 min, ETA 156.7 min
+  epoch 1/2 step 2300/4602 loss 0.1979 | 150.1 min, ETA 150.2 min
+  epoch 2/2 step 2400/4602 loss 0.1970 | 156.6 min, ETA 143.7 min
+  epoch 2/2 step 2500/4602 loss 0.8484 | 163.1 min, ETA 137.1 min
+  epoch 2/2 step 2600/4602 loss 0.1958 | 169.6 min, ETA 130.6 min
+  epoch 2/2 step 2700/4602 loss 0.1965 | 176.1 min, ETA 124.1 min
+  epoch 2/2 step 2800/4602 loss 0.1959 | 182.7 min, ETA 117.6 min
+  epoch 2/2 step 2900/4602 loss 0.1981 | 189.2 min, ETA 111.0 min
+  epoch 2/2 step 3000/4602 loss 0.1957 | 195.7 min, ETA 104.5 min
+  epoch 2/2 step 3100/4602 loss 0.1966 | 202.2 min, ETA 98.0 min
+  epoch 2/2 step 3200/4602 loss 0.1960 | 208.7 min, ETA 91.5 min
+  epoch 2/2 step 3300/4602 loss 0.1966 | 215.3 min, ETA 84.9 min
+  epoch 2/2 step 3400/4602 loss 0.1960 | 221.8 min, ETA 78.4 min
+  epoch 2/2 step 3500/4602 loss 0.1955 | 228.3 min, ETA 71.9 min
+  epoch 2/2 step 3600/4602 loss 0.1960 | 234.8 min, ETA 65.4 min
+  epoch 2/2 step 3700/4602 loss 0.1960 | 241.3 min, ETA 58.8 min
+  epoch 2/2 step 3800/4602 loss 0.1955 | 247.9 min, ETA 52.3 min
+  epoch 2/2 step 3900/4602 loss 0.1954 | 254.4 min, ETA 45.8 min
+  epoch 2/2 step 4000/4602 loss 0.8309 | 260.9 min, ETA 39.3 min
+  epoch 2/2 step 4100/4602 loss 0.1953 | 267.4 min, ETA 32.7 min
+  epoch 2/2 step 4200/4602 loss 0.1953 | 274.0 min, ETA 26.2 min
+  epoch 2/2 step 4300/4602 loss 0.1953 | 280.5 min, ETA 19.7 min
+  epoch 2/2 step 4400/4602 loss 0.1953 | 287.0 min, ETA 13.2 min
+  epoch 2/2 step 4500/4602 loss 0.1953 | 293.5 min, ETA 6.7 min
+  epoch 2/2 step 4600/4602 loss 0.1952 | 300.1 min, ETA 0.1 min
+  epoch 2/2 step 4602/4602 loss 0.1953 | 300.2 min, ETA 0.0 min
+[19:31:42] choosing K on val
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.63it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.63it/s]
+[19:33:00] checkpoint saved: /kaggle/working/checkpoints/s1_m3_text_supcon-binary_s1/S1/m3_text_deberta-v3-base_supcon-binary_s1
+[19:33:02] score val: 3,226 essays
+[19:35:29] score test_A: 3,226 essays
+[19:37:56] score test_B: 4,636 essays
+[19:41:38] score test_A_typos: 3,226 essays
+[19:44:05] score test_B_typos: 4,636 essays
+[19:47:52] S1 done
+-> data/results/s1_m3_text_supcon-binary_s1/S1_m3_text_deberta-v3-base_supcon-binary_s1.json
+{
+  "model": "m3_text_deberta-v3-base_supcon-binary_s1",
+  "scenario": "S1",
+  "target_fpr": 0.01,
+  "tau": 0.03961159661412239,
+  "typo_rate": 0.01,
+  "results": [
+    {
+      "part": "val",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.999946697566628,
+      "tpr": 0.9982618771726536,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "part": "test_A",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9999420625724218,
+      "tpr": 0.9976825028968713,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_B",
+      "family": "all",
+      "n_ai": 3136,
+      "n_human": 1500,
+      "auroc": 0.9985642006802722,
+      "tpr": 0.9904336734693877,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_B",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 0.9988903803131991,
+      "tpr": 0.9798657718120806,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_B",
+      "family": "gemma4_e4b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9993811111111112,
+      "tpr": 0.9916666666666667,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_B",
+      "family": "gpt_oss_20b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9999776661083193,
+      "tpr": 1.0,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_B",
+      "family": "llama_8b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.99688,
+      "tpr": 0.99,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_B",
+      "family": "mistral_8b",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 0.9967982012366499,
+      "tpr": 0.9831365935919055,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_B",
+      "family": "qwen_9b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9996951423785595,
+      "tpr": 0.9899497487437185,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_A_typos",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9999459250675937,
+      "tpr": 0.9976825028968713,
+      "fpr": 0.0026666666666666666
+    },
+    {
+      "part": "test_B_typos",
+      "family": "all",
+      "n_ai": 3136,
+      "n_human": 1500,
+      "auroc": 0.9979015731292517,
+      "tpr": 0.9595025510204082,
+      "fpr": 0.0026666666666666666
+    },
+    {
+      "part": "test_B_typos",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 0.9953333333333333,
+      "tpr": 0.8523489932885906,
+      "fpr": 0.0026666666666666666
+    },
+    {
+      "part": "test_B_typos",
+      "family": "gemma4_e4b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9991344444444444,
+      "tpr": 0.9666666666666667,
+      "fpr": 0.0026666666666666666
+    },
+    {
+      "part": "test_B_typos",
+      "family": "gpt_oss_20b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9996705750977108,
+      "tpr": 0.9765494137353434,
+      "fpr": 0.0026666666666666666
+    },
+    {
+      "part": "test_B_typos",
+      "family": "llama_8b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9966433333333332,
+      "tpr": 0.9766666666666667,
+      "fpr": 0.0026666666666666666
+    },
+    {
+      "part": "test_B_typos",
+      "family": "mistral_8b",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 0.995832490163013,
+      "tpr": 0.9578414839797639,
+      "fpr": 0.0026666666666666666
+    },
+    {
+      "part": "test_B_typos",
+      "family": "qwen_9b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9988542713567841,
+      "tpr": 0.9463986599664992,
+      "fpr": 0.0026666666666666666
+    }
+  ]
+}
+[19:47:52] S1 m3_text_deberta-v3-base_supcon-binary_knn_s1: fit on 36,801 essays
+[19:47:54] score val: 3,226 essays
+[19:47:54] score test_A: 3,226 essays
+[19:47:54] score test_B: 4,636 essays
+[19:47:54] score test_A_typos: 3,226 essays
+[19:47:54] score test_B_typos: 4,636 essays
+[19:47:54] S1 done
+-> data/results/s1_m3_text_supcon-binary_s1/S1_m3_text_deberta-v3-base_supcon-binary_knn_s1.json
+{
+  "model": "m3_text_deberta-v3-base_supcon-binary_knn_s1",
+  "scenario": "S1",
+  "target_fpr": 0.01,
+  "tau": 0.058489102870225906,
+  "typo_rate": 0.01,
+  "results": [
+    {
+      "part": "val",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9996647354190807,
+      "tpr": 0.9982618771726536,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "part": "test_A",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9999741212823484,
+      "tpr": 0.9976825028968713,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_B",
+      "family": "all",
+      "n_ai": 3136,
+      "n_human": 1500,
+      "auroc": 0.9959287840136054,
+      "tpr": 0.9904336734693877,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_B",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 0.9926487695749441,
+      "tpr": 0.9798657718120806,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_B",
+      "family": "gemma4_e4b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9964266666666666,
+      "tpr": 0.9916666666666667,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_B",
+      "family": "gpt_oss_20b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9999776661083193,
+      "tpr": 1.0,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_B",
+      "family": "llama_8b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9947544444444445,
+      "tpr": 0.99,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_B",
+      "family": "mistral_8b",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 0.9920314783586285,
+      "tpr": 0.9831365935919055,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_B",
+      "family": "qwen_9b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9972495812395311,
+      "tpr": 0.9899497487437185,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "part": "test_A_typos",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.99910988798764,
+      "tpr": 0.9976825028968713,
+      "fpr": 0.0026666666666666666
+    },
+    {
+      "part": "test_B_typos",
+      "family": "all",
+      "n_ai": 3136,
+      "n_human": 1500,
+      "auroc": 0.9852110969387754,
+      "tpr": 0.9595025510204082,
+      "fpr": 0.0026666666666666666
+    },
+    {
+      "part": "test_B_typos",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 0.9515973154362416,
+      "tpr": 0.8523489932885906,
+      "fpr": 0.0026666666666666666
+    },
+    {
+      "part": "test_B_typos",
+      "family": "gemma4_e4b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9920849999999999,
+      "tpr": 0.9666666666666667,
+      "fpr": 0.0026666666666666666
+    },
+    {
+      "part": "test_B_typos",
+      "family": "gpt_oss_20b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9896750418760468,
+      "tpr": 0.9765494137353434,
+      "fpr": 0.0026666666666666666
+    },
+    {
+      "part": "test_B_typos",
+      "family": "llama_8b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9897666666666667,
+      "tpr": 0.9766666666666667,
+      "fpr": 0.0026666666666666666
+    },
+    {
+      "part": "test_B_typos",
+      "family": "mistral_8b",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 0.9809938167509836,
+      "tpr": 0.9578414839797639,
+      "fpr": 0.0026666666666666666
+    },
+    {
+      "part": "test_B_typos",
+      "family": "qwen_9b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9818386376326075,
+      "tpr": 0.9463986599664992,
+      "fpr": 0.0026666666666666666
+    }
+  ],
+  "k": [
+    200
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s1_m3_text_supcon-binary_s1/S1/m3_text_deberta-v3-base_supcon-binary_s1 --atol 1e-4 --auroc-atol 1e-4
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 5422.29it/s]

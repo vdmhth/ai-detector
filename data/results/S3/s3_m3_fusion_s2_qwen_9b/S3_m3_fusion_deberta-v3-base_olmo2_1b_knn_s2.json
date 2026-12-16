@@ -1,0 +1,40 @@
+{
+  "model": "m3_fusion_deberta-v3-base_olmo2_1b_knn_s2",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "qwen_9b": 0.0
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9993310999441652,
+    "tpr": 1.0,
+    "fpr": 0.0026666666666666666
+  },
+  "results": [
+    {
+      "fold": "qwen_9b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 0.9996666666666667,
+      "tpr": 1.0,
+      "fpr": 0.0013333333333333333
+    },
+    {
+      "fold": "qwen_9b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9993310999441652,
+      "tpr": 1.0,
+      "fpr": 0.0026666666666666666
+    }
+  ],
+  "k": [
+    50
+  ]
+}

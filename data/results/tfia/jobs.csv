@@ -1,0 +1,7 @@
+checkpoint,status
+m3_fusion_deberta-v3-base_olmo2_1b_s0,OK
+m3_fusion_deberta-v3-base_olmo2_1b_s1,OK
+m3_fusion_deberta-v3-base_olmo2_1b_s2,OK
+m3_text_deberta-v3-base_s0,OK
+m3_text_deberta-v3-base_s1,OK
+m3_text_deberta-v3-base_s2,OK

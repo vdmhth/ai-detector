@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.evaluation.s3_report import coverage, paired_gain, read_s3, s3_report
+from src.evaluation.s3_report import coverage, h2c_drops, paired_gain, read_s3, s3_report
 
 
 def _rows(fold, ai_hits, family, part="test"):
@@ -82,3 +82,31 @@ def test_paired_gain_h2a(tmp_path):
     cis[("m3_text_x", "LOFO mean")]["ids"] = cis[("m3_text_x", "LOFO mean")]["ids"][::-1]
     with pytest.raises(ValueError, match="different essays"):
         paired_gain(cis, "m3_fusion_x", "m3_text_x")
+
+
+def _s4(model, scenario, ai_hits, human_hits, seed=0):
+    """Two folds; every AI essay a0..a5 and human h0..h3 is in exactly one fold's test, as in S4 / S4C."""
+    rows = []
+    for k, h in enumerate(ai_hits):
+        rows.append({"fold": f"p{k % 2}", "part": "test", "table": "ai", "id": f"a{k}", "family": "qwen_9b", "y": 1,
+                     "score": float(h)})
+    for k, h in enumerate(human_hits):
+        rows.append({"fold": f"p{k % 2}", "part": "test", "table": "human", "id": f"h{k}", "family": "human", "y": 0,
+                     "score": float(h)})
+    rows.append({"fold": "p0", "part": "val", "table": "human", "id": "v0", "family": "human", "y": 0, "score": 1.0})
+    return pd.DataFrame(rows).assign(model=model, seed=seed, tau=0.5, scenario=scenario)
+
+
+def test_h2c_drops_are_paired_over_essays():
+    scores = pd.concat([
+        _s4("m0_tfidf_logreg", "S4C", [1] * 6, [0] * 4), _s4("m0_tfidf_logreg", "S4", [1, 1, 0, 0, 0, 0], [1, 1, 0, 0]),
+        _s4("m3_text", "S4C", [1] * 6, [0] * 4), _s4("m3_text", "S4", [1, 1, 1, 1, 1, 0], [0] * 4),
+        _s4("m3_text", "S4", [1] * 6, [0] * 4, seed=1)])                       # seed 1 has no S4C run: left out
+    drops, versus = h2c_drops(scores, n_boot=200)
+    d = drops.set_index("model")
+    assert d.loc["m0_tfidf_logreg", "tpr_drop"] == pytest.approx(4 / 6) and d.loc["m0_tfidf_logreg", "fpr_rise"] == 0.5
+    assert d.loc["m3_text", "tpr_drop"] == pytest.approx(1 / 6) and d.loc["m3_text", "seeds"] == 1
+    v = versus.set_index("model").loc["m3_text"]
+    assert v["diff"] == pytest.approx(0.5) and v["lo"] > 0 and bool(v["ref_drops_more"])
+    with pytest.raises(ValueError, match="test different essays"):
+        h2c_drops(pd.concat([_s4("m", "S4C", [1] * 6, [0] * 4), _s4("m", "S4", [1] * 5, [0] * 4)]))

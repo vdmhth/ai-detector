@@ -3,7 +3,7 @@ from collections import Counter
 
 import pytest
 
-from src.splits.assign import ai_parts, check, make_s1, make_s3
+from src.splits.assign import ai_parts, check, make_s1, make_s3, make_s4, s4_layout
 from src.splits.daigt import assign_parts, remove_overlap
 from src.splits.minhash import near_duplicates
 from src.splits.pools import allocate, assign_pools
@@ -99,9 +99,14 @@ def test_s1_test_c_holds_control_essays_and_leaves_other_parts_unchanged():
     assert all(r in after for r in before)
     assert {(r["part"], r["table"], r["id"], r["family"]) for r in added} == {
         ("test_C", "human", "H2", "human"), ("test_C", "ai", "c1", "llama2_7b")}
-    # The within-family model (llama_3b) is S3-only: it never enters S1.
-    l3b = [{"id": "l1", "model_key": "llama_3b", "family_role": "within_family", "drop_reasons": []}]
-    assert make_s1(pools, daigt, ai + l3b) == before
+    # The within-family model (llama_3b) gets its own part test_W; Test B and every other part stay as they were.
+    l3b = [{"id": "l1", "model_key": "llama_3b", "family_role": "within_family", "drop_reasons": []},
+           {"id": "l2", "model_key": "llama_3b", "family_role": "within_family", "drop_reasons": ["too_short"]}]
+    with_w = make_s1(pools, daigt, ai + l3b)
+    assert [r for r in with_w if r["part"] != "test_W"] == before
+    assert {(r["part"], r["table"], r["id"], r["family"]) for r in with_w if r not in before} == {
+        ("test_W", "human", "H2", "human"), ("test_W", "ai", "l1", "llama_3b")}
+    assert make_s1(pools, daigt, ai + l3b[1:]) == before
     # Only dropped control essays: no test_C part at all.
     assert make_s1(pools, daigt, ai + control[1:]) == before
     s3 = make_s3(pools, [new_ai(f"q{i}", "qwen") for i in range(10)] + control)
@@ -137,3 +142,34 @@ def test_s3_lofo_folds_and_all_fold():
                     "label": "ai", "family": "qwen"}]
     with pytest.raises(ValueError, match="in train/val and in test"):
         check(leak, {**texts, ("ai", "qwen0x"): "unique"})
+
+
+def test_s4_prompt_folds_and_the_in_prompt_control():
+    tasks = {f"i{k}": "independent" for k in range(8)} | {f"s{k}": "source-based" for k in range(7)}
+    pools = [{"id": f"H{p}{k}", "pool": pool, "part": "test" if pool == "A" else None, "essay_prompt_name": p}
+             for p in tasks for k, pool in enumerate("AACCCC")]
+    ai = [{**new_ai(f"{m}-{p}-{k}", m, prompt=p), "task": t} for p, t in tasks.items() for m in ("qwen", "llama")
+          for k in range(6)]
+    ai.append({**new_ai("ds", "deepseek", "test_only", prompt="i0"), "task": "independent"})
+    layout = s4_layout(tasks)
+    assert sorted(p for test, _ in layout for p in test) == sorted(tasks)                 # every prompt tested once
+    for test, val in layout:
+        assert {tasks[p] for p in test} == {"independent", "source-based"} and not set(test) & set(val)
+        assert sorted(tasks[p] for p in val) == ["independent", "source-based"]
+    prompt = {r["id"]: r["essay_prompt_name"] for r in pools + ai}
+    rows = make_s4(pools, ai)
+    assert {r["scenario"] for r in rows} == {"S4"} and "ds" not in {r["id"] for r in rows}
+    for i, (test, val) in enumerate(layout):
+        fold = [r for r in rows if r["fold"] == f"p{i}"]
+        parts = {r["part"] for r in fold if prompt[r["id"]] in test} | {r["part"] for r in fold if prompt[r["id"]] in val}
+        assert parts == {"test", "val"}
+        train = {prompt[r["id"]] for r in fold if r["part"] == "train"}
+        assert not train & (set(test) | set(val)) and len(train) == 10
+        assert all(r["part"] != "train" for r in fold if r["table"] == "human" and r["id"][-1] in "01")   # pool A: no train
+    control = make_s4(pools, ai, control=True)
+    sizes = lambda rs: Counter((r["fold"], r["part"], r["label"]) for r in rs)
+    assert {r["scenario"] for r in control} == {"S4C"} and sizes(control).keys() == sizes(rows).keys()
+    test0 = {prompt[r["id"]] for r in control if r["fold"] == "p0" and r["part"] == "test"}
+    train0 = {prompt[r["id"]] for r in control if r["fold"] == "p0" and r["part"] == "train"}
+    assert len(test0) > 3 and test0 <= train0                                            # real prompts seen in training
+    assert make_s4(pools, ai, control=True) == control

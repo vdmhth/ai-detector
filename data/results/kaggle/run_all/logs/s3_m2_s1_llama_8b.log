@@ -1,0 +1,57 @@
+$ python -m src.evaluation s3 --model m2 --seed 1 --folds llama_8b --run-id s3_m2_s1_llama_8b --checkpoint-dir /kaggle/working/checkpoints
+Run: s3_m2_s1_llama_8b
+Results: data/results/s3_m2_s1_llama_8b
+Checkpoints: /kaggle/working/checkpoints/s3_m2_s1_llama_8b
+[21:26:04] S3 m2_logprob_cnn_olmo2_1b_s1: fold llama_8b (1/1), fit on 8,147 essays
+  train: 8,147 essays, 5 epochs, 640 steps, batch 64, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/5 step 1/640 loss 0.6924 | 0.0 min, ETA 9.2 min
+  epoch 1/5 step 100/640 loss 0.6750 | 0.1 min, ETA 0.4 min
+  epoch 2/5 step 200/640 loss 0.0352 | 0.1 min, ETA 0.3 min
+  epoch 3/5 step 300/640 loss 0.2086 | 0.2 min, ETA 0.2 min
+  epoch 4/5 step 400/640 loss 0.1194 | 0.2 min, ETA 0.1 min
+  epoch 4/5 step 500/640 loss 0.0327 | 0.3 min, ETA 0.1 min
+  epoch 5/5 step 600/640 loss 0.0134 | 0.3 min, ETA 0.0 min
+  epoch 5/5 step 640/640 loss 0.0240 | 0.3 min, ETA 0.0 min
+[21:26:26] checkpoint saved: /kaggle/working/checkpoints/s3_m2_s1_llama_8b/S3/m2_logprob_cnn_olmo2_1b_s1/llama_8b
+[21:26:26] score val: 1,740 essays
+[21:26:26] score test: 2,100 essays
+-> data/results/s3_m2_s1_llama_8b/S3_m2_logprob_cnn_olmo2_1b_s1.json
+{
+  "model": "m2_logprob_cnn_olmo2_1b_s1",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "llama_8b": 0.4573790729045868
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9924305555555556,
+    "tpr": 0.8933333333333333,
+    "fpr": 0.009333333333333334
+  },
+  "results": [
+    {
+      "fold": "llama_8b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 0.9974805555555556,
+      "tpr": 0.9666666666666667,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "llama_8b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9924305555555556,
+      "tpr": 0.8933333333333333,
+      "fpr": 0.009333333333333334
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s3_m2_s1_llama_8b/S3/m2_logprob_cnn_olmo2_1b_s1/llama_8b --store /tmp/dl/data/processed/logprob/olmo2_1b

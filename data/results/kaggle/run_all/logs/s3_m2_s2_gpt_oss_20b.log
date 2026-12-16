@@ -1,0 +1,57 @@
+$ python -m src.evaluation s3 --model m2 --seed 2 --folds gpt_oss_20b --run-id s3_m2_s2_gpt_oss_20b --checkpoint-dir /kaggle/working/checkpoints
+Run: s3_m2_s2_gpt_oss_20b
+Results: data/results/s3_m2_s2_gpt_oss_20b
+Checkpoints: /kaggle/working/checkpoints/s3_m2_s2_gpt_oss_20b
+[22:47:47] S3 m2_logprob_cnn_olmo2_1b_s2: fold gpt_oss_20b (1/1), fit on 8,150 essays
+  train: 8,150 essays, 5 epochs, 640 steps, batch 64, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/5 step 1/640 loss 0.6697 | 0.0 min, ETA 9.4 min
+  epoch 1/5 step 100/640 loss 0.0613 | 0.1 min, ETA 0.4 min
+  epoch 2/5 step 200/640 loss 0.0647 | 0.1 min, ETA 0.3 min
+  epoch 3/5 step 300/640 loss 0.1537 | 0.2 min, ETA 0.2 min
+  epoch 4/5 step 400/640 loss 0.1872 | 0.2 min, ETA 0.1 min
+  epoch 4/5 step 500/640 loss 0.0199 | 0.3 min, ETA 0.1 min
+  epoch 5/5 step 600/640 loss 0.0844 | 0.3 min, ETA 0.0 min
+  epoch 5/5 step 640/640 loss 0.2688 | 0.3 min, ETA 0.0 min
+[22:48:09] checkpoint saved: /kaggle/working/checkpoints/s3_m2_s2_gpt_oss_20b/S3/m2_logprob_cnn_olmo2_1b_s2/gpt_oss_20b
+[22:48:09] score val: 1,740 essays
+[22:48:10] score test: 2,097 essays
+-> data/results/s3_m2_s2_gpt_oss_20b/S3_m2_logprob_cnn_olmo2_1b_s2.json
+{
+  "model": "m2_logprob_cnn_olmo2_1b_s2",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "gpt_oss_20b": 0.7233095169067383
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9993338916806254,
+    "tpr": 0.9865996649916248,
+    "fpr": 0.009333333333333334
+  },
+  "results": [
+    {
+      "fold": "gpt_oss_20b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 0.9975736111111112,
+      "tpr": 0.9625,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "gpt_oss_20b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9993338916806254,
+      "tpr": 0.9865996649916248,
+      "fpr": 0.009333333333333334
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s3_m2_s2_gpt_oss_20b/S3/m2_logprob_cnn_olmo2_1b_s2/gpt_oss_20b --store /tmp/dl/data/processed/logprob/olmo2_1b
