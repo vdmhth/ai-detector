@@ -1,0 +1,13 @@
+$ python -m src.evaluation.score /tmp/run_all/testC_m2_logprob_cnn_olmo2_1b_s1/m2_logprob_cnn_olmo2_1b_s1 /tmp/run_all_export/test_C/m2_logprob_cnn_olmo2_1b_s1 --part test_C --store /tmp/dl/data/processed/logprob/olmo2_1b
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/dl/src/evaluation/score.py", line 92, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/dl/src/evaluation/score.py", line 83, in main
+    scored, report = score_part(args.checkpoint, args.part, args.scenario, args.fold, args.store, args.atol)
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/dl/src/evaluation/score.py", line 48, in score_part
+    raise AssertionError(f"Replay on val failed for {key}: max |score change| {replay[key]:.2e} > {atol}")
+AssertionError: Replay on val failed for softmax: max |score change| 5.74e-04 > 1e-06

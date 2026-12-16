@@ -22,8 +22,9 @@ deep-learning-project/
 │   ├── eda/             style statistics
 │   ├── models/          detectors M0–M4, log-prob features, shared torch training loop, CLI
 │   └── evaluation/      metrics, scenario runners (drift = S1, lofo = S3), reports, CLI
-├── notebooks/           CPU analysis: eda_s1, preprocess_s1, features_s1, models/train_m0_s1, models/report_s1;
-│                        prepare_offline_assets (Kaggle, downloads models for offline GPU sessions)
+├── notebooks/           CPU analysis: eda_s1, preprocess_s1, features_s1, models/ (train_m0_s1, report_s1, report_s3,
+│                        report_s4, tfia_s1, tfia_s3); prepare_offline_assets (Kaggle, downloads models for offline
+│                        GPU sessions); kaggle/ (record copies of the GPU notebooks that produced the results)
 ├── scripts/             GPU runs: setup.sh, logprob.sh, train.sh, run_all.sh
 ├── tests/               one folder per package
 └── data/                inputs and outputs (see below; large files via Git LFS)
@@ -115,6 +116,27 @@ embeddings and metrics also reject NaN/Inf. To compare M3's default BF16 autocas
 run `bash scripts/train.sh m3_text s1 0 --m3-precision fp32`; FP32 results have `_fp32` in their names.
 The precision option also applies to M3 fusion, including scoring and embeddings; its M2 pretraining is unchanged.
 
+### 3. The pipeline as it was run for the report
+
+Kaggle notebooks are edited in `PlanDL_upload` (outside the repo) and run there; `notebooks/kaggle/` keeps a record
+copy of each (the version downloaded with its outputs where available). Every Kaggle export is brought into the repo
+with `python -m src.evaluation.collect <zip>`, which never overwrites a file with other content.
+
+| Step | Where | Notebook | Writes |
+|---|---|---|---|
+| Clean, pools, DAIGT, assignments (S1, S3, S4, S4C) | local | `preprocess_s1` (or the `src.splits` commands) | `data/processed/` |
+| EDA, features (train / val only) | local | `eda_s1`, `features_s1` | `data/eda/` |
+| Offline model copies | Kaggle CPU | `prepare_offline_assets` | Kaggle dataset |
+| Log-prob store (OLMo-2-1B pair) | Kaggle GPU | `kaggle/dl-logprob-features-s1` | Kaggle dataset |
+| S1: every core model, 3 seeds, checkpoints | Kaggle GPU | `kaggle/dl-train-s1-m2-m3` | checkpoints (Kaggle dataset) |
+| S1 exports: replay + FP32 rescore of the 19 checkpoints | Kaggle GPU | `kaggle/dl-infer-s1` | `data/results/S1/` |
+| Log-prob of new essays, S3 (6 folds, 3 seeds), Test C | Kaggle GPU | `kaggle/dl-run-all` | `run_all.zip` → `S3/`, `S1/*/test_C/` |
+| SupCon × kNN on S1 | Kaggle GPU | `kaggle/dl-supcon-s1` | `supcon_s1.zip` → `S1_supcon/` |
+| TFIA embeddings of the S1 checkpoints | Kaggle GPU | `kaggle/dl-tfia-embed` | `tfia_embed.zip` → `tfia/` |
+| `llama_3b` on S1, TFIA embeddings of S3 | Kaggle GPU | `kaggle/dl-stretch-score` | `stretch_score.zip` → `S1/*/test_W/`, `tfia_s3/` |
+| S4 cross-prompt and its control S4C | Kaggle GPU | `kaggle/dl-s4` | `s4.zip` → `S4/`, `S4C/` |
+| Reports | local | `models/report_s1`, `report_s3`, `report_s4`, `tfia_s1`, `tfia_s3` | `data/results/*_report_*.csv`, `figures/` |
+
 ## Models
 
 | Key | Module | Model |
@@ -201,4 +223,4 @@ These are final inference checkpoints, not optimizer/scheduler snapshots for int
 
 ### Kaggle notebook: three seeds and competition inference
 
-Import `notebooks/models/train_s1_kaggle.ipynb` into Kaggle. Attach the latest reproducible source dataset, DeBERTa assets, **both OLMo-2-1B base/instruct assets**, training feature store and competition data. Run All with GPU and internet off. Defaults train S1 seeds 0/1/2, verify checkpoints, then infer the attached `test_essays.csv`. Set `SOURCE_ROOT`/`TEST_CSV` in the first cell if discovery is ambiguous. The notebook exports per-seed scores and per-model means; final `submission.csv` is the predeclared M3-text softmax mean. Download checkpoints and results as described in its last cell. Public dummy test rows verify inference only, not accuracy. End-to-end Kaggle execution remains to be verified.
+Import `notebooks/kaggle/dl-train-s1-m2-m3.ipynb` into Kaggle (the record copy holds the outputs of the run that made the S1 checkpoints; its first cell names that run's input paths). Attach the latest reproducible source dataset, DeBERTa assets, **both OLMo-2-1B base/instruct assets**, training feature store and competition data. Run All with GPU and internet off. Defaults train S1 seeds 0/1/2, verify checkpoints, then infer the attached `test_essays.csv`. Set `SOURCE_ROOT`/`TEST_CSV` in the first cell if discovery is ambiguous. The notebook exports per-seed scores and per-model means; final `submission.csv` is the predeclared M3-text softmax mean. Download checkpoints and results as described in its last cell. Public dummy test rows verify inference only, not accuracy. End-to-end Kaggle execution remains to be verified.

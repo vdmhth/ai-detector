@@ -169,3 +169,10 @@ def test_s1_exports_and_test_c_loaders(tmp_path):
     assert tau == 0.4 and sorted(rows_c["part"].unique()) == ["test_B", "test_C"]
     assert rows_c.set_index("id").loc["c1", "score"] == 0.6
     assert (taus["tau_test_C"] - taus["tau_S1"]).abs().max() == pytest.approx(1e-7)
+    w = tmp_path / "m3_text_deberta-v3-base_s1" / "test_W"                 # llama_3b scored the same way
+    w.mkdir()
+    test_c.assign(part="test_W", family=["llama_3b", "human"]).to_parquet(w / "scores.parquet", index=False)
+    (w / "score.json").write_text('{"calibration": {"softmax": 0.5, "knn": 0.4}}')
+    w_runs, w_taus = s1_test_c(tmp_path, "test_W")
+    assert list(w_runs) == ["m3_text", "m3_text_knn"] and len(w_runs["m3_text"]) == 1      # only seed 1 has test_W
+    assert sorted(w_runs["m3_text"][0][0]["part"].unique()) == ["test_B", "test_W"] and "tau_test_W" in w_taus

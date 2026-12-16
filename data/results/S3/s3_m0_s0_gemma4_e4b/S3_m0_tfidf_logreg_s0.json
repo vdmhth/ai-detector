@@ -1,0 +1,47 @@
+{
+  "model": "m0_tfidf_logreg_s0",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "gemma4_e4b": 0.18865435545040607
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9999955555555555,
+    "tpr": 1.0,
+    "fpr": 0.016
+  },
+  "results": [
+    {
+      "fold": "gemma4_e4b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 0.9999861111111111,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "gemma4_e4b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9999955555555555,
+      "tpr": 1.0,
+      "fpr": 0.016
+    },
+    {
+      "fold": "gemma4_e4b",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9999966666666668,
+      "tpr": 1.0,
+      "fpr": 0.016666666666666666
+    }
+  ]
+}

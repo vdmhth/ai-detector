@@ -1,0 +1,46 @@
+{
+  "checkpoint": "m1_binoculars_olmo2_1b",
+  "scenario": "S1",
+  "part": "test_C",
+  "fold": null,
+  "calibration": {
+    "softmax": -0.8283702731132507,
+    "target_fpr": 0.01
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0
+  },
+  "atol": 1e-06,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "all",
+      "n_ai": 289,
+      "n_human": 1500,
+      "auroc": 0.9925028835063436,
+      "tpr": 0.9342560553633218,
+      "fpr": 0.01
+    },
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "llama2_7b",
+      "n_ai": 144,
+      "n_human": 1500,
+      "auroc": 0.9969490740740741,
+      "tpr": 0.9513888888888888,
+      "fpr": 0.01
+    },
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "mistral_7b_v01",
+      "n_ai": 145,
+      "n_human": 1500,
+      "auroc": 0.9880873563218391,
+      "tpr": 0.9172413793103448,
+      "fpr": 0.01
+    }
+  ]
+}

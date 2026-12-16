@@ -1,0 +1,78 @@
+{
+  "checkpoint": "m3_text_deberta-v3-base_s2_fp32",
+  "scenario": "S1",
+  "part": "test_C",
+  "fold": null,
+  "calibration": {
+    "softmax": 0.006737100426107645,
+    "target_fpr": 0.01,
+    "knn": 0.024739088490605354
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0,
+    "knn": 0.0
+  },
+  "atol": 0.0001,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "all",
+      "n_ai": 289,
+      "n_human": 1500,
+      "auroc": 0.9999815455594002,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "llama2_7b",
+      "n_ai": 144,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "mistral_7b_v01",
+      "n_ai": 145,
+      "n_human": 1500,
+      "auroc": 0.9999632183908046,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "method": "knn",
+      "part": "test_C",
+      "family": "all",
+      "n_ai": 289,
+      "n_human": 1500,
+      "auroc": 0.9999815455594003,
+      "tpr": 1.0,
+      "fpr": 0.007333333333333333
+    },
+    {
+      "method": "knn",
+      "part": "test_C",
+      "family": "llama2_7b",
+      "n_ai": 144,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.007333333333333333
+    },
+    {
+      "method": "knn",
+      "part": "test_C",
+      "family": "mistral_7b_v01",
+      "n_ai": 145,
+      "n_human": 1500,
+      "auroc": 0.9999632183908046,
+      "tpr": 1.0,
+      "fpr": 0.007333333333333333
+    }
+  ]
+}

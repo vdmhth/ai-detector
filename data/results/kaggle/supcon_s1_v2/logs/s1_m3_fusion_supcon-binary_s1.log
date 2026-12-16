@@ -1,0 +1,305 @@
+$ python -m src.evaluation s1 --model m3_fusion --seed 1 --supcon binary --knn --run-id s1_m3_fusion_supcon-binary_s1 --checkpoint-dir /kaggle/working/checkpoints
+Run: s1_m3_fusion_supcon-binary_s1
+Results: data/results/s1_m3_fusion_supcon-binary_s1
+Checkpoints: /kaggle/working/checkpoints/s1_m3_fusion_supcon-binary_s1
+[00:24:24] S1 m3_fusion_deberta-v3-base_supcon-binary_olmo2_1b_s1: fit on 36,801 essays
+  train: 36,801 essays, 5 epochs, 2,880 steps, batch 64, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/5 step 1/2880 loss 0.6462 | 0.4 min, ETA 1192.6 min
+  epoch 1/5 step 100/2880 loss 0.2260 | 0.5 min, ETA 13.0 min
+  epoch 1/5 step 200/2880 loss 0.0395 | 0.5 min, ETA 6.9 min
+  epoch 1/5 step 300/2880 loss 0.0334 | 0.6 min, ETA 4.9 min
+  epoch 1/5 step 400/2880 loss 0.0270 | 0.6 min, ETA 3.8 min
+  epoch 1/5 step 500/2880 loss 0.0831 | 0.7 min, ETA 3.2 min
+  epoch 2/5 step 600/2880 loss 0.0075 | 0.7 min, ETA 2.7 min
+  epoch 2/5 step 700/2880 loss 0.0268 | 0.8 min, ETA 2.4 min
+  epoch 2/5 step 800/2880 loss 0.0791 | 0.8 min, ETA 2.1 min
+  epoch 2/5 step 900/2880 loss 0.0184 | 0.9 min, ETA 1.9 min
+  epoch 2/5 step 1000/2880 loss 0.0075 | 0.9 min, ETA 1.7 min
+  epoch 2/5 step 1100/2880 loss 0.0876 | 1.0 min, ETA 1.6 min
+  epoch 3/5 step 1200/2880 loss 0.0102 | 1.0 min, ETA 1.4 min
+  epoch 3/5 step 1300/2880 loss 0.0450 | 1.1 min, ETA 1.3 min
+  epoch 3/5 step 1400/2880 loss 0.0059 | 1.1 min, ETA 1.2 min
+  epoch 3/5 step 1500/2880 loss 0.0041 | 1.2 min, ETA 1.1 min
+  epoch 3/5 step 1600/2880 loss 0.0165 | 1.2 min, ETA 1.0 min
+  epoch 3/5 step 1700/2880 loss 0.1365 | 1.3 min, ETA 0.9 min
+  epoch 4/5 step 1800/2880 loss 0.0113 | 1.3 min, ETA 0.8 min
+  epoch 4/5 step 1900/2880 loss 0.0052 | 1.4 min, ETA 0.7 min
+  epoch 4/5 step 2000/2880 loss 0.2438 | 1.4 min, ETA 0.6 min
+  epoch 4/5 step 2100/2880 loss 0.0206 | 1.5 min, ETA 0.5 min
+  epoch 4/5 step 2200/2880 loss 0.0633 | 1.5 min, ETA 0.5 min
+  epoch 4/5 step 2300/2880 loss 0.1062 | 1.6 min, ETA 0.4 min
+  epoch 5/5 step 2400/2880 loss 0.0250 | 1.6 min, ETA 0.3 min
+  epoch 5/5 step 2500/2880 loss 0.0091 | 1.7 min, ETA 0.3 min
+  epoch 5/5 step 2600/2880 loss 0.1656 | 1.7 min, ETA 0.2 min
+  epoch 5/5 step 2700/2880 loss 0.0125 | 1.8 min, ETA 0.1 min
+  epoch 5/5 step 2800/2880 loss 0.0090 | 1.8 min, ETA 0.1 min
+  epoch 5/5 step 2880/2880 loss 0.0013 | 1.9 min, ETA 0.0 min
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:07, 26.26it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1617.96it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: /tmp/assets/microsoft__deberta-v3-base
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] The tokenizer you are loading from '/tmp/assets/microsoft__deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+  train: 36,801 essays, 2 epochs, 4,602 steps, batch 16, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/2 step 1/4602 loss 0.9221 | 0.1 min, ETA 339.6 min
+  epoch 1/2 step 100/4602 loss 0.5271 | 6.5 min, ETA 294.5 min
+  epoch 1/2 step 200/4602 loss 0.3402 | 13.1 min, ETA 287.4 min
+  epoch 1/2 step 300/4602 loss 0.2604 | 19.6 min, ETA 280.7 min
+  epoch 1/2 step 400/4602 loss 0.2274 | 26.1 min, ETA 274.0 min
+  epoch 1/2 step 500/4602 loss 0.2135 | 32.6 min, ETA 267.4 min
+  epoch 1/2 step 600/4602 loss 0.2093 | 39.1 min, ETA 260.9 min
+  epoch 1/2 step 700/4602 loss 0.2070 | 45.6 min, ETA 254.3 min
+  epoch 1/2 step 800/4602 loss 0.7639 | 52.1 min, ETA 247.7 min
+  epoch 1/2 step 900/4602 loss 0.2013 | 58.6 min, ETA 241.2 min
+  epoch 1/2 step 1000/4602 loss 0.2064 | 65.1 min, ETA 234.6 min
+  epoch 1/2 step 1100/4602 loss 0.2132 | 71.6 min, ETA 228.1 min
+  epoch 1/2 step 1200/4602 loss 0.1984 | 78.2 min, ETA 221.6 min
+  epoch 1/2 step 1300/4602 loss 0.1992 | 84.7 min, ETA 215.0 min
+  epoch 1/2 step 1400/4602 loss 0.2005 | 91.2 min, ETA 208.5 min
+  epoch 1/2 step 1500/4602 loss 0.1979 | 97.7 min, ETA 202.0 min
+  epoch 1/2 step 1600/4602 loss 0.1995 | 104.2 min, ETA 195.4 min
+  epoch 1/2 step 1700/4602 loss 0.2004 | 110.7 min, ETA 188.9 min
+  epoch 1/2 step 1800/4602 loss 0.2016 | 117.1 min, ETA 182.3 min
+  epoch 1/2 step 1900/4602 loss 0.1996 | 123.7 min, ETA 175.9 min
+  epoch 1/2 step 2000/4602 loss 0.1989 | 130.2 min, ETA 169.4 min
+  epoch 1/2 step 2100/4602 loss 0.1987 | 136.7 min, ETA 162.8 min
+  epoch 1/2 step 2200/4602 loss 0.1978 | 143.2 min, ETA 156.3 min
+  epoch 1/2 step 2300/4602 loss 0.1973 | 149.7 min, ETA 149.8 min
+  epoch 2/2 step 2400/4602 loss 0.1984 | 156.2 min, ETA 143.3 min
+  epoch 2/2 step 2500/4602 loss 0.7308 | 162.7 min, ETA 136.8 min
+  epoch 2/2 step 2600/4602 loss 0.1972 | 169.2 min, ETA 130.3 min
+  epoch 2/2 step 2700/4602 loss 0.1966 | 175.7 min, ETA 123.8 min
+  epoch 2/2 step 2800/4602 loss 0.1972 | 182.2 min, ETA 117.3 min
+  epoch 2/2 step 2900/4602 loss 0.6675 | 188.7 min, ETA 110.8 min
+  epoch 2/2 step 3000/4602 loss 0.1961 | 195.2 min, ETA 104.2 min
+  epoch 2/2 step 3100/4602 loss 0.1976 | 201.7 min, ETA 97.7 min
+  epoch 2/2 step 3200/4602 loss 0.1962 | 208.2 min, ETA 91.2 min
+  epoch 2/2 step 3300/4602 loss 0.1969 | 214.7 min, ETA 84.7 min
+  epoch 2/2 step 3400/4602 loss 0.1971 | 221.2 min, ETA 78.2 min
+  epoch 2/2 step 3500/4602 loss 0.1976 | 227.7 min, ETA 71.7 min
+  epoch 2/2 step 3600/4602 loss 0.1986 | 234.3 min, ETA 65.2 min
+  epoch 2/2 step 3700/4602 loss 0.1985 | 240.7 min, ETA 58.7 min
+  epoch 2/2 step 3800/4602 loss 0.1964 | 247.3 min, ETA 52.2 min
+  epoch 2/2 step 3900/4602 loss 0.2038 | 253.8 min, ETA 45.7 min
+  epoch 2/2 step 4000/4602 loss 0.1967 | 260.3 min, ETA 39.2 min
+  epoch 2/2 step 4100/4602 loss 0.1959 | 266.8 min, ETA 32.7 min
+  epoch 2/2 step 4200/4602 loss 0.1962 | 273.3 min, ETA 26.2 min
+  epoch 2/2 step 4300/4602 loss 0.1961 | 279.8 min, ETA 19.7 min
+  epoch 2/2 step 4400/4602 loss 0.1967 | 286.3 min, ETA 13.1 min
+  epoch 2/2 step 4500/4602 loss 0.1959 | 292.8 min, ETA 6.6 min
+  epoch 2/2 step 4600/4602 loss 0.1967 | 299.3 min, ETA 0.1 min
+  epoch 2/2 step 4602/4602 loss 0.1960 | 299.5 min, ETA 0.0 min
+[05:40:21] choosing K on val
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.70it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.70it/s]
+[05:41:39] checkpoint saved: /kaggle/working/checkpoints/s1_m3_fusion_supcon-binary_s1/S1/m3_fusion_deberta-v3-base_supcon-binary_olmo2_1b_s1
+[05:41:39] score val: 3,226 essays
+[05:44:07] score test_A: 3,226 essays
+[05:46:34] score test_B: 4,636 essays
+[05:50:19] S1 done
+-> data/results/s1_m3_fusion_supcon-binary_s1/S1_m3_fusion_deberta-v3-base_supcon-binary_olmo2_1b_s1.json
+{
+  "model": "m3_fusion_deberta-v3-base_supcon-binary_olmo2_1b_s1",
+  "scenario": "S1",
+  "target_fpr": 0.01,
+  "tau": 0.006831421051174402,
+  "typo_rate": null,
+  "results": [
+    {
+      "part": "val",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9999482425646968,
+      "tpr": 0.9982618771726536,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "part": "test_A",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9998852838933951,
+      "tpr": 0.9976825028968713,
+      "fpr": 0.014
+    },
+    {
+      "part": "test_B",
+      "family": "all",
+      "n_ai": 3136,
+      "n_human": 1500,
+      "auroc": 0.9987210884353741,
+      "tpr": 0.9923469387755102,
+      "fpr": 0.014
+    },
+    {
+      "part": "test_B",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 0.997731543624161,
+      "tpr": 0.9865771812080537,
+      "fpr": 0.014
+    },
+    {
+      "part": "test_B",
+      "family": "gemma4_e4b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9993988888888888,
+      "tpr": 0.9916666666666667,
+      "fpr": 0.014
+    },
+    {
+      "part": "test_B",
+      "family": "gpt_oss_20b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9999229480737019,
+      "tpr": 1.0,
+      "fpr": 0.014
+    },
+    {
+      "part": "test_B",
+      "family": "llama_8b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9967722222222222,
+      "tpr": 0.9916666666666667,
+      "fpr": 0.014
+    },
+    {
+      "part": "test_B",
+      "family": "mistral_8b",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 0.9981736930860032,
+      "tpr": 0.984822934232715,
+      "fpr": 0.014
+    },
+    {
+      "part": "test_B",
+      "family": "qwen_9b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9995873813512004,
+      "tpr": 0.9949748743718593,
+      "fpr": 0.014
+    }
+  ]
+}
+[05:50:19] S1 m3_fusion_deberta-v3-base_supcon-binary_olmo2_1b_knn_s1: fit on 36,801 essays
+[05:50:19] score val: 3,226 essays
+[05:50:19] score test_A: 3,226 essays
+[05:50:19] score test_B: 4,636 essays
+[05:50:19] S1 done
+-> data/results/s1_m3_fusion_supcon-binary_s1/S1_m3_fusion_deberta-v3-base_supcon-binary_olmo2_1b_knn_s1.json
+{
+  "model": "m3_fusion_deberta-v3-base_supcon-binary_olmo2_1b_knn_s1",
+  "scenario": "S1",
+  "target_fpr": 0.01,
+  "tau": 0.016543852165341377,
+  "typo_rate": null,
+  "results": [
+    {
+      "part": "val",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9993792970258787,
+      "tpr": 0.9982618771726536,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "part": "test_A",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.999047122441097,
+      "tpr": 0.9988412514484357,
+      "fpr": 0.016666666666666666
+    },
+    {
+      "part": "test_B",
+      "family": "all",
+      "n_ai": 3136,
+      "n_human": 1500,
+      "auroc": 0.9964226190476191,
+      "tpr": 0.9907525510204082,
+      "fpr": 0.016666666666666666
+    },
+    {
+      "part": "test_B",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 0.9915369127516779,
+      "tpr": 0.9731543624161074,
+      "fpr": 0.016666666666666666
+    },
+    {
+      "part": "test_B",
+      "family": "gemma4_e4b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9968377777777777,
+      "tpr": 0.9916666666666667,
+      "fpr": 0.016666666666666666
+    },
+    {
+      "part": "test_B",
+      "family": "gpt_oss_20b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9996326074818537,
+      "tpr": 1.0,
+      "fpr": 0.016666666666666666
+    },
+    {
+      "part": "test_B",
+      "family": "llama_8b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9951911111111111,
+      "tpr": 0.99,
+      "fpr": 0.016666666666666666
+    },
+    {
+      "part": "test_B",
+      "family": "mistral_8b",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 0.9941275997751545,
+      "tpr": 0.984822934232715,
+      "fpr": 0.016666666666666666
+    },
+    {
+      "part": "test_B",
+      "family": "qwen_9b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9975321049692908,
+      "tpr": 0.9916247906197655,
+      "fpr": 0.016666666666666666
+    }
+  ],
+  "k": [
+    100
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s1_m3_fusion_supcon-binary_s1/S1/m3_fusion_deberta-v3-base_supcon-binary_olmo2_1b_s1 --store /tmp/dl/data/processed/logprob/olmo2_1b --atol 1e-4 --auroc-atol 1e-4
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 4934.65it/s]

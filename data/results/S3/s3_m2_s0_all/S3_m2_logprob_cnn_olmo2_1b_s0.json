@@ -1,0 +1,57 @@
+{
+  "model": "m2_logprob_cnn_olmo2_1b_s0",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "all": 0.5746335387229919
+  },
+  "lofo_mean": {
+    "n_folds": 0,
+    "auroc": null,
+    "tpr": null,
+    "fpr": null
+  },
+  "results": [
+    {
+      "fold": "all",
+      "part": "val",
+      "family": "all",
+      "n_ai": 300,
+      "n_human": 1500,
+      "auroc": 0.9990155555555555,
+      "tpr": 0.98,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "all",
+      "n_ai": 247,
+      "n_human": 1500,
+      "auroc": 0.9970499325236167,
+      "tpr": 0.9068825910931174,
+      "fpr": 0.010666666666666666
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 0.9955436241610739,
+      "tpr": 0.8523489932885906,
+      "fpr": 0.010666666666666666
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9993401360544218,
+      "tpr": 0.9897959183673469,
+      "fpr": 0.010666666666666666
+    }
+  ]
+}

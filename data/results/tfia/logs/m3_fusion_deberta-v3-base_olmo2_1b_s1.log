@@ -1,0 +1,101 @@
+$ python -m src.evaluation.rescore /tmp/tfia/m3_fusion_deberta-v3-base_olmo2_1b_s1/bf16 /tmp/tfia/m3_fusion_deberta-v3-base_olmo2_1b_s1/fp32 --store /tmp/dl/data/processed/logprob/olmo2_1b
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 4473.35it/s]
+{
+  "out": "/tmp/tfia/m3_fusion_deberta-v3-base_olmo2_1b_s1/fp32",
+  "k": 10,
+  "calibration": {
+    "softmax": 0.014166058041155338,
+    "target_fpr": 0.01,
+    "knn": 0.1561306267976761
+  },
+  "before": {
+    "inference_precision": "bf16",
+    "k": 10,
+    "calibration": {
+      "softmax": 0.013636834919452667,
+      "target_fpr": 0.01,
+      "knn": 0.1561451405286789
+    }
+  },
+  "max_abs_score_change": {
+    "softmax": 0.11185866594314575,
+    "knn": 0.15614835917949677
+  },
+  "results_all": {
+    "softmax": [
+      {
+        "part": "val",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.999927771340286,
+        "tpr": 0.9988412514484357,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_A",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.999797798377752,
+        "tpr": 0.9976825028968713,
+        "fpr": 0.012666666666666666
+      },
+      {
+        "part": "test_B",
+        "family": "all",
+        "n_ai": 3136,
+        "n_human": 1500,
+        "auroc": 0.9984781037414966,
+        "tpr": 0.9926658163265306,
+        "fpr": 0.012666666666666666
+      }
+    ],
+    "knn": [
+      {
+        "part": "val",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9997018153727308,
+        "tpr": 0.9994206257242179,
+        "fpr": 0.009333333333333334
+      },
+      {
+        "part": "test_A",
+        "family": "all",
+        "n_ai": 1726,
+        "n_human": 1500,
+        "auroc": 0.9984967168791039,
+        "tpr": 0.9976825028968713,
+        "fpr": 0.008666666666666666
+      },
+      {
+        "part": "test_B",
+        "family": "all",
+        "n_ai": 3136,
+        "n_human": 1500,
+        "auroc": 0.9929310161564626,
+        "tpr": 0.9830994897959183,
+        "fpr": 0.008666666666666666
+      }
+    ]
+  }
+}
+$ python -m src.evaluation.embed /tmp/tfia/m3_fusion_deberta-v3-base_olmo2_1b_s1/fp32 /tmp/tfia_export/m3_fusion_deberta-v3-base_olmo2_1b_s1.npz --store /tmp/dl/data/processed/logprob/olmo2_1b
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 5696.55it/s]
+{
+  "checkpoint": "fp32",
+  "scenario": "S1",
+  "fold": null,
+  "k": 10,
+  "index_size": 36801,
+  "dim": 256,
+  "parts": {
+    "val": 3226,
+    "test_A": 3226,
+    "test_B": 4636
+  },
+  "replay_max_abs_change_knn": 0.0,
+  "atol": 0.0001
+}

@@ -1,0 +1,77 @@
+$ python -m src.evaluation s3 --model m2 --seed 1 --folds all --run-id s3_m2_s1_all --checkpoint-dir /kaggle/working/checkpoints
+Run: s3_m2_s1_all
+Results: data/results/s3_m2_s1_all
+Checkpoints: /kaggle/working/checkpoints/s3_m2_s1_all
+[21:24:08] S3 m2_logprob_cnn_olmo2_1b_s1: fold all (1/1), fit on 8,687 essays
+  train: 8,687 essays, 5 epochs, 680 steps, batch 64, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/5 step 1/680 loss 0.6630 | 0.0 min, ETA 9.7 min
+  epoch 1/5 step 100/680 loss 0.1103 | 0.1 min, ETA 0.4 min
+  epoch 2/5 step 200/680 loss 0.0687 | 0.1 min, ETA 0.3 min
+  epoch 3/5 step 300/680 loss 0.3494 | 0.2 min, ETA 0.2 min
+  epoch 3/5 step 400/680 loss 0.0110 | 0.2 min, ETA 0.2 min
+  epoch 4/5 step 500/680 loss 0.0554 | 0.3 min, ETA 0.1 min
+  epoch 5/5 step 600/680 loss 0.0439 | 0.3 min, ETA 0.0 min
+  epoch 5/5 step 680/680 loss 0.0571 | 0.4 min, ETA 0.0 min
+[21:24:31] checkpoint saved: /kaggle/working/checkpoints/s3_m2_s1_all/S3/m2_logprob_cnn_olmo2_1b_s1/all
+[21:24:31] score val: 1,800 essays
+[21:24:31] score test: 1,747 essays
+-> data/results/s3_m2_s1_all/S3_m2_logprob_cnn_olmo2_1b_s1.json
+{
+  "model": "m2_logprob_cnn_olmo2_1b_s1",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "all": 0.5757073163986206
+  },
+  "lofo_mean": {
+    "n_folds": 0,
+    "auroc": null,
+    "tpr": null,
+    "fpr": null
+  },
+  "results": [
+    {
+      "fold": "all",
+      "part": "val",
+      "family": "all",
+      "n_ai": 300,
+      "n_human": 1500,
+      "auroc": 0.9984644444444445,
+      "tpr": 0.9733333333333334,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "all",
+      "n_ai": 247,
+      "n_human": 1500,
+      "auroc": 0.9957543859649123,
+      "tpr": 0.9190283400809717,
+      "fpr": 0.012
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 0.9932706935123043,
+      "tpr": 0.87248322147651,
+      "fpr": 0.012
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9995306122448979,
+      "tpr": 0.9897959183673469,
+      "fpr": 0.012
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s3_m2_s1_all/S3/m2_logprob_cnn_olmo2_1b_s1/all --store /tmp/dl/data/processed/logprob/olmo2_1b

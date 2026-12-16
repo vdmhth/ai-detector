@@ -1,0 +1,137 @@
+$ python -m src.evaluation s3 --model m3_fusion --seed 1 --folds qwen_9b --run-id s3_m3_fusion_s1_qwen_9b --checkpoint-dir /tmp/run_all/checkpoints --knn
+Run: s3_m3_fusion_s1_qwen_9b
+Results: data/results/s3_m3_fusion_s1_qwen_9b
+Checkpoints: /tmp/run_all/checkpoints/s3_m3_fusion_s1_qwen_9b
+[18:45:49] S3 m3_fusion_deberta-v3-base_olmo2_1b_s1: fold qwen_9b (1/1), fit on 8,150 essays
+  train: 8,150 essays, 5 epochs, 640 steps, batch 64, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/5 step 1/640 loss 0.6767 | 0.0 min, ETA 9.2 min
+  epoch 1/5 step 100/640 loss 0.0869 | 0.1 min, ETA 0.4 min
+  epoch 2/5 step 200/640 loss 0.0521 | 0.1 min, ETA 0.3 min
+  epoch 3/5 step 300/640 loss 0.1467 | 0.2 min, ETA 0.2 min
+  epoch 4/5 step 400/640 loss 0.0068 | 0.2 min, ETA 0.1 min
+  epoch 4/5 step 500/640 loss 0.0066 | 0.3 min, ETA 0.1 min
+  epoch 5/5 step 600/640 loss 0.0196 | 0.3 min, ETA 0.0 min
+  epoch 5/5 step 640/640 loss 0.0146 | 0.3 min, ETA 0.0 min
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:07, 27.23it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1672.06it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: /tmp/assets/microsoft__deberta-v3-base
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] The tokenizer you are loading from '/tmp/assets/microsoft__deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+  train: 8,150 essays, 2 epochs, 1,020 steps, batch 16, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/2 step 1/1020 loss 0.6889 | 0.1 min, ETA 67.4 min
+  epoch 1/2 step 100/1020 loss 0.1477 | 6.5 min, ETA 59.8 min
+  epoch 1/2 step 200/1020 loss 0.0470 | 13.0 min, ETA 53.3 min
+  epoch 1/2 step 300/1020 loss 0.0253 | 19.5 min, ETA 46.8 min
+  epoch 1/2 step 400/1020 loss 0.0227 | 26.0 min, ETA 40.3 min
+  epoch 1/2 step 500/1020 loss 0.0127 | 32.5 min, ETA 33.8 min
+  epoch 2/2 step 600/1020 loss 0.0104 | 39.0 min, ETA 27.3 min
+  epoch 2/2 step 700/1020 loss 0.0089 | 45.5 min, ETA 20.8 min
+  epoch 2/2 step 800/1020 loss 0.0078 | 52.0 min, ETA 14.3 min
+  epoch 2/2 step 900/1020 loss 0.0074 | 58.4 min, ETA 7.8 min
+  epoch 2/2 step 1000/1020 loss 0.0071 | 64.9 min, ETA 1.3 min
+  epoch 2/2 step 1020/1020 loss 0.0072 | 66.2 min, ETA 0.0 min
+[19:55:42] choosing K on val
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.72it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.71it/s]
+[19:56:25] checkpoint saved: /tmp/run_all/checkpoints/s3_m3_fusion_s1_qwen_9b/S3/m3_fusion_deberta-v3-base_olmo2_1b_s1/qwen_9b
+[19:56:25] score val: 1,740 essays
+[19:57:46] score test: 2,097 essays
+-> data/results/s3_m3_fusion_s1_qwen_9b/S3_m3_fusion_deberta-v3-base_olmo2_1b_s1.json
+{
+  "model": "m3_fusion_deberta-v3-base_olmo2_1b_s1",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "qwen_9b": 0.0077478643506765366
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9999899497487437,
+    "tpr": 1.0,
+    "fpr": 0.010666666666666666
+  },
+  "results": [
+    {
+      "fold": "qwen_9b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 0.9999944444444444,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "qwen_9b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9999899497487437,
+      "tpr": 1.0,
+      "fpr": 0.010666666666666666
+    }
+  ]
+}
+[19:59:27] S3 m3_fusion_deberta-v3-base_olmo2_1b_knn_s1: fold qwen_9b (1/1), fit on 8,150 essays
+[19:59:27] score val: 1,740 essays
+[19:59:27] score test: 2,097 essays
+-> data/results/s3_m3_fusion_s1_qwen_9b/S3_m3_fusion_deberta-v3-base_olmo2_1b_knn_s1.json
+{
+  "model": "m3_fusion_deberta-v3-base_olmo2_1b_knn_s1",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "qwen_9b": 0.0
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9984958123953099,
+    "tpr": 0.998324958123953,
+    "fpr": 0.0013333333333333333
+  },
+  "results": [
+    {
+      "fold": "qwen_9b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 0.9979166666666667,
+      "tpr": 0.9958333333333333,
+      "fpr": 0.0
+    },
+    {
+      "fold": "qwen_9b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9984958123953099,
+      "tpr": 0.998324958123953,
+      "fpr": 0.0013333333333333333
+    }
+  ],
+  "k": [
+    1
+  ]
+}
+$ python -m src.evaluation.reproduce /tmp/run_all/checkpoints/s3_m3_fusion_s1_qwen_9b/S3/m3_fusion_deberta-v3-base_olmo2_1b_s1/qwen_9b --store /tmp/dl/data/processed/logprob/olmo2_1b --atol 1e-4 --auroc-atol 1e-4
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 5440.40it/s]

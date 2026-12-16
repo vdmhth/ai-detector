@@ -1,0 +1,58 @@
+$ python -m src.evaluation s3 --model m0 --seed 0 --folds gemma4_e4b --run-id s3_m0_s0_gemma4_e4b --checkpoint-dir /kaggle/working/checkpoints
+Run: s3_m0_s0_gemma4_e4b
+Results: data/results/s3_m0_s0_gemma4_e4b
+Checkpoints: /kaggle/working/checkpoints/s3_m0_s0_gemma4_e4b
+[17:09:45] S3 m0_tfidf_logreg_s0: fold gemma4_e4b (1/1), fit on 8,147 essays
+[17:10:17] checkpoint saved: /kaggle/working/checkpoints/s3_m0_s0_gemma4_e4b/S3/m0_tfidf_logreg_s0/gemma4_e4b
+[17:10:18] score val: 1,740 essays
+[17:10:23] score test: 2,100 essays
+[17:10:30] score test_typos: 2,100 essays
+-> data/results/s3_m0_s0_gemma4_e4b/S3_m0_tfidf_logreg_s0.json
+{
+  "model": "m0_tfidf_logreg_s0",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "gemma4_e4b": 0.18865435545040607
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9999955555555555,
+    "tpr": 1.0,
+    "fpr": 0.016
+  },
+  "results": [
+    {
+      "fold": "gemma4_e4b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 0.9999861111111111,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "gemma4_e4b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9999955555555555,
+      "tpr": 1.0,
+      "fpr": 0.016
+    },
+    {
+      "fold": "gemma4_e4b",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9999966666666668,
+      "tpr": 1.0,
+      "fpr": 0.016666666666666666
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s3_m0_s0_gemma4_e4b/S3/m0_tfidf_logreg_s0/gemma4_e4b

@@ -1,0 +1,46 @@
+{
+  "checkpoint": "m2_logprob_cnn_olmo2_1b_s1",
+  "scenario": "S1",
+  "part": "test_C",
+  "fold": null,
+  "calibration": {
+    "softmax": 0.2505458891391754,
+    "target_fpr": 0.01
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0005735531449317932
+  },
+  "atol": 0.001,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "all",
+      "n_ai": 289,
+      "n_human": 1500,
+      "auroc": 0.9976885813148789,
+      "tpr": 0.9619377162629758,
+      "fpr": 0.007333333333333333
+    },
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "llama2_7b",
+      "n_ai": 144,
+      "n_human": 1500,
+      "auroc": 0.9987152777777778,
+      "tpr": 0.9722222222222222,
+      "fpr": 0.007333333333333333
+    },
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "mistral_7b_v01",
+      "n_ai": 145,
+      "n_human": 1500,
+      "auroc": 0.9966689655172414,
+      "tpr": 0.9517241379310345,
+      "fpr": 0.007333333333333333
+    }
+  ]
+}

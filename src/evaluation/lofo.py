@@ -1,5 +1,5 @@
-"""S3 LOFO: per fold, fit, threshold on its val humans, score val, test and a typo copy.
-The mean leaves out fold "all" (the unseen generators, reported per generator)."""
+"""Fold scenarios (S3 LOFO, S4, S4C, S5): per fold, fit, threshold on its val humans, score val, test and a typo copy.
+The mean leaves out fold "all" (S3: the unseen generators, reported per generator)."""
 
 import pandas as pd
 
@@ -14,27 +14,31 @@ PARTS = ("val", "test")
 
 def run_s3(model, assignments, texts, fpr=0.01, typo_rate=TYPO_RATE, folds=None):
     """`folds`: run only these (e.g. one per GPU); fits are seeded, so a fold gives the same model either way."""
-    available = sorted(assignments.loc[assignments["scenario"] == "S3", "fold"].unique())
-    if folds is not None and set(folds) - set(available):
-        raise ValueError(f"Unknown S3 folds: {sorted(set(folds) - set(available))}")
+    return run_folds(model, assignments, texts, "S3", fpr, typo_rate, folds)
+
+
+def run_folds(model, assignments, texts, scenario, fpr=0.01, typo_rate=TYPO_RATE, folds=None):
+    available = sorted(assignments.loc[assignments["scenario"] == scenario, "fold"].unique())
+    if not available or (folds is not None and set(folds) - set(available)):
+        raise ValueError(f"Unknown {scenario} folds: {sorted(set(folds or []) - set(available)) or 'none in the assignments'}")
     folds = available if folds is None else [fold for fold in available if fold in folds]
     scored, results, taus = [], [], {}
     for i, fold in enumerate(folds, 1):
-        train = load_split(assignments, texts, "S3", "train", fold)
-        log(f"S3 {model.name}: fold {fold} ({i}/{len(folds)}), fit on {len(train):,} essays")
+        train = load_split(assignments, texts, scenario, "train", fold)
+        log(f"{scenario} {model.name}: fold {fold} ({i}/{len(folds)}), fit on {len(train):,} essays")
         model.fit(train)
-        parts = [(part, load_split(assignments, texts, "S3", part, fold)) for part in PARTS]
+        parts = [(part, load_split(assignments, texts, scenario, part, fold)) for part in PARTS]
         if hasattr(model, "select"):   # kNN: choose K
             log("choosing K on val")
             model.select(dict(parts)["val"])
         if getattr(model, "checkpoint_dir", None) is not None:
-            checkpoint = model.checkpoint_dir / "S3" / model.name / str(fold)
+            checkpoint = model.checkpoint_dir / scenario / model.name / str(fold)
             model.save(checkpoint)
             from .reproduce import prepare
             prepare(model, checkpoint, train)
             log(f"checkpoint saved: {checkpoint}")
         if typo_rate:
-            parts.append(("test_typos", with_typos(load_split(assignments, texts, "S3", "test", fold), typo_rate)))
+            parts.append(("test_typos", with_typos(load_split(assignments, texts, scenario, "test", fold), typo_rate)))
         fold_scores = []
         for name, rows in parts:
             log(f"score {name}: {len(rows):,} essays")
@@ -60,6 +64,6 @@ def run_s3(model, assignments, texts, fpr=0.01, typo_rate=TYPO_RATE, folds=None)
         scored.append(fold_scores)
     lofo = [r for r in results if r["fold"] != "all" and r["part"] == "test" and r["family"] == "all"]
     mean = {key: sum(r[key] for r in lofo) / len(lofo) if lofo else None for key in ("auroc", "tpr", "fpr")}
-    return ({"model": model.name, "scenario": "S3", "target_fpr": fpr, "typo_rate": typo_rate, "tau": taus,
-             "lofo_mean": {"n_folds": len(lofo), **mean}, "results": results},
+    return ({"model": model.name, "scenario": scenario, "target_fpr": fpr, "typo_rate": typo_rate, "tau": taus,
+             "lofo_mean" if scenario == "S3" else "fold_mean": {"n_folds": len(lofo), **mean}, "results": results},
             pd.concat(scored, ignore_index=True))

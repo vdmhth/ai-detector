@@ -1,0 +1,37 @@
+{
+  "model": "m2_logprob_cnn_olmo2_1b_s0",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "mistral_8b": 0.3363310396671295
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9978043844856661,
+    "tpr": 0.9612141652613828,
+    "fpr": 0.009333333333333334
+  },
+  "results": [
+    {
+      "fold": "mistral_8b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 0.9988347222222222,
+      "tpr": 0.9875,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "mistral_8b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 0.9978043844856661,
+      "tpr": 0.9612141652613828,
+      "fpr": 0.009333333333333334
+    }
+  ]
+}

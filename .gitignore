@@ -11,3 +11,7 @@ data/*
 !data/eda/
 !data/results/
 .env
+
+# TFIA embeddings (~50 MB per checkpoint; rebuilt from the checkpoints with src.evaluation.embed)
+data/results/tfia/*.npz
+data/results/tfia_s3/*.npz

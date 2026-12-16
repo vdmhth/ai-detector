@@ -1,4 +1,4 @@
-"""python -m src.evaluation {s1,s3} --model MODEL [--seed N] [options]
+"""python -m src.evaluation {s1,s3,s4,s4c} --model MODEL [--seed N] [options]
 
 Writes <S>_<model>.json and scores/<S>_<model>.parquet under data/results/<run id>/; with --knn (M3) also the kNN
 variant of the same training. M0 runs on CPU, M2-M4 need a GPU."""
@@ -15,19 +15,21 @@ from ..models.tfidf import M0, M0Style, M0TfidfStyle
 from ..preprocessing.typos import TYPO_RATE
 from ..splits.load import load_texts, read_assignments
 from .drift import run_s1
-from .lofo import run_s3
+from .lofo import run_folds, run_s3
 
 M0_MODELS = {"m0": M0, "m0_style": M0Style, "m0_tfidf_style": M0TfidfStyle}
 MODELS = [*M0_MODELS, "m1", "m2", "m3_text", "m3_fusion", "m4"]
 USES_STORE = {"m1", "m2", "m3_fusion"}   # no log-prob features for the typo copies
-RUNNERS = {"s1": run_s1, "s3": run_s3}
+RUNNERS = {"s1": run_s1, "s3": run_s3, "s4": partial(run_folds, scenario="S4"), "s4c": partial(run_folds, scenario="S4C")}
 
 
 def parser():
     root = argparse.ArgumentParser(description="Run a model through a scenario and write metrics + scores")
     commands = root.add_subparsers(dest="command", required=True)
     for name, help_text in (("s1", "RQ1 forward drift: DAIGT train → Test A / Test B"),
-                            ("s3", "RQ2 LOFO: one fit per held-out generator, plus fold all → unseen generators")):
+                            ("s3", "RQ2 LOFO: one fit per held-out generator, plus fold all → unseen generators"),
+                            ("s4", "RQ2 cross-prompt: one fit per fold of 3 held-out prompts"),
+                            ("s4c", "in-prompt control of s4 (same fold sizes, prompts seen in training)")):
         command = commands.add_parser(name, help=help_text)
         command.add_argument("--model", choices=MODELS, default="m0")
         command.add_argument("--seed", type=int, default=0)
@@ -48,8 +50,8 @@ def parser():
         command.add_argument("--run-id", help="Unique run directory name; defaults to UTC timestamp")
         command.add_argument("--non-deterministic", action="store_true",
                              help="Allow nondeterministic torch operations (recorded in run manifest)")
-        if name == "s3":
-            command.add_argument("--folds", nargs="+", help="run only these S3 folds (default: all)")
+        if name != "s1":
+            command.add_argument("--folds", nargs="+", help="run only these folds (default: all)")
     return root
 
 

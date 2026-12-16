@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from ..io import read_jsonl, write_json, write_jsonl
-from .assign import check, make_s1, make_s3
+from .assign import check, make_s1, make_s3, make_s4
 from .daigt import assign_parts, clean_daigt, remove_overlap
 from .pools import assign_pools
 
@@ -26,7 +26,7 @@ def parser():
     daigt.add_argument("--human", default="data/interim/clean/human.jsonl")
     daigt.add_argument("--pools", default="data/processed/pools.jsonl")
     daigt.add_argument("--output-dir", default="data/interim/daigt")
-    splits = commands.add_parser("make-splits", help="Write the S1 and S3 (LOFO) assignments with leakage checks")
+    splits = commands.add_parser("make-splits", help="Write the S1, S3 (LOFO), S4 / S4C (cross-prompt) assignments with leakage checks")
     splits.add_argument("--pools", default="data/processed/pools.jsonl")
     splits.add_argument("--human", default="data/interim/clean/human.jsonl")
     splits.add_argument("--daigt", default="data/interim/daigt/daigt.jsonl")
@@ -69,7 +69,8 @@ def run_splits(args):
     pools = read_jsonl(args.pools)
     human = {r["id"]: r["text"] for r in read_jsonl(args.human)}
     daigt, ai = read_jsonl(args.daigt), read_jsonl(args.ai)
-    assignments = make_s1(pools, daigt, ai) + make_s3(pools, ai, seed=args.seed)
+    assignments = (make_s1(pools, daigt, ai) + make_s3(pools, ai, seed=args.seed) + make_s4(pools, ai, seed=args.seed)
+                   + make_s4(pools, ai, seed=args.seed, control=True))
     texts = {**{("human", k): v for k, v in human.items()}, **{("daigt", r["id"]): r["text"] for r in daigt},
              **{("ai", r["id"]): r["text"] for r in ai}}
     warnings = check(assignments, texts)
