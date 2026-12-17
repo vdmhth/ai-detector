@@ -1,0 +1,14 @@
+{
+  "checkpoint": "gpt_oss_20b",
+  "scenario": "S3",
+  "fold": "gpt_oss_20b",
+  "k": 5,
+  "index_size": 8150,
+  "dim": 256,
+  "parts": {
+    "val": 1740,
+    "test": 2097
+  },
+  "replay_max_abs_change_knn": 0.0,
+  "atol": 0.0001
+}

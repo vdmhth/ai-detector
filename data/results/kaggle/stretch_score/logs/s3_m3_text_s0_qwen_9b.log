@@ -1,0 +1,16 @@
+$ python -m src.evaluation.embed /tmp/stretch/s3_m3_text_s0_qwen_9b/qwen_9b /tmp/stretch_export/tfia_s3/s3_m3_text_s0_qwen_9b.npz --parts val test --scenario S3 --fold qwen_9b --atol 1e-4
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 6967.11it/s]
+{
+  "checkpoint": "qwen_9b",
+  "scenario": "S3",
+  "fold": "qwen_9b",
+  "k": 50,
+  "index_size": 8150,
+  "dim": 256,
+  "parts": {
+    "val": 1740,
+    "test": 2097
+  },
+  "replay_max_abs_change_knn": 0.0,
+  "atol": 0.0001
+}

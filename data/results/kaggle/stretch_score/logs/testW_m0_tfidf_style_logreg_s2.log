@@ -1,0 +1,27 @@
+$ python -m src.evaluation.score /tmp/stretch/testW_m0_tfidf_style_logreg_s2/m0_tfidf_style_logreg_s2 /tmp/stretch_export/test_W/m0_tfidf_style_logreg_s2 --part test_W
+{
+  "checkpoint": "m0_tfidf_style_logreg_s2",
+  "scenario": "S1",
+  "part": "test_W",
+  "fold": null,
+  "calibration": {
+    "softmax": 0.2147890298165284,
+    "target_fpr": 0.01
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0
+  },
+  "atol": 1e-06,
+  "results_all": [
+    {
+      "method": "softmax",
+      "part": "test_W",
+      "family": "all",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.994952380952381,
+      "tpr": 0.9387755102040817,
+      "fpr": 0.013333333333333334
+    }
+  ]
+}

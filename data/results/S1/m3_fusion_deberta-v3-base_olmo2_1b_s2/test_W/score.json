@@ -1,0 +1,58 @@
+{
+  "checkpoint": "m3_fusion_deberta-v3-base_olmo2_1b_s2_fp32",
+  "scenario": "S1",
+  "part": "test_W",
+  "fold": null,
+  "calibration": {
+    "softmax": 0.007211914751678705,
+    "target_fpr": 0.01,
+    "knn": 0.04080857336521149
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0,
+    "knn": 0.0
+  },
+  "atol": 0.0001,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "test_W",
+      "family": "all",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9986802721088435,
+      "tpr": 0.9897959183673469,
+      "fpr": 0.011333333333333334
+    },
+    {
+      "method": "softmax",
+      "part": "test_W",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9986802721088435,
+      "tpr": 0.9897959183673469,
+      "fpr": 0.011333333333333334
+    },
+    {
+      "method": "knn",
+      "part": "test_W",
+      "family": "all",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9941020408163266,
+      "tpr": 0.9897959183673469,
+      "fpr": 0.012
+    },
+    {
+      "method": "knn",
+      "part": "test_W",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9941020408163266,
+      "tpr": 0.9897959183673469,
+      "fpr": 0.012
+    }
+  ]
+}
