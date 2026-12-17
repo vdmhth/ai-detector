@@ -1,0 +1,14 @@
+{
+  "checkpoint": "gemma4_e4b",
+  "scenario": "S3",
+  "fold": "gemma4_e4b",
+  "k": 1,
+  "index_size": 8147,
+  "dim": 256,
+  "parts": {
+    "val": 1740,
+    "test": 2100
+  },
+  "replay_max_abs_change_knn": 0.0,
+  "atol": 0.0001
+}

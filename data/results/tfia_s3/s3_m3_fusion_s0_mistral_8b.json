@@ -1,0 +1,14 @@
+{
+  "checkpoint": "mistral_8b",
+  "scenario": "S3",
+  "fold": "mistral_8b",
+  "k": 1,
+  "index_size": 8154,
+  "dim": 256,
+  "parts": {
+    "val": 1740,
+    "test": 2093
+  },
+  "replay_max_abs_change_knn": 0.0,
+  "atol": 0.0001
+}

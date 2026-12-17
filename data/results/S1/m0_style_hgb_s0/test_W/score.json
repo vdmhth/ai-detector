@@ -1,0 +1,36 @@
+{
+  "checkpoint": "m0_style_hgb_s0",
+  "scenario": "S1",
+  "part": "test_W",
+  "fold": null,
+  "calibration": {
+    "softmax": 0.8209334087869525,
+    "target_fpr": 0.01
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0
+  },
+  "atol": 1e-06,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "test_W",
+      "family": "all",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9762585034013606,
+      "tpr": 0.6836734693877551,
+      "fpr": 0.013333333333333334
+    },
+    {
+      "method": "softmax",
+      "part": "test_W",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9762585034013606,
+      "tpr": 0.6836734693877551,
+      "fpr": 0.013333333333333334
+    }
+  ]
+}
