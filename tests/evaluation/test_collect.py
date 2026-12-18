@@ -103,3 +103,18 @@ def test_supcon_run_becomes_an_s1_export(tmp_path):
     scores = pd.read_parquet(io.BytesIO(files[folder / "scores.parquet"])).set_index("id")
     assert scores.loc["a1", "score"] == pytest.approx(0.9) and scores.loc["a1", "knn_score"] == pytest.approx(0.8)
     assert folder / "replay.json" in files and folder / "run.json" in files
+
+
+def test_m4_run_becomes_a_regular_s1_export(tmp_path):
+    run, name = "S1/s1_m4_s0", "m4_lora_SmolLM2-1.7B_s0"
+    archive = _zip(tmp_path / "m4.zip", {
+        f"{run}/S1_{name}.json": json.dumps({"model": name, "tau": 0.4, "target_fpr": 0.01}),
+        f"{run}/scores/S1_{name}.parquet": _parquet(_scores([0.1, 0.9])),
+        f"{run}/replay.json": "{}",
+        f"test_C/{name}/score.json": json.dumps({"calibration": {"softmax": 0.4}}),
+    })
+    written, _, report = collect(archive, tmp_path)
+    folder = tmp_path / "data/results/S1" / name
+    assert json.loads((folder / "calibration.json").read_text()) == {"softmax": 0.4, "target_fpr": 0.01}
+    assert (folder / "test_C/score.json").exists() and not (tmp_path / "data/results/S1_supcon").exists()
+    assert report["test_C_tau"][0]["max_abs_diff_vs_S1"] == pytest.approx(0)   # tau from the same archive
