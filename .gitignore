@@ -15,3 +15,11 @@ data/*
 # TFIA embeddings (~50 MB per checkpoint; rebuilt from the checkpoints with src.evaluation.embed)
 data/results/tfia/*.npz
 data/results/tfia_s3/*.npz
+
+# internal notes for agents (kept locally, not shown to the team)
+architecture.md
+handoff.md
+results.md
+stretch.md
+todo.md
+s1.md

@@ -9,13 +9,13 @@ an unseen developer), and detectors are tested on two questions:
 - **RQ2, generalization (scenario S3):** leave-one-family-out over the five new families, plus a model trained on all
   five and scored on generators it never saw.
 
-`architecture.md` is the detailed hand-off file (design decisions, data counts, current results, next steps).
+**Team: progress, results so far and the report checklist are in `PROGRESS.md` (the one file to follow).**
 
 ## Repository layout
 
 ```text
 deep-learning-project/
-├── README.md, architecture.md, pyproject.toml
+├── README.md, PROGRESS.md, pyproject.toml
 ├── src/                 the `src` package (run everything from the repo root)
 │   ├── preprocessing/   text normalization and cleaning (same for every class), typo-injected test copies
 │   ├── splits/          human pools, DAIGT preparation, near-duplicates, scenario assignments, loading
@@ -164,8 +164,7 @@ the same training (K chosen on validation). Other options: `--seed`, `--backbone
 
 ## Status
 
-S1: M0 (3 variants), M1, M2, M3-text and M3 fusion (softmax + kNN) are trained with 3 seeds, checkpointed and
-reported (`notebooks/models/report_s1`). S3: M0 and M1 only. M4 is implemented but not trained. Current numbers and open points are in `architecture.md` (§8 results, §10 next steps, §11 current state).
+See `PROGRESS.md` for the current results, open work and report checklist.
 
 
 ### Reproducible training and checkpoint evaluation
