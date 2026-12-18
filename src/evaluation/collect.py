@@ -4,7 +4,7 @@ python -m src.evaluation.collect ZIP [--root .]
 
 Destinations by top folder in the zip:
   S3/ S4/ S4C/<job>/            -> data/results/<scenario>/<job>/
-  S1/<run>/                     -> data/results/S1_supcon/<checkpoint>/ (SupCon runs), as an S1 export
+  S1/<run>/                     -> data/results/S1/<checkpoint>/ (S1_supcon/ for SupCon runs), as an S1 export
   test_C/ test_W/<checkpoint>/  -> data/results/S1/<checkpoint>/<part>/
   tfia/ tfia_s3/                -> data/results/<folder>/
   logprob/<pair>/               -> data/processed/logprob/<pair>/ (meta.json must match)
@@ -76,7 +76,8 @@ def plan(zip_path, root="."):
             files[destination] = data
     for members in supcon.values():
         checkpoint, export = _s1_export(members)
-        files.update({root / "data/results/S1_supcon" / checkpoint / name: data for name, data in export.items()})
+        folder = "S1_supcon" if "_supcon-" in checkpoint else "S1"
+        files.update({root / "data/results" / folder / checkpoint / name: data for name, data in export.items()})
     return files
 
 
@@ -100,8 +101,8 @@ def checks(files, root="."):
             tau = json.loads(files[path])["calibration"]
             row = {"checkpoint": path.parent.parent.name, "part": path.parent.name,
                    **{f"tau_{k}": tau[k] for k in ("softmax", "knn") if k in tau}}
-            if stored.exists():
-                s1 = json.loads(stored.read_text(encoding="utf-8"))
+            if stored in files or stored.exists():   # may come in the same zip
+                s1 = json.loads(files[stored] if stored in files else stored.read_text(encoding="utf-8"))
                 row["max_abs_diff_vs_S1"] = max(abs(tau[k] - s1[k]) for k in ("softmax", "knn") if k in tau and k in s1)
             out["test_C_tau"].append(row)
     out["s3_runs_without_replay"] = sorted(set(out["s3_runs_without_replay"]))
