@@ -16,7 +16,6 @@ data/*
 data/results/tfia/*.npz
 data/results/tfia_s3/*.npz
 
-# internal notes for agents (kept locally, not shown to the team)
 architecture.md
 handoff.md
 results.md
