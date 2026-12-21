@@ -1,0 +1,95 @@
+{
+  "verified": true,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "all",
+      "n_ai": 318,
+      "n_human": 1200,
+      "auroc": 0.9955974842767297,
+      "tpr": 0.9056603773584906,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "gemma4_e4b",
+      "n_ai": 80,
+      "n_human": 1200,
+      "auroc": 0.9993541666666667,
+      "tpr": 0.975,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "gpt_oss_20b",
+      "n_ai": 79,
+      "n_human": 1200,
+      "auroc": 0.9986919831223628,
+      "tpr": 0.9493670886075949,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "llama_8b",
+      "n_ai": 80,
+      "n_human": 1200,
+      "auroc": 0.9845729166666667,
+      "tpr": 0.7,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "mistral_8b",
+      "n_ai": 79,
+      "n_human": 1200,
+      "auroc": 0.9998628691983122,
+      "tpr": 1.0,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "all",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 0.9966573295985061,
+      "tpr": 0.7983193277310925,
+      "fpr": 0.0044444444444444444
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 0.9966573295985061,
+      "tpr": 0.7983193277310925,
+      "fpr": 0.0044444444444444444
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 0.9967787114845938,
+      "tpr": 0.8151260504201681,
+      "fpr": 0.006111111111111111
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "qwen_9b",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 0.9967787114845938,
+      "tpr": 0.8151260504201681,
+      "fpr": 0.006111111111111111
+    }
+  ]
+}

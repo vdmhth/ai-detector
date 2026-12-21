@@ -1,0 +1,55 @@
+$ python -m src.evaluation s5 --model m2 --seed 0 --folds qwen_9b_p4 --run-id s5_m2_s0_qwen_9b_p4 --checkpoint-dir /kaggle/working/checkpoints
+Run: s5_m2_s0_qwen_9b_p4
+Results: data/results/s5_m2_s0_qwen_9b_p4
+Checkpoints: /kaggle/working/checkpoints/s5_m2_s0_qwen_9b_p4
+[11:42:57] S5 m2_logprob_cnn_olmo2_1b_s0: fold qwen_9b_p4 (1/1), fit on 5,594 essays
+  train: 5,594 essays, 5 epochs, 440 steps, batch 64, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/5 step 1/440 loss 0.6945 | 0.0 min, ETA 6.3 min
+  epoch 2/5 step 100/440 loss 0.1024 | 0.1 min, ETA 0.2 min
+  epoch 3/5 step 200/440 loss 0.1324 | 0.1 min, ETA 0.1 min
+  epoch 4/5 step 300/440 loss 0.0417 | 0.2 min, ETA 0.1 min
+  epoch 5/5 step 400/440 loss 0.0378 | 0.2 min, ETA 0.0 min
+  epoch 5/5 step 440/440 loss 0.0010 | 0.2 min, ETA 0.0 min
+[11:43:12] checkpoint saved: /kaggle/working/checkpoints/s5_m2_s0_qwen_9b_p4/S5/m2_logprob_cnn_olmo2_1b_s0/qwen_9b_p4
+[11:43:12] score val: 1,518 essays
+[11:43:12] score test: 1,919 essays
+-> data/results/s5_m2_s0_qwen_9b_p4/S5_m2_logprob_cnn_olmo2_1b_s0.json
+{
+  "model": "m2_logprob_cnn_olmo2_1b_s0",
+  "scenario": "S5",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "qwen_9b_p4": 0.6789658665657043
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9853571428571428,
+    "tpr": 0.6722689075630253,
+    "fpr": 0.0005555555555555556
+  },
+  "results": [
+    {
+      "fold": "qwen_9b_p4",
+      "part": "val",
+      "family": "all",
+      "n_ai": 318,
+      "n_human": 1200,
+      "auroc": 0.9997209119496855,
+      "tpr": 0.9968553459119497,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "fold": "qwen_9b_p4",
+      "part": "test",
+      "family": "all",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 0.9853571428571428,
+      "tpr": 0.6722689075630253,
+      "fpr": 0.0005555555555555556
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s5_m2_s0_qwen_9b_p4/S5/m2_logprob_cnn_olmo2_1b_s0/qwen_9b_p4 --store /tmp/dl/data/processed/logprob/olmo2_1b

@@ -1,0 +1,185 @@
+{
+  "verified": true,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "all",
+      "n_ai": 395,
+      "n_human": 1198,
+      "auroc": 0.999938716426111,
+      "tpr": 0.9974683544303797,
+      "fpr": 0.009181969949916527
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "gemma4_e4b",
+      "n_ai": 82,
+      "n_human": 1198,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009181969949916527
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "gpt_oss_20b",
+      "n_ai": 80,
+      "n_human": 1198,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009181969949916527
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "llama_8b",
+      "n_ai": 77,
+      "n_human": 1198,
+      "auroc": 0.9996856232248552,
+      "tpr": 0.987012987012987,
+      "fpr": 0.009181969949916527
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "mistral_8b",
+      "n_ai": 77,
+      "n_human": 1198,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009181969949916527
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "qwen_9b",
+      "n_ai": 79,
+      "n_human": 1198,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009181969949916527
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "all",
+      "n_ai": 592,
+      "n_human": 1805,
+      "auroc": 0.9999578872501309,
+      "tpr": 0.9983108108108109,
+      "fpr": 0.006648199445983379
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 115,
+      "n_human": 1805,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.006648199445983379
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 118,
+      "n_human": 1805,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.006648199445983379
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 124,
+      "n_human": 1805,
+      "auroc": 0.9997989455812707,
+      "tpr": 0.9919354838709677,
+      "fpr": 0.006648199445983379
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 118,
+      "n_human": 1805,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.006648199445983379
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 117,
+      "n_human": 1805,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.006648199445983379
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 592,
+      "n_human": 1805,
+      "auroc": 0.9999569514112451,
+      "tpr": 0.9983108108108109,
+      "fpr": 0.006094182825484765
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "gemma4_e4b",
+      "n_ai": 115,
+      "n_human": 1805,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.006094182825484765
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "gpt_oss_20b",
+      "n_ai": 118,
+      "n_human": 1805,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.006094182825484765
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "llama_8b",
+      "n_ai": 124,
+      "n_human": 1805,
+      "auroc": 0.999794477705299,
+      "tpr": 0.9919354838709677,
+      "fpr": 0.006094182825484765
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "mistral_8b",
+      "n_ai": 118,
+      "n_human": 1805,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.006094182825484765
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "qwen_9b",
+      "n_ai": 117,
+      "n_human": 1805,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.006094182825484765
+    }
+  ]
+}

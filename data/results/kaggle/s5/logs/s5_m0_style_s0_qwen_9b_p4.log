@@ -1,0 +1,58 @@
+$ python -m src.evaluation s5 --model m0_style --seed 0 --folds qwen_9b_p4 --run-id s5_m0_style_s0_qwen_9b_p4 --checkpoint-dir /kaggle/working/checkpoints
+Run: s5_m0_style_s0_qwen_9b_p4
+Results: data/results/s5_m0_style_s0_qwen_9b_p4
+Checkpoints: /kaggle/working/checkpoints/s5_m0_style_s0_qwen_9b_p4
+[11:45:46] S5 m0_style_hgb_s0: fold qwen_9b_p4 (1/1), fit on 5,594 essays
+[11:45:54] checkpoint saved: /kaggle/working/checkpoints/s5_m0_style_s0_qwen_9b_p4/S5/m0_style_hgb_s0/qwen_9b_p4
+[11:45:54] score val: 1,518 essays
+[11:45:56] score test: 1,919 essays
+[11:45:58] score test_typos: 1,919 essays
+-> data/results/s5_m0_style_s0_qwen_9b_p4/S5_m0_style_hgb_s0.json
+{
+  "model": "m0_style_hgb_s0",
+  "scenario": "S5",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "qwen_9b_p4": 0.8270845000017919
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9917226890756302,
+    "tpr": 0.7647058823529411,
+    "fpr": 0.006666666666666667
+  },
+  "results": [
+    {
+      "fold": "qwen_9b_p4",
+      "part": "val",
+      "family": "all",
+      "n_ai": 318,
+      "n_human": 1200,
+      "auroc": 0.9929454926624738,
+      "tpr": 0.9088050314465409,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "fold": "qwen_9b_p4",
+      "part": "test",
+      "family": "all",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 0.9917226890756302,
+      "tpr": 0.7647058823529411,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "fold": "qwen_9b_p4",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 0.990639589169001,
+      "tpr": 0.773109243697479,
+      "fpr": 0.007222222222222222
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s5_m0_style_s0_qwen_9b_p4/S5/m0_style_hgb_s0/qwen_9b_p4

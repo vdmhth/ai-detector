@@ -132,6 +132,7 @@ def test_m4_lora_learns(tokenizer_dir, tmp_path):
     PreTrainedTokenizerFast.from_pretrained(path).save_pretrained(path / "llama")
     model = M4(str(path / "llama"), str(path), epochs=8, batch_size=8, lr=3e-3, head_lr=3e-3).fit(TRAIN)
     assert model.name == "m4_lora_llama_s0"
+    assert model.net.model.base_model.model.is_gradient_checkpointing
     assert separates(model.score(TRAIN["text"]))
     from src.models.checkpoint import save, load
     expected = model.score(TRAIN.text)

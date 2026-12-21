@@ -1,0 +1,105 @@
+$ python -m src.evaluation s4c --model m2 --seed 0 --folds p1 --run-id s4c_m2_s0_p1 --checkpoint-dir /kaggle/working/checkpoints
+Run: s4c_m2_s0_p1
+Results: data/results/s4c_m2_s0_p1
+Checkpoints: /kaggle/working/checkpoints/s4c_m2_s0_p1
+[00:47:36] S4C m2_logprob_cnn_olmo2_1b_s0: fold p1 (1/1), fit on 5,988 essays
+  train: 5,988 essays, 5 epochs, 470 steps, batch 64, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/5 step 1/470 loss 0.6906 | 0.0 min, ETA 7.0 min
+  epoch 2/5 step 100/470 loss 0.1156 | 0.1 min, ETA 0.2 min
+  epoch 3/5 step 200/470 loss 0.1593 | 0.1 min, ETA 0.2 min
+  epoch 4/5 step 300/470 loss 0.0158 | 0.2 min, ETA 0.1 min
+  epoch 5/5 step 400/470 loss 0.1538 | 0.2 min, ETA 0.0 min
+  epoch 5/5 step 470/470 loss 0.0021 | 0.3 min, ETA 0.0 min
+[00:47:52] checkpoint saved: /kaggle/working/checkpoints/s4c_m2_s0_p1/S4C/m2_logprob_cnn_olmo2_1b_s0/p1
+[00:47:52] score val: 1,596 essays
+[00:47:52] score test: 2,400 essays
+-> data/results/s4c_m2_s0_p1/S4C_m2_logprob_cnn_olmo2_1b_s0.json
+{
+  "model": "m2_logprob_cnn_olmo2_1b_s0",
+  "scenario": "S4C",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "p1": 0.5039061903953552
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9985176404938674,
+    "tpr": 0.9767441860465116,
+    "fpr": 0.015016685205784204
+  },
+  "results": [
+    {
+      "fold": "p1",
+      "part": "val",
+      "family": "all",
+      "n_ai": 397,
+      "n_human": 1199,
+      "auroc": 0.9980010630185103,
+      "tpr": 0.9672544080604534,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "all",
+      "n_ai": 602,
+      "n_human": 1798,
+      "auroc": 0.9985176404938674,
+      "tpr": 0.9767441860465116,
+      "fpr": 0.015016685205784204
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 122,
+      "n_human": 1798,
+      "auroc": 0.9985981691861632,
+      "tpr": 0.9590163934426229,
+      "fpr": 0.015016685205784204
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9994670003707824,
+      "tpr": 1.0,
+      "fpr": 0.015016685205784204
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9994670003707824,
+      "tpr": 1.0,
+      "fpr": 0.015016685205784204
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 119,
+      "n_human": 1798,
+      "auroc": 0.9986492928650882,
+      "tpr": 0.957983193277311,
+      "fpr": 0.015016685205784204
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 121,
+      "n_human": 1798,
+      "auroc": 0.9964239421211815,
+      "tpr": 0.9669421487603306,
+      "fpr": 0.015016685205784204
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s4c_m2_s0_p1/S4C/m2_logprob_cnn_olmo2_1b_s0/p1 --store /tmp/dl/data/processed/logprob/olmo2_1b

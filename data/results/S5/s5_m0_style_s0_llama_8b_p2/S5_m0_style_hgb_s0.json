@@ -1,0 +1,47 @@
+{
+  "model": "m0_style_hgb_s0",
+  "scenario": "S5",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "llama_8b_p2": 0.629719614748358
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9087268518518518,
+    "tpr": 0.375,
+    "fpr": 0.011111111111111112
+  },
+  "results": [
+    {
+      "fold": "llama_8b_p2",
+      "part": "val",
+      "family": "all",
+      "n_ai": 316,
+      "n_human": 1200,
+      "auroc": 0.976867088607595,
+      "tpr": 0.7753164556962026,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "fold": "llama_8b_p2",
+      "part": "test",
+      "family": "all",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9087268518518518,
+      "tpr": 0.375,
+      "fpr": 0.011111111111111112
+    },
+    {
+      "fold": "llama_8b_p2",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9072453703703703,
+      "tpr": 0.4,
+      "fpr": 0.011666666666666667
+    }
+  ]
+}

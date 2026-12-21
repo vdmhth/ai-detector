@@ -1,0 +1,46 @@
+{
+  "checkpoint": "m4_lora_SmolLM2-1.7B_s1",
+  "scenario": "S1",
+  "part": "test_C",
+  "fold": null,
+  "calibration": {
+    "softmax": 0.0023231625091284513,
+    "target_fpr": 0.01
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0
+  },
+  "atol": 0.0001,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "all",
+      "n_ai": 289,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.015333333333333332
+    },
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "llama2_7b",
+      "n_ai": 144,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.015333333333333332
+    },
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "mistral_7b_v01",
+      "n_ai": 145,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.015333333333333332
+    }
+  ]
+}

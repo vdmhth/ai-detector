@@ -1,0 +1,158 @@
+$ python -m src.evaluation s4c --model m0_tfidf_style --seed 0 --folds p1 --run-id s4c_m0_tfidf_style_s0_p1 --checkpoint-dir /kaggle/working/checkpoints
+Run: s4c_m0_tfidf_style_s0_p1
+Results: data/results/s4c_m0_tfidf_style_s0_p1
+Checkpoints: /kaggle/working/checkpoints/s4c_m0_tfidf_style_s0_p1
+[00:55:48] S4C m0_tfidf_style_logreg_s0: fold p1 (1/1), fit on 5,988 essays
+[00:56:23] checkpoint saved: /kaggle/working/checkpoints/s4c_m0_tfidf_style_s0_p1/S4C/m0_tfidf_style_logreg_s0/p1
+[00:56:23] score val: 1,596 essays
+[00:56:30] score test: 2,400 essays
+[00:56:40] score test_typos: 2,400 essays
+-> data/results/s4c_m0_tfidf_style_s0_p1/S4C_m0_tfidf_style_logreg_s0.json
+{
+  "model": "m0_tfidf_style_logreg_s0",
+  "scenario": "S4C",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "p1": 0.62299998620579
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9992516602056918,
+    "tpr": 0.973421926910299,
+    "fpr": 0.006117908787541713
+  },
+  "results": [
+    {
+      "fold": "p1",
+      "part": "val",
+      "family": "all",
+      "n_ai": 397,
+      "n_human": 1199,
+      "auroc": 0.998781520284536,
+      "tpr": 0.9622166246851386,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "all",
+      "n_ai": 602,
+      "n_human": 1798,
+      "auroc": 0.9992516602056918,
+      "tpr": 0.973421926910299,
+      "fpr": 0.006117908787541713
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 122,
+      "n_human": 1798,
+      "auroc": 0.9996444136472218,
+      "tpr": 0.9918032786885246,
+      "fpr": 0.006117908787541713
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9999953652206155,
+      "tpr": 1.0,
+      "fpr": 0.006117908787541713
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9967649239896181,
+      "tpr": 0.875,
+      "fpr": 0.006117908787541713
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 119,
+      "n_human": 1798,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.006117908787541713
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 121,
+      "n_human": 1798,
+      "auroc": 0.9998483163110528,
+      "tpr": 1.0,
+      "fpr": 0.006117908787541713
+    },
+    {
+      "fold": "p1",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 602,
+      "n_human": 1798,
+      "auroc": 0.9992230200407245,
+      "tpr": 0.9767441860465116,
+      "fpr": 0.006674082313681869
+    },
+    {
+      "fold": "p1",
+      "part": "test_typos",
+      "family": "gemma4_e4b",
+      "n_ai": 122,
+      "n_human": 1798,
+      "auroc": 0.9995988256532758,
+      "tpr": 0.9918032786885246,
+      "fpr": 0.006674082313681869
+    },
+    {
+      "fold": "p1",
+      "part": "test_typos",
+      "family": "gpt_oss_20b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9999860956618465,
+      "tpr": 1.0,
+      "fpr": 0.006674082313681869
+    },
+    {
+      "fold": "p1",
+      "part": "test_typos",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9966954022988506,
+      "tpr": 0.8916666666666667,
+      "fpr": 0.006674082313681869
+    },
+    {
+      "fold": "p1",
+      "part": "test_typos",
+      "family": "mistral_8b",
+      "n_ai": 119,
+      "n_human": 1798,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.006674082313681869
+    },
+    {
+      "fold": "p1",
+      "part": "test_typos",
+      "family": "qwen_9b",
+      "n_ai": 121,
+      "n_human": 1798,
+      "auroc": 0.9998299304093621,
+      "tpr": 1.0,
+      "fpr": 0.006674082313681869
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s4c_m0_tfidf_style_s0_p1/S4C/m0_tfidf_style_logreg_s0/p1

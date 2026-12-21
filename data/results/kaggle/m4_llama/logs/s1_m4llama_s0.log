@@ -1,0 +1,295 @@
+$ python -m src.evaluation s1 --model m4 --m4-backbone meta-llama/Llama-3.2-1B --seed 0 --non-deterministic --run-id s1_m4llama_s0 --checkpoint-dir /tmp/m4
+Run: s1_m4llama_s0
+Results: data/results/s1_m4llama_s0
+Checkpoints: /tmp/m4/s1_m4llama_s0
+[21:26:11] S1 m4_lora_Llama-3.2-1B_s0: fit on 36,801 essays
+[transformers] The tokenizer you are loading from '/tmp/assets/microsoft__deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 5793.13it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: /tmp/assets/meta-llama__Llama-3.2-1B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  train: 36,801 essays, 1 epochs, 4,601 steps, batch 8, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/1 step 1/4601 loss 5.6741 | 0.0 min, ETA 119.6 min
+  epoch 1/1 step 100/4601 loss 0.0146 | 1.5 min, ETA 66.0 min
+  epoch 1/1 step 200/4601 loss 0.0008 | 2.9 min, ETA 64.2 min
+  epoch 1/1 step 300/4601 loss 0.0000 | 4.4 min, ETA 62.8 min
+  epoch 1/1 step 400/4601 loss 0.0000 | 5.8 min, ETA 61.3 min
+  epoch 1/1 step 500/4601 loss 0.0000 | 7.3 min, ETA 59.9 min
+  epoch 1/1 step 600/4601 loss 0.0000 | 8.8 min, ETA 58.5 min
+  epoch 1/1 step 700/4601 loss 0.0000 | 10.2 min, ETA 57.1 min
+  epoch 1/1 step 800/4601 loss 0.0000 | 11.7 min, ETA 55.6 min
+  epoch 1/1 step 900/4601 loss 0.0000 | 13.2 min, ETA 54.2 min
+  epoch 1/1 step 1000/4601 loss 0.0000 | 14.6 min, ETA 52.7 min
+  epoch 1/1 step 1100/4601 loss 0.0000 | 16.1 min, ETA 51.3 min
+  epoch 1/1 step 1200/4601 loss 0.0000 | 17.6 min, ETA 49.8 min
+  epoch 1/1 step 1300/4601 loss 0.0000 | 19.0 min, ETA 48.4 min
+  epoch 1/1 step 1400/4601 loss 0.0000 | 20.5 min, ETA 46.9 min
+  epoch 1/1 step 1500/4601 loss 0.0000 | 22.0 min, ETA 45.4 min
+  epoch 1/1 step 1600/4601 loss 0.0305 | 23.4 min, ETA 43.9 min
+  epoch 1/1 step 1700/4601 loss 0.0497 | 24.9 min, ETA 42.5 min
+  epoch 1/1 step 1800/4601 loss 0.0000 | 26.3 min, ETA 41.0 min
+  epoch 1/1 step 1900/4601 loss 0.0000 | 27.8 min, ETA 39.5 min
+  epoch 1/1 step 2000/4601 loss 0.0000 | 29.3 min, ETA 38.1 min
+  epoch 1/1 step 2100/4601 loss 0.0000 | 30.7 min, ETA 36.6 min
+  epoch 1/1 step 2200/4601 loss 0.0000 | 32.2 min, ETA 35.2 min
+  epoch 1/1 step 2300/4601 loss 0.0000 | 33.7 min, ETA 33.7 min
+  epoch 1/1 step 2400/4601 loss 0.0000 | 35.1 min, ETA 32.2 min
+  epoch 1/1 step 2500/4601 loss 0.0000 | 36.6 min, ETA 30.7 min
+  epoch 1/1 step 2600/4601 loss 0.0000 | 38.1 min, ETA 29.3 min
+  epoch 1/1 step 2700/4601 loss 0.0000 | 39.5 min, ETA 27.8 min
+  epoch 1/1 step 2800/4601 loss 0.0000 | 41.0 min, ETA 26.4 min
+  epoch 1/1 step 2900/4601 loss 0.0000 | 42.5 min, ETA 24.9 min
+  epoch 1/1 step 3000/4601 loss 0.0000 | 43.9 min, ETA 23.4 min
+  epoch 1/1 step 3100/4601 loss 0.0000 | 45.4 min, ETA 22.0 min
+  epoch 1/1 step 3200/4601 loss 0.0000 | 46.9 min, ETA 20.5 min
+  epoch 1/1 step 3300/4601 loss 0.0000 | 48.3 min, ETA 19.1 min
+  epoch 1/1 step 3400/4601 loss 0.0000 | 49.8 min, ETA 17.6 min
+  epoch 1/1 step 3500/4601 loss 0.0000 | 51.3 min, ETA 16.1 min
+  epoch 1/1 step 3600/4601 loss 0.0000 | 52.7 min, ETA 14.7 min
+  epoch 1/1 step 3700/4601 loss 0.0000 | 54.2 min, ETA 13.2 min
+  epoch 1/1 step 3800/4601 loss 0.0000 | 55.6 min, ETA 11.7 min
+  epoch 1/1 step 3900/4601 loss 0.0000 | 57.1 min, ETA 10.3 min
+  epoch 1/1 step 4000/4601 loss 0.0000 | 58.6 min, ETA 8.8 min
+  epoch 1/1 step 4100/4601 loss 0.0000 | 60.0 min, ETA 7.3 min
+  epoch 1/1 step 4200/4601 loss 0.0000 | 61.5 min, ETA 5.9 min
+  epoch 1/1 step 4300/4601 loss 0.0000 | 63.0 min, ETA 4.4 min
+  epoch 1/1 step 4400/4601 loss 0.0000 | 64.4 min, ETA 2.9 min
+  epoch 1/1 step 4500/4601 loss 0.0000 | 65.9 min, ETA 1.5 min
+  epoch 1/1 step 4600/4601 loss 0.0000 | 67.4 min, ETA 0.0 min
+  epoch 1/1 step 4601/4601 loss 0.0000 | 67.4 min, ETA 0.0 min
+[22:34:39] checkpoint saved: /tmp/m4/s1_m4llama_s0/S1/m4_lora_Llama-3.2-1B_s0
+[22:34:41] score val: 3,226 essays
+[22:36:37] score test_A: 3,226 essays
+[22:38:32] score test_B: 4,636 essays
+[22:41:25] score test_A_typos: 3,226 essays
+[22:43:22] score test_B_typos: 4,636 essays
+[22:46:23] S1 done
+-> data/results/s1_m4llama_s0/S1_m4_lora_Llama-3.2-1B_s0.json
+{
+  "model": "m4_lora_Llama-3.2-1B_s0",
+  "scenario": "S1",
+  "target_fpr": 0.01,
+  "tau": 1.520683872513473e-05,
+  "typo_rate": 0.01,
+  "results": [
+    {
+      "part": "val",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9999922750096562,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "part": "test_A",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9999559675550405,
+      "tpr": 0.9994206257242179,
+      "fpr": 0.018666666666666668
+    },
+    {
+      "part": "test_B",
+      "family": "all",
+      "n_ai": 3136,
+      "n_human": 1500,
+      "auroc": 0.997046556122449,
+      "tpr": 0.9754464285714286,
+      "fpr": 0.019333333333333334
+    },
+    {
+      "part": "test_B",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 0.9948657718120805,
+      "tpr": 0.959731543624161,
+      "fpr": 0.019333333333333334
+    },
+    {
+      "part": "test_B",
+      "family": "gemma4_e4b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.991273888888889,
+      "tpr": 0.9416666666666667,
+      "fpr": 0.019333333333333334
+    },
+    {
+      "part": "test_B",
+      "family": "gpt_oss_20b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9997113344500279,
+      "tpr": 0.9966499162479062,
+      "fpr": 0.019333333333333334
+    },
+    {
+      "part": "test_B",
+      "family": "llama_8b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9977205555555556,
+      "tpr": 0.9866666666666667,
+      "fpr": 0.019333333333333334
+    },
+    {
+      "part": "test_B",
+      "family": "mistral_8b",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 0.9982017987633502,
+      "tpr": 0.9747048903878583,
+      "fpr": 0.019333333333333334
+    },
+    {
+      "part": "test_B",
+      "family": "qwen_9b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9989028475711893,
+      "tpr": 0.981574539363484,
+      "fpr": 0.019333333333333334
+    },
+    {
+      "part": "test_A_typos",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9999604094244883,
+      "tpr": 0.9994206257242179,
+      "fpr": 0.012
+    },
+    {
+      "part": "test_B_typos",
+      "family": "all",
+      "n_ai": 3136,
+      "n_human": 1500,
+      "auroc": 0.9959175170068029,
+      "tpr": 0.9467474489795918,
+      "fpr": 0.012
+    },
+    {
+      "part": "test_B_typos",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 0.9941252796420582,
+      "tpr": 0.8993288590604027,
+      "fpr": 0.012
+    },
+    {
+      "part": "test_B_typos",
+      "family": "gemma4_e4b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9918027777777778,
+      "tpr": 0.91,
+      "fpr": 0.012
+    },
+    {
+      "part": "test_B_typos",
+      "family": "gpt_oss_20b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9984020100502511,
+      "tpr": 0.9798994974874372,
+      "fpr": 0.012
+    },
+    {
+      "part": "test_B_typos",
+      "family": "llama_8b",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9973727777777778,
+      "tpr": 0.98,
+      "fpr": 0.012
+    },
+    {
+      "part": "test_B_typos",
+      "family": "mistral_8b",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 0.9962377740303542,
+      "tpr": 0.9409780775716695,
+      "fpr": 0.012
+    },
+    {
+      "part": "test_B_typos",
+      "family": "qwen_9b",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9962350642099386,
+      "tpr": 0.9346733668341709,
+      "fpr": 0.012
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /tmp/m4/s1_m4llama_s0/S1/m4_lora_Llama-3.2-1B_s0 --atol 1e-4 --auroc-atol 1e-4
+/usr/local/lib/python3.13/dist-packages/peft/mapping_func.py:154: UserWarning: The PEFT config's `base_model_name_or_path` was renamed from '/tmp/assets/meta-llama__Llama-3.2-1B' to '/tmp/m4/s1_m4llama_s0/S1/m4_lora_Llama-3.2-1B_s0/backbone'. Please ensure that the correct base model is loaded when loading this checkpoint.
+  warnings.warn(
+$ python -m src.evaluation.score /tmp/m4/s1_m4llama_s0/S1/m4_lora_Llama-3.2-1B_s0 /tmp/m4_export/test_C/m4_lora_Llama-3.2-1B_s0 --part test_C --atol 1e-4
+/usr/local/lib/python3.13/dist-packages/peft/mapping_func.py:154: UserWarning: The PEFT config's `base_model_name_or_path` was renamed from '/tmp/assets/meta-llama__Llama-3.2-1B' to '/tmp/m4/s1_m4llama_s0/S1/m4_lora_Llama-3.2-1B_s0/backbone'. Please ensure that the correct base model is loaded when loading this checkpoint.
+  warnings.warn(
+{
+  "checkpoint": "m4_lora_Llama-3.2-1B_s0",
+  "scenario": "S1",
+  "part": "test_C",
+  "fold": null,
+  "calibration": {
+    "softmax": 1.520683872513473e-05,
+    "target_fpr": 0.01
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0
+  },
+  "atol": 0.0001,
+  "results_all": [
+    {
+      "method": "softmax",
+      "part": "test_C",
+      "family": "all",
+      "n_ai": 289,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.018666666666666668
+    }
+  ]
+}
+$ python -m src.evaluation.score /tmp/m4/s1_m4llama_s0/S1/m4_lora_Llama-3.2-1B_s0 /tmp/m4_export/test_W/m4_lora_Llama-3.2-1B_s0 --part test_W --atol 1e-4
+/usr/local/lib/python3.13/dist-packages/peft/mapping_func.py:154: UserWarning: The PEFT config's `base_model_name_or_path` was renamed from '/tmp/assets/meta-llama__Llama-3.2-1B' to '/tmp/m4/s1_m4llama_s0/S1/m4_lora_Llama-3.2-1B_s0/backbone'. Please ensure that the correct base model is loaded when loading this checkpoint.
+  warnings.warn(
+{
+  "checkpoint": "m4_lora_Llama-3.2-1B_s0",
+  "scenario": "S1",
+  "part": "test_W",
+  "fold": null,
+  "calibration": {
+    "softmax": 1.520683872513473e-05,
+    "target_fpr": 0.01
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0
+  },
+  "atol": 0.0001,
+  "results_all": [
+    {
+      "method": "softmax",
+      "part": "test_W",
+      "family": "all",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9941972789115645,
+      "tpr": 0.9897959183673469,
+      "fpr": 0.018666666666666668
+    }
+  ]
+}

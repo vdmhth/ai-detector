@@ -1,0 +1,123 @@
+$ python -m src.evaluation s3 --model m4 --m4-backbone meta-llama/Llama-3.2-1B --seed 2 --folds all --non-deterministic --run-id s3_m4llama_s2_all --checkpoint-dir /tmp/m4
+Run: s3_m4llama_s2_all
+Results: data/results/s3_m4llama_s2_all
+Checkpoints: /tmp/m4/s3_m4llama_s2_all
+[23:01:12] S3 m4_lora_Llama-3.2-1B_s2: fold all (1/1), fit on 8,687 essays
+[transformers] The tokenizer you are loading from '/tmp/assets/microsoft__deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 5655.05it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: /tmp/assets/meta-llama__Llama-3.2-1B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  train: 8,687 essays, 1 epochs, 1,086 steps, batch 8, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/1 step 1/1086 loss 1.0199 | 0.0 min, ETA 28.0 min
+  epoch 1/1 step 100/1086 loss 0.0000 | 1.5 min, ETA 14.5 min
+  epoch 1/1 step 200/1086 loss 0.0000 | 2.9 min, ETA 13.0 min
+  epoch 1/1 step 300/1086 loss 0.0000 | 4.4 min, ETA 11.5 min
+  epoch 1/1 step 400/1086 loss 0.0000 | 5.9 min, ETA 10.1 min
+  epoch 1/1 step 500/1086 loss 0.0000 | 7.4 min, ETA 8.6 min
+  epoch 1/1 step 600/1086 loss 0.7677 | 8.8 min, ETA 7.2 min
+  epoch 1/1 step 700/1086 loss 0.0010 | 10.3 min, ETA 5.7 min
+  epoch 1/1 step 800/1086 loss 0.0000 | 11.8 min, ETA 4.2 min
+  epoch 1/1 step 900/1086 loss 0.0000 | 13.2 min, ETA 2.7 min
+  epoch 1/1 step 1000/1086 loss 0.0000 | 14.7 min, ETA 1.3 min
+  epoch 1/1 step 1086/1086 loss 0.0000 | 16.0 min, ETA 0.0 min
+[23:17:36] checkpoint saved: /tmp/m4/s3_m4llama_s2_all/S3/m4_lora_Llama-3.2-1B_s2/all
+[23:17:37] score val: 1,800 essays
+[23:18:42] score test: 1,747 essays
+[23:19:46] score test_typos: 1,747 essays
+-> data/results/s3_m4llama_s2_all/S3_m4_lora_Llama-3.2-1B_s2.json
+{
+  "model": "m4_lora_Llama-3.2-1B_s2",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "all": 2.3823690753488336e-07
+  },
+  "lofo_mean": {
+    "n_folds": 0,
+    "auroc": null,
+    "tpr": null,
+    "fpr": null
+  },
+  "results": [
+    {
+      "fold": "all",
+      "part": "val",
+      "family": "all",
+      "n_ai": 300,
+      "n_human": 1500,
+      "auroc": 0.9999977777777778,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "all",
+      "n_ai": 247,
+      "n_human": 1500,
+      "auroc": 0.9997435897435897,
+      "tpr": 0.9959514170040485,
+      "fpr": 0.016
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.016
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9993537414965986,
+      "tpr": 0.9897959183673469,
+      "fpr": 0.016
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 247,
+      "n_human": 1500,
+      "auroc": 0.9998407557354926,
+      "tpr": 0.9959514170040485,
+      "fpr": 0.016
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.016
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9995986394557823,
+      "tpr": 0.9897959183673469,
+      "fpr": 0.016
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /tmp/m4/s3_m4llama_s2_all/S3/m4_lora_Llama-3.2-1B_s2/all --atol 1e-4 --auroc-atol 1e-4
+/usr/local/lib/python3.13/dist-packages/peft/mapping_func.py:154: UserWarning: The PEFT config's `base_model_name_or_path` was renamed from '/tmp/assets/meta-llama__Llama-3.2-1B' to '/tmp/m4/s3_m4llama_s2_all/S3/m4_lora_Llama-3.2-1B_s2/all/backbone'. Please ensure that the correct base model is loaded when loading this checkpoint.
+  warnings.warn(

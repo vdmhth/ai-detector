@@ -1,0 +1,47 @@
+{
+  "model": "m4_lora_Llama-3.2-1B_s0",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "gpt_oss_20b": 5.422219146566931e-06
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.999998883305416,
+    "tpr": 1.0,
+    "fpr": 0.016
+  },
+  "results": [
+    {
+      "fold": "gpt_oss_20b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "gpt_oss_20b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.999998883305416,
+      "tpr": 1.0,
+      "fpr": 0.016
+    },
+    {
+      "fold": "gpt_oss_20b",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9999988833054161,
+      "tpr": 1.0,
+      "fpr": 0.014666666666666666
+    }
+  ]
+}

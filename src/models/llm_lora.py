@@ -37,6 +37,8 @@ class M4:
         dtype = torch.bfloat16 if device() == "cuda" else torch.float32
         model = AutoModelForSequenceClassification.from_pretrained(self.backbone, num_labels=2, dtype=dtype)
         model.config.pad_token_id = self.tokenizer.pad_token_id
+        # 8 long essays needed ~18 GB of activations: too much for an L4
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         config = LoraConfig(task_type="SEQ_CLS", r=self.rank, lora_alpha=self.alpha, lora_dropout=0.05,
                             target_modules="all-linear")
         model = get_peft_model(model, config)

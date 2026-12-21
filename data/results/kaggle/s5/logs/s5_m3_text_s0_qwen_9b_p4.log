@@ -1,0 +1,145 @@
+$ python -m src.evaluation s5 --model m3_text --seed 0 --folds qwen_9b_p4 --run-id s5_m3_text_s0_qwen_9b_p4 --checkpoint-dir /tmp/s5/checkpoints --knn
+Run: s5_m3_text_s0_qwen_9b_p4
+Results: data/results/s5_m3_text_s0_qwen_9b_p4
+Checkpoints: /tmp/s5/checkpoints/s5_m3_text_s0_qwen_9b_p4
+[11:41:46] S5 m3_text_deberta-v3-base_s0: fold qwen_9b_p4 (1/1), fit on 5,594 essays
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 4788.85it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: /tmp/assets/microsoft__deberta-v3-base
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] The tokenizer you are loading from '/tmp/assets/microsoft__deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+  train: 5,594 essays, 2 epochs, 700 steps, batch 16, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/2 step 1/700 loss 0.7472 | 0.1 min, ETA 52.3 min
+  epoch 1/2 step 100/700 loss 0.1225 | 6.5 min, ETA 39.1 min
+  epoch 1/2 step 200/700 loss 0.0419 | 13.0 min, ETA 32.5 min
+  epoch 1/2 step 300/700 loss 0.0229 | 19.5 min, ETA 26.0 min
+  epoch 2/2 step 400/700 loss 0.0158 | 26.0 min, ETA 19.5 min
+  epoch 2/2 step 500/700 loss 0.0126 | 32.5 min, ETA 13.0 min
+  epoch 2/2 step 600/700 loss 0.0110 | 39.0 min, ETA 6.5 min
+  epoch 2/2 step 700/700 loss 0.0107 | 45.5 min, ETA 0.0 min
+[12:29:38] choosing K on val
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.66it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.66it/s]
+[12:30:10] checkpoint saved: /tmp/s5/checkpoints/s5_m3_text_s0_qwen_9b_p4/S5/m3_text_deberta-v3-base_s0/qwen_9b_p4
+[12:30:11] score val: 1,518 essays
+[12:31:12] score test: 1,919 essays
+[12:32:42] score test_typos: 1,919 essays
+-> data/results/s5_m3_text_s0_qwen_9b_p4/S5_m3_text_deberta-v3-base_s0.json
+{
+  "model": "m3_text_deberta-v3-base_s0",
+  "scenario": "S5",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "qwen_9b_p4": 0.012020266614854336
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9999486461251167,
+    "tpr": 1.0,
+    "fpr": 0.0038888888888888888
+  },
+  "results": [
+    {
+      "fold": "qwen_9b_p4",
+      "part": "val",
+      "family": "all",
+      "n_ai": 318,
+      "n_human": 1200,
+      "auroc": 0.9999082809224319,
+      "tpr": 0.9968553459119497,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "fold": "qwen_9b_p4",
+      "part": "test",
+      "family": "all",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 0.9999486461251167,
+      "tpr": 1.0,
+      "fpr": 0.0038888888888888888
+    },
+    {
+      "fold": "qwen_9b_p4",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 0.9999393090569562,
+      "tpr": 1.0,
+      "fpr": 0.0038888888888888888
+    }
+  ]
+}
+[12:34:14] S5 m3_text_deberta-v3-base_knn_s0: fold qwen_9b_p4 (1/1), fit on 5,594 essays
+[12:34:15] score val: 1,518 essays
+[12:34:15] score test: 1,919 essays
+[12:34:15] score test_typos: 1,919 essays
+-> data/results/s5_m3_text_s0_qwen_9b_p4/S5_m3_text_deberta-v3-base_knn_s0.json
+{
+  "model": "m3_text_deberta-v3-base_knn_s0",
+  "scenario": "S5",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "qwen_9b_p4": 0.0
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9997198879551821,
+    "tpr": 1.0,
+    "fpr": 0.0005555555555555556
+  },
+  "results": [
+    {
+      "fold": "qwen_9b_p4",
+      "part": "val",
+      "family": "all",
+      "n_ai": 318,
+      "n_human": 1200,
+      "auroc": 0.9984263626834382,
+      "tpr": 0.9968553459119497,
+      "fpr": 0.0008333333333333334
+    },
+    {
+      "fold": "qwen_9b_p4",
+      "part": "test",
+      "family": "all",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 0.9997198879551821,
+      "tpr": 1.0,
+      "fpr": 0.0005555555555555556
+    },
+    {
+      "fold": "qwen_9b_p4",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 0.9955182072829132,
+      "tpr": 0.9915966386554622,
+      "fpr": 0.0005555555555555556
+    }
+  ],
+  "k": [
+    5
+  ]
+}
+$ python -m src.evaluation.reproduce /tmp/s5/checkpoints/s5_m3_text_s0_qwen_9b_p4/S5/m3_text_deberta-v3-base_s0/qwen_9b_p4 --atol 1e-4 --auroc-atol 1e-4
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 5767.01it/s]

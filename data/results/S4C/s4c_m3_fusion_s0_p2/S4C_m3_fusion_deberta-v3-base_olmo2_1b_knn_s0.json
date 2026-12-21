@@ -1,0 +1,90 @@
+{
+  "model": "m3_fusion_deberta-v3-base_olmo2_1b_knn_s0",
+  "scenario": "S4C",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "p2": 0.0
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9991708126036485,
+    "tpr": 0.9983416252072969,
+    "fpr": 0.0
+  },
+  "results": [
+    {
+      "fold": "p2",
+      "part": "val",
+      "family": "all",
+      "n_ai": 394,
+      "n_human": 1202,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.0
+    },
+    {
+      "fold": "p2",
+      "part": "test",
+      "family": "all",
+      "n_ai": 603,
+      "n_human": 1800,
+      "auroc": 0.9991708126036485,
+      "tpr": 0.9983416252072969,
+      "fpr": 0.0
+    },
+    {
+      "fold": "p2",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.0
+    },
+    {
+      "fold": "p2",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 122,
+      "n_human": 1800,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.0
+    },
+    {
+      "fold": "p2",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 0.9957983193277311,
+      "tpr": 0.9915966386554622,
+      "fpr": 0.0
+    },
+    {
+      "fold": "p2",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.0
+    },
+    {
+      "fold": "p2",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 123,
+      "n_human": 1800,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.0
+    }
+  ],
+  "k": [
+    1
+  ]
+}

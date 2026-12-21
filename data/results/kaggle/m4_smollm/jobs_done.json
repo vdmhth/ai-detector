@@ -1,0 +1,23 @@
+[
+ "s1_m4_s0",
+ "s1_m4_s1",
+ "s1_m4_s2",
+ "s3_m4_s0_all",
+ "s3_m4_s0_gemma4_e4b",
+ "s3_m4_s0_gpt_oss_20b",
+ "s3_m4_s0_llama_8b",
+ "s3_m4_s0_mistral_8b",
+ "s3_m4_s0_qwen_9b",
+ "s3_m4_s1_all",
+ "s3_m4_s1_gemma4_e4b",
+ "s3_m4_s1_gpt_oss_20b",
+ "s3_m4_s1_llama_8b",
+ "s3_m4_s1_mistral_8b",
+ "s3_m4_s1_qwen_9b",
+ "s3_m4_s2_all",
+ "s3_m4_s2_gemma4_e4b",
+ "s3_m4_s2_gpt_oss_20b",
+ "s3_m4_s2_llama_8b",
+ "s3_m4_s2_mistral_8b",
+ "s3_m4_s2_qwen_9b"
+]

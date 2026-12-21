@@ -1,0 +1,183 @@
+$ python -m src.evaluation s4 --model m4 --m4-backbone HuggingFaceTB/SmolLM2-1.7B --seed 2 --folds p0 --non-deterministic --run-id s4_m4_s2_p0 --checkpoint-dir /tmp/m4
+Run: s4_m4_s2_p0
+Results: data/results/s4_m4_s2_p0
+Checkpoints: /tmp/m4/s4_m4_s2_p0
+[05:01:33] S4 m4_lora_SmolLM2-1.7B_s2: fold p0 (1/1), fit on 5,991 essays
+[transformers] The tokenizer you are loading from '/tmp/assets/microsoft__deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 218/218 [00:00<00:00, 5522.89it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: /tmp/assets/HuggingFaceTB__SmolLM2-1.7B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  train: 5,991 essays, 1 epochs, 749 steps, batch 8, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+  epoch 1/1 step 1/749 loss 1.8818 | 0.0 min, ETA 34.5 min
+  epoch 1/1 step 100/749 loss 0.0000 | 3.5 min, ETA 22.9 min
+  epoch 1/1 step 200/749 loss 0.0000 | 7.0 min, ETA 19.2 min
+  epoch 1/1 step 300/749 loss 0.0000 | 10.5 min, ETA 15.7 min
+  epoch 1/1 step 400/749 loss 0.0000 | 14.0 min, ETA 12.2 min
+  epoch 1/1 step 500/749 loss 0.0000 | 17.5 min, ETA 8.7 min
+  epoch 1/1 step 600/749 loss 0.0000 | 20.9 min, ETA 5.2 min
+  epoch 1/1 step 700/749 loss 0.0000 | 24.4 min, ETA 1.7 min
+  epoch 1/1 step 749/749 loss 0.0000 | 26.1 min, ETA 0.0 min
+[05:28:06] checkpoint saved: /tmp/m4/s4_m4_s2_p0/S4/m4_lora_SmolLM2-1.7B_s2/p0
+[05:28:06] score val: 1,598 essays
+[05:29:42] score test: 2,398 essays
+[05:32:03] score test_typos: 2,398 essays
+-> data/results/s4_m4_s2_p0/S4_m4_lora_SmolLM2-1.7B_s2.json
+{
+  "model": "m4_lora_SmolLM2-1.7B_s2",
+  "scenario": "S4",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "p0": 0.0018675659084692597
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9999628390932739,
+    "tpr": 0.9983277591973244,
+    "fpr": 0.01
+  },
+  "results": [
+    {
+      "fold": "p0",
+      "part": "val",
+      "family": "all",
+      "n_ai": 398,
+      "n_human": 1200,
+      "auroc": 0.9999811557788945,
+      "tpr": 1.0,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "all",
+      "n_ai": 598,
+      "n_human": 1800,
+      "auroc": 0.9999628390932739,
+      "tpr": 0.9983277591973244,
+      "fpr": 0.01
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.01
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 118,
+      "n_human": 1800,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.01
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9998148148148148,
+      "tpr": 0.9916666666666667,
+      "fpr": 0.01
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.01
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.01
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 598,
+      "n_human": 1800,
+      "auroc": 0.9998903753251579,
+      "tpr": 0.9966555183946488,
+      "fpr": 0.008888888888888889
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "gemma4_e4b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.008888888888888889
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "gpt_oss_20b",
+      "n_ai": 118,
+      "n_human": 1800,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.008888888888888889
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9994537037037037,
+      "tpr": 0.9833333333333333,
+      "fpr": 0.008888888888888889
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "mistral_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.008888888888888889
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "qwen_9b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.008888888888888889
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /tmp/m4/s4_m4_s2_p0/S4/m4_lora_SmolLM2-1.7B_s2/p0 --atol 1e-4 --auroc-atol 1e-4
+/usr/local/lib/python3.13/dist-packages/peft/mapping_func.py:154: UserWarning: The PEFT config's `base_model_name_or_path` was renamed from '/tmp/assets/HuggingFaceTB__SmolLM2-1.7B' to '/tmp/m4/s4_m4_s2_p0/S4/m4_lora_SmolLM2-1.7B_s2/p0/backbone'. Please ensure that the correct base model is loaded when loading this checkpoint.
+  warnings.warn(

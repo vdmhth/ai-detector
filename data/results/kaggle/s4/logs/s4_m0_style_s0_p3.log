@@ -1,0 +1,158 @@
+$ python -m src.evaluation s4 --model m0_style --seed 0 --folds p3 --run-id s4_m0_style_s0_p3 --checkpoint-dir /kaggle/working/checkpoints
+Run: s4_m0_style_s0_p3
+Results: data/results/s4_m0_style_s0_p3
+Checkpoints: /kaggle/working/checkpoints/s4_m0_style_s0_p3
+[00:50:35] S4 m0_style_hgb_s0: fold p3 (1/1), fit on 5,991 essays
+[00:50:43] checkpoint saved: /kaggle/working/checkpoints/s4_m0_style_s0_p3/S4/m0_style_hgb_s0/p3
+[00:50:43] score val: 1,600 essays
+[00:50:45] score test: 2,396 essays
+[00:50:47] score test_typos: 2,396 essays
+-> data/results/s4_m0_style_s0_p3/S4_m0_style_hgb_s0.json
+{
+  "model": "m0_style_hgb_s0",
+  "scenario": "S4",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "p3": 0.7587676088559273
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.977411446681581,
+    "tpr": 0.8406040268456376,
+    "fpr": 0.026111111111111113
+  },
+  "results": [
+    {
+      "fold": "p3",
+      "part": "val",
+      "family": "all",
+      "n_ai": 400,
+      "n_human": 1200,
+      "auroc": 0.9890583333333334,
+      "tpr": 0.865,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "fold": "p3",
+      "part": "test",
+      "family": "all",
+      "n_ai": 596,
+      "n_human": 1800,
+      "auroc": 0.977411446681581,
+      "tpr": 0.8406040268456376,
+      "fpr": 0.026111111111111113
+    },
+    {
+      "fold": "p3",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9586851851851852,
+      "tpr": 0.7166666666666667,
+      "fpr": 0.026111111111111113
+    },
+    {
+      "fold": "p3",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9895046296296296,
+      "tpr": 0.9,
+      "fpr": 0.026111111111111113
+    },
+    {
+      "fold": "p3",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.955375,
+      "tpr": 0.7166666666666667,
+      "fpr": 0.026111111111111113
+    },
+    {
+      "fold": "p3",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 116,
+      "n_human": 1800,
+      "auroc": 0.9991570881226054,
+      "tpr": 1.0,
+      "fpr": 0.026111111111111113
+    },
+    {
+      "fold": "p3",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9850601851851852,
+      "tpr": 0.875,
+      "fpr": 0.026111111111111113
+    },
+    {
+      "fold": "p3",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 596,
+      "n_human": 1800,
+      "auroc": 0.9756869873228934,
+      "tpr": 0.8489932885906041,
+      "fpr": 0.03
+    },
+    {
+      "fold": "p3",
+      "part": "test_typos",
+      "family": "gemma4_e4b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9555509259259258,
+      "tpr": 0.725,
+      "fpr": 0.03
+    },
+    {
+      "fold": "p3",
+      "part": "test_typos",
+      "family": "gpt_oss_20b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.989337962962963,
+      "tpr": 0.9166666666666666,
+      "fpr": 0.03
+    },
+    {
+      "fold": "p3",
+      "part": "test_typos",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9515833333333333,
+      "tpr": 0.7333333333333333,
+      "fpr": 0.03
+    },
+    {
+      "fold": "p3",
+      "part": "test_typos",
+      "family": "mistral_8b",
+      "n_ai": 116,
+      "n_human": 1800,
+      "auroc": 0.9990948275862068,
+      "tpr": 1.0,
+      "fpr": 0.03
+    },
+    {
+      "fold": "p3",
+      "part": "test_typos",
+      "family": "qwen_9b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.983648148148148,
+      "tpr": 0.875,
+      "fpr": 0.03
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s4_m0_style_s0_p3/S4/m0_style_hgb_s0/p3

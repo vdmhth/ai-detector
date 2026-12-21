@@ -1,225 +1,215 @@
 # Detecting AI-generated student essays under LLM drift
 
 Research pipeline for a rebuilt version of the Kaggle competition *LLM – Detect AI Generated Text*. The AI side of the
-data is regenerated with five new LLM families (Qwen3.5, Llama-3.1, gpt-oss, Ministral-3, Gemma 4, plus DeepSeek as
-an unseen developer), and detectors are tested on two questions:
+data is regenerated with five new LLM families (Gemma 4 E4B, gpt-oss-20B, Llama-3.1-8B, Ministral-3-8B, Qwen3.5-9B),
+plus DeepSeek V4 Flash (an unseen developer) and Llama-3.2-3B (a smaller model of a seen family) for testing only.
+The human side is PERSUADE 2.0. Detectors are tested on two questions:
 
-- **RQ1, drift (scenario S1):** a detector trained on DAIGT V2 (2023 generators) is scored on held-out DAIGT AI
-  (**Test A**) and on the new AI (**Test B**), both against the same human test essays. How much does it lose?
-- **RQ2, generalization (scenario S3):** leave-one-family-out over the five new families, plus a model trained on all
-  five and scored on generators it never saw.
+- **RQ1, drift (S1):** trained on DAIGT V2 (2023 generators), scored on held-out DAIGT AI (**Test A**) and on the new
+  AI (**Test B**), against the same human test essays. **Test C:** an old and a new model of the same family write
+  the same jobs (Llama-2-7B-chat → Llama-3.1-8B, Mistral-7B v0.1 → Ministral-3-8B).
+- **RQ2, generalization:** **S3** leaves one family out (LOFO, 5 folds) and a model trained on all five scores the
+  unseen generators; **S4** holds out prompts (5 folds of 3 prompts, with the in-prompt control **S4C**); **S5** holds
+  out a family and prompts at the same time.
 
-**Team: progress, results so far and the report checklist are in `PROGRESS.md` (the one file to follow).**
+Detectors: **M0** TF-IDF / stylometry baselines, **M1** Binoculars (zero-shot), **M2** CNN on token log-probabilities,
+**M3** DeBERTa-v3 text-only and fused with the log-prob branch (softmax and kNN read-outs), **M4** a small LLM with
+LoRA as a classifier (SmolLM2-1.7B; Llama-3.2-1B to test a same-family backbone).
+
+## Results at a glance
+
+Metric: TPR (% of AI essays caught) at the threshold τ that flags 1% of the validation humans, with the false-positive
+rate τ actually gives on the test humans next to it; 95% bootstrap CIs over essays; 3 seeds for M2–M4 unless noted.
+
+| | Hypothesis | Result |
+|---|---|---|
+| H1a | Text-only models lose ≥ 20 points from Test A to Test B | **M0 yes** (loses 23–42), **M3-text no** (loses 1.2 [0.8, 1.6]) |
+| H1b | On the same jobs, the newer model of a family is harder to catch | M0: yes on both pairs (except TF-IDF+style on Mistral); M1 / M2 / M3: yes on the Mistral pair (M3 100 → 97), not on the Llama pair |
+| H1c | M1 and M3 fusion lose less than text-only models | **Yes**: fusion loses 0.6, 0.6 [0.4, 0.9] less than M3-text; M1 less than M0, more than M3-text |
+| H1d | 50 new-family essays added to the kNN index (TFIA) recover ≥ 50% of the drop | **No** on DeepSeek (33% / 9%); 59–69% on the held-out Llama-3.1-8B fold of S3 |
+| H2a | Fusion beats M3-text and M2 by ≥ 3 points (S3) | **Partly**: +4.1 [3.4, 4.8] over M2, +1.7 over M3-text |
+| H2b | SupCon beats cross-entropy, kNN beats softmax | **No**: SupCon helps M3-text on DeepSeek (+3.8) only; kNN never beats softmax |
+| H2c | TF-IDF drops the most under a prompt change (S4) | **No by the rule, but close**: TF-IDF −10.0, TF-IDF+style −10.7, M3 / M4 ≤ 0.3; TF-IDF's test FPR 1.0 → 5.4% |
+| H2d | New prompts + new family (S5) is the hardest for every model | **Partly**: harder than both S3 and S4 for M0, M2 and M3-text kNN; M3 softmax still 98.6–99.2 in S5 |
+
+Also measured: M4 reaches M3 fusion's level (S1 Test B 99.7, S3 LOFO 99.8) with the highest test FPR (1.3–1.5%); a
+Llama backbone does not catch the held-out Llama family better (advantage −1.4 [−2.3, −0.7]); on a held-out prompt
+the lexical M0 flags up to 25% of that prompt's human essays and M4 up to 12% (`report_thresholds`).
+
+Numbers: `data/results/*_report_*.csv`. Figures: `data/results/figures/`. Notebooks with their outputs (readable on
+GitHub): `notebooks/models/`.
 
 ## Repository layout
 
 ```text
 deep-learning-project/
-├── README.md, PROGRESS.md, pyproject.toml
-├── src/                 the `src` package (run everything from the repo root)
-│   ├── preprocessing/   text normalization and cleaning (same for every class), typo-injected test copies
-│   ├── splits/          human pools, DAIGT preparation, near-duplicates, scenario assignments, loading
-│   ├── eda/             style statistics
-│   ├── models/          detectors M0–M4, log-prob features, shared torch training loop, CLI
-│   └── evaluation/      metrics, scenario runners (drift = S1, lofo = S3), reports, CLI
-├── notebooks/           CPU analysis: eda_s1, preprocess_s1, features_s1, models/ (train_m0_s1, report_s1, report_s3,
-│                        report_s4, tfia_s1, tfia_s3); prepare_offline_assets (Kaggle, downloads models for offline
-│                        GPU sessions); kaggle/ (record copies of the GPU notebooks that produced the results)
-├── scripts/             GPU runs: setup.sh, logprob.sh, train.sh, run_all.sh
-├── tests/               one folder per package
-└── data/                inputs and outputs (see below; large files via Git LFS)
+├── README.md, pyproject.toml, .gitattributes (data byte-identical, large files in LFS), .gitignore
+├── src/                    the `src` package, one subpackage per stage (run from the repo root: python -m src.<stage>)
+│   ├── preprocessing/      normalization and cleaning (same for every class), typo-injected copies
+│   ├── splits/             human pools, DAIGT preparation, near-duplicates, scenario assignments S1–S5, loading
+│   ├── eda/                style statistics
+│   ├── models/             detectors M0–M4, log-prob extraction, shared training loop, checkpoints
+│   └── evaluation/         metrics, scenario runners, Kaggle import, report tables, threshold checks
+├── tests/                  one folder per package (tiny offline models, no download)
+├── notebooks/              local CPU notebooks by stage; models/ = reports; kaggle/ = GPU notebook records
+├── scripts/                GPU entry points (setup, log-prob, training)
+├── reports/                EDA figure gallery
+└── data/                   inputs and every result (versioned; files > 100 MB in Git LFS)
 ```
 
-## Data
+### `src/`
 
-`data/` is versioned in this repository. Files over 100 MB (`data/external/daigt.csv`,
-`data/interim/daigt/daigt.jsonl`) are stored with Git LFS: install it (`git lfs install`) before cloning, or run
-`git lfs pull` afterwards.
+| Module | Does |
+|---|---|
+| `preprocessing/` `clean.py`, `normalize.py`, `typos.py` | normalize and filter essays; 1%-of-words typo copies of the test sets |
+| `splits/` `pools.py`, `daigt.py`, `minhash.py` | PERSUADE pools (A val / test, C, D), DAIGT cleaning and overlap removal (exact + MinHash) |
+| `splits/` `assign.py`, `load.py`, `tfia.py` | `assignments.parquet` for S1, S3, S4, S4C, S5 with leakage checks; split loading; TFIA support draws |
+| `eda/compare.py` | style statistics by group |
+| `models/` `tfidf.py`, `style.py` | M0: TF-IDF → logistic regression; 27 stylometric rates → gradient boosting; both together |
+| `models/` `logprob.py`, `binoculars.py`, `logprob_cnn.py` | per-token log-prob store of an LM pair; M1 Binoculars; M2 CNN + Transformer |
+| `models/` `deberta.py`, `span.py` | M3-text and M3 fusion (DeBERTa-v3 on a 128 + 382-token head + tail span), kNN read-out, SupCon option |
+| `models/llm_lora.py` | M4: decoder LM + LoRA classification head |
+| `models/` `train.py`, `checkpoint.py`, `assets.py` | shared training loop, checkpoint save / load with hashes, offline model lookup |
+| `evaluation/` `drift.py`, `lofo.py`, `cli.py` | S1 runner; fold runner for S3 / S4 / S4C / S5; `python -m src.evaluation {s1,s3,s4,s4c,s5}` |
+| `evaluation/` `score.py`, `reproduce.py`, `rescore.py`, `embed.py` | score a new part with a saved checkpoint, replay check, FP32 rescore, kNN embeddings |
+| `evaluation/collect.py` | import a Kaggle export zip into `data/results/` (never overwrites) |
+| `evaluation/` `metrics.py`, `report.py`, `s3_report.py`, `tfia.py`, `thresholds.py` | τ and bootstrap CIs; S1 / Test C tables; S3 / S4 / S5 tables (H2a, H2c, H2d, family overlap); TFIA; threshold checks |
 
-| Path | Content | Source |
+### `data/`
+
+| Path | Content |
+|---|---|
+| `external/` | DAIGT V2 train (`daigt.csv`, LFS), PERSUADE essays and prompts (`context.json`), generation fact sheets |
+| `generated/<model>.jsonl` | raw outputs of each generator (main five, DeepSeek, `llama_3b`, Test C controls) |
+| `interim/` | cleaned essays (`clean/`), cleaned DAIGT (`daigt/`, LFS) |
+| `processed/` | `pools.jsonl`, `assignments.parquet` (every scenario and fold), `s1/` parquet files, TFIA draws; the log-prob store `logprob/` is not versioned (attached to Kaggle sessions) |
+| `eda/` | EDA tables |
+| `results/<scenario>/<job>/` | one run: metrics JSON with τ per fold, per-essay scores (`scores/*.parquet`), replay check. `S1/<checkpoint>/` also holds `test_C/`, `test_W/` |
+| `results/S1_supcon/`, `tfia/`, `tfia_s3/` | SupCon runs; TFIA results (embeddings `*.npz` not versioned) |
+| `results/kaggle/<export>/` | job table and logs of each Kaggle session, one folder per export zip |
+| `results/*_report_*.csv`, `results/figures/` | report tables and figures (from `notebooks/models/`) |
+
+### `notebooks/`
+
+Local, CPU, in this order (each finds the repo root itself):
+
+| Notebook | Does | Writes |
 |---|---|---|
-| `data/external/daigt.csv` | DAIGT V2 train (`train_v2_drcat_02.csv`) | Kaggle dataset |
-| `data/external/context.json`, `fact_sheets.json` | PERSUADE human essays, generation fact sheets | generation project |
-| `data/generated/<model>.jsonl` | raw outputs of the new LLMs | generation project |
-| `data/interim/`, `data/processed/` | cleaned essays, human pools, split assignments, S1 files | `notebooks/preprocess_s1` |
-| `data/eda/`, `data/results/` | EDA tables, model metrics and scores | notebooks and `src.evaluation` |
+| `eda_s1` | shortcuts between DAIGT and the new AI, findings → decisions | `data/eda/` |
+| `preprocess_s1` | clean → pools → DAIGT overlap removal → assignments | `data/processed/` |
+| `features_s1` | stylometric, TF-IDF and log-prob features (train / val only) | `data/eda/` |
+| `models/train_m0_s1` | the three M0 baselines on S1 | `data/results/` |
+| `models/report_s1` | S1: TPR with CIs, H1a, H1c, Test C (H1b), SupCon (H2b), `llama_3b`, M4 family overlap on Test B | `S1_report_*.csv` |
+| `models/report_s3` | S3: LOFO, unseen generators, H2a, M4 family overlap | `S3_report_*.csv` |
+| `models/report_s4` | S4 / S4C: H2c, by task type | `S4_report_*.csv` |
+| `models/report_s5` | S5: H2d against S3 / S4 on the same essays | `S5_report_*.csv` |
+| `models/report_thresholds` | val-5% and oracle thresholds, test FPR per prompt and grade | `thresholds_report_*.csv` |
+| `models/tfia_s1`, `models/tfia_s3` | TFIA (H1d) on S1 and on the S3 held-out family | `S1_report_tfia.csv`, `S3_report_tfia.csv` |
+| `models/report_figures` | report figures | `data/results/figures/` |
 
-Keep the repository **private**: the generated essays include Llama outputs, which must not be published under the
-Llama license, and PERSUADE / DAIGT keep their own licenses.
+`prepare_offline_assets` runs once on Kaggle (CPU, internet) and saves the Hugging Face models for offline GPU
+sessions. `generation/generate_vllm_offline` is a record of the generation notebook (the generation code lives in a
+separate project).
+
+**`notebooks/kaggle/`** keeps one folder per Kaggle GPU notebook. `<notebook>/<notebook>.ipynb` is the code as run;
+when one notebook ran in several sessions (e.g. `dl-m4` with `PART = "smollm"`, `"smollm_s4"`, `"llama"`, or a resumed
+`dl-run-all`), each session's copy with its outputs goes next to it as `<export>.ipynb`, named like its export zip and
+like its log folder `data/results/kaggle/<export>/`.
+
+| Kaggle notebook | Produced | Imported into |
+|---|---|---|
+| `dl-logprob-features-s1` | log-prob store (OLMo-2-1B base / instruct) | Kaggle dataset |
+| `dl-train-s1-m2-m3` | S1 checkpoints, every core model, 3 seeds | Kaggle dataset |
+| `dl-infer-s1` | S1 exports: replay + FP32 rescore of the 19 checkpoints | `results/S1/` |
+| `dl-run-all` (`run_all`, `run_all_v2`) | new essays' log-probs, S3 (3 seeds), Test C | `results/S3/`, `S1/*/test_C/` |
+| `dl-supcon-s1` (`supcon_s1`, `supcon_s1_v2`) | SupCon × kNN on S1 | `results/S1_supcon/` |
+| `dl-tfia-embed` | kNN embeddings of the S1 checkpoints | `results/tfia/` |
+| `dl-stretch-score` | `llama_3b` on S1, TFIA embeddings for S3 | `results/S1/*/test_W/`, `tfia_s3/` |
+| `dl-s4` | S4 and S4C, M0–M3 | `results/S4/`, `S4C/` |
+| `dl-m4` (`m4_smollm`, `m4_smollm_s4`, `m4_llama`) | M4 on S1 / S3 / S4 / S4C; Llama-1B backbone on S1 / S3 | `results/S1/`, `S3/`, `S4/`, `S4C/` |
+| `dl-s5` | S5, M0–M3, seed 0 | `results/S5/` |
+
+### `scripts/`
+
+`setup.sh` (offline install, lists the models found), `logprob.sh` (log-prob store), `train.sh` (one model, several
+seeds), `train_reproducible.sh` (every core model + checkpoint replay), `run_all.sh` (every GPU model in order).
+
+### `tests/`
+
+`python -m pytest`; M1–M4 tests build tiny models offline.
 
 ## Installation
 
-Python ≥ 3.10.
+Python ≥ 3.10. Install Git LFS first (`git lfs install`), or run `git lfs pull` after cloning.
 
 ```bash
 pip install -e ".[test]"        # CPU: preprocessing, splits, EDA, M0, evaluation, tests
 pip install -e ".[gpu,test]"    # + torch, transformers, sentencepiece, peft for M1–M4
-python -m pytest                # tests (M1–M4 use tiny models built offline; no download)
+python -m pytest
 ```
 
-## Running the pipeline
+## Running
 
-### 1. CPU (local)
-
-Run the notebooks in this order (each finds the repo root by itself):
-
-| Notebook | Does | Writes |
-|---|---|---|
-| `notebooks/eda_s1` | EDA on the raw data: shortcuts between DAIGT and the new AI, findings → decisions | `data/eda/s1_*.csv` |
-| `notebooks/preprocess_s1` | clean → human pools → DAIGT cleaning and overlap removal → S1 / S3 assignments | `data/processed/` (incl. `s1/{train,val,test_A,test_B}.parquet`) |
-| `notebooks/features_s1` | stylometric, TF-IDF and log-prob features on train / val only | `data/eda/` |
-| `notebooks/models/train_m0_s1` | the three M0 baselines on S1 | `data/results/` |
-| `notebooks/models/report_s1` | 3-seed S1 report: TPR with bootstrap CIs, Test A → Test B drops (H1a), paired H1c | `data/results/S1_report_*.csv` |
-
-The same steps are available as commands (run from the repo root; the `src` package is found there without installing):
+### CPU (local)
 
 ```bash
-python -m src.preprocessing clean               # data/interim/clean/
-python -m src.splits pools                      # data/processed/pools.jsonl
-python -m src.splits make-splits                # data/processed/assignments.parquet (leakage-checked)
-python -m src.evaluation s1 --model m0          # train + evaluate one model on S1 (s3 for LOFO)
+python -m src.preprocessing clean        # data/interim/clean/
+python -m src.splits pools               # data/processed/pools.jsonl
+python -m src.splits make-splits         # data/processed/assignments.parquet (leakage-checked)
+python -m src.evaluation s1 --model m0   # train + evaluate one model (s3 / s4 / s4c / s5 with --folds)
 ```
 
-### 2. GPU (Kaggle RTX PRO 6000, internet off)
+Then the report notebooks above.
 
-GPU sessions have no internet, so code, data and model weights are attached as Kaggle inputs:
+### GPU (Kaggle, internet off)
 
-1. Build the code + data archive from the repo root and upload it as a private dataset:
+1. Build the code + data archive and upload it as a private Kaggle dataset:
    ```bash
    zip -r ../dl-data.zip src scripts pyproject.toml data/interim data/processed/assignments.parquet -x '*__pycache__*'
    ```
-2. Run `notebooks/prepare_offline_assets` once on a CPU session with internet; its output holds the Hugging Face models
-   (DeBERTa-v3, scorer LM pairs, SmolLM2) and the `peft` wheel.
-3. In a GPU notebook with both inputs attached, a single cell runs everything:
-   ```bash
-   %%bash
-   set -euo pipefail
-   SETUP=$(find /kaggle/input -path '*/scripts/setup.sh' -print -quit)
-   [ -n "$SETUP" ] || { echo "No research repo with scripts/setup.sh found in Kaggle inputs" >&2; exit 1; }
-   D=$(dirname "$(dirname "$SETUP")")
-   mkdir -p /kaggle/working/dl
-   cp -r "$D/." /kaggle/working/dl/
-   cd /kaggle/working/dl
-   bash scripts/setup.sh                            # offline setup, lists the models it found
-   PAIR=olmo2_1b bash scripts/logprob.sh            # log-prob features of every essay
-   bash scripts/train.sh m3_text s1 "0 1 2" --knn   # one model, three seeds
-   ```
-4. Download `data/results/` and `data/processed/logprob/` from `/kaggle/working/dl/`. Attach the log-prob store to
-   later sessions so it is not recomputed.
+2. Attach it, the offline model assets (`prepare_offline_assets`) and, for M1 / M2 / M3 fusion, the log-prob store.
+3. Run a notebook from `notebooks/kaggle/`. It writes one export zip; `dl-run-all`, `dl-supcon-s1`,
+   `dl-tfia-embed`, `dl-s4`, `dl-m4` and `dl-s5` run one job per GPU and resume from an earlier session's
+   `jobs_done.json`.
+4. Import the export: `python -m src.evaluation.collect <export>.zip`, then rerun the report notebooks.
 
-`bash scripts/run_all.sh` runs every GPU model in order; split it over several sessions (S3 trains one model per fold).
-On a server with internet the same scripts work after `pip install -e ".[gpu]"`; models are then downloaded by id.
+Single runs from a shell: `bash scripts/setup.sh`, then e.g. `bash scripts/train.sh m3_text s1 "0 1 2" --knn`.
+Models with options: `--supcon binary|source`, `--knn`, `--seed`, `--backbone`, `--pair`, `--epochs`, `--batch-size`
+(`python -m src.evaluation s1 --help`).
 
-M3 explicitly loads DeBERTa weights in FP32 for AdamW; BF16 is used for autocast only. Training stops on
-non-finite loss or gradients and reports the epoch, step and row indices. Predictions, kNN
-embeddings and metrics also reject NaN/Inf. To compare M3's default BF16 autocast with FP32 on the same seed,
-run `bash scripts/train.sh m3_text s1 0 --m3-precision fp32`; FP32 results have `_fp32` in their names.
-The precision option also applies to M3 fusion, including scoring and embeddings; its M2 pretraining is unchanged.
+## Evaluation protocol
 
-### 3. The pipeline as it was run for the report
-
-Kaggle notebooks are edited in `PlanDL_upload` (outside the repo) and run there; `notebooks/kaggle/` keeps a record
-copy of each (the version downloaded with its outputs where available). Every Kaggle export is brought into the repo
-with `python -m src.evaluation.collect <zip>`, which never overwrites a file with other content.
-
-| Step | Where | Notebook | Writes |
-|---|---|---|---|
-| Clean, pools, DAIGT, assignments (S1, S3, S4, S4C) | local | `preprocess_s1` (or the `src.splits` commands) | `data/processed/` |
-| EDA, features (train / val only) | local | `eda_s1`, `features_s1` | `data/eda/` |
-| Offline model copies | Kaggle CPU | `prepare_offline_assets` | Kaggle dataset |
-| Log-prob store (OLMo-2-1B pair) | Kaggle GPU | `kaggle/dl-logprob-features-s1` | Kaggle dataset |
-| S1: every core model, 3 seeds, checkpoints | Kaggle GPU | `kaggle/dl-train-s1-m2-m3` | checkpoints (Kaggle dataset) |
-| S1 exports: replay + FP32 rescore of the 19 checkpoints | Kaggle GPU | `kaggle/dl-infer-s1` | `data/results/S1/` |
-| Log-prob of new essays, S3 (6 folds, 3 seeds), Test C | Kaggle GPU | `kaggle/dl-run-all` | `run_all.zip` → `S3/`, `S1/*/test_C/` |
-| SupCon × kNN on S1 | Kaggle GPU | `kaggle/dl-supcon-s1` | `supcon_s1.zip` → `S1_supcon/` |
-| TFIA embeddings of the S1 checkpoints | Kaggle GPU | `kaggle/dl-tfia-embed` | `tfia_embed.zip` → `tfia/` |
-| `llama_3b` on S1, TFIA embeddings of S3 | Kaggle GPU | `kaggle/dl-stretch-score` | `stretch_score.zip` → `S1/*/test_W/`, `tfia_s3/` |
-| S4 cross-prompt and its control S4C | Kaggle GPU | `kaggle/dl-s4` | `s4.zip` → `S4/`, `S4C/` |
-| Reports | local | `models/report_s1`, `report_s3`, `report_s4`, `tfia_s1`, `tfia_s3` | `data/results/*_report_*.csv`, `figures/` |
-
-## Models
-
-| Key | Module | Model |
-|---|---|---|
-| `m0`, `m0_style`, `m0_tfidf_style` | `models/tfidf.py` | TF-IDF word + char n-grams → logistic regression; 27 stylometric rates → gradient boosting; both together |
-| `m1` | `models/binoculars.py` | Binoculars score of a base / instruct LM pair (zero-shot) |
-| `m2` | `models/logprob_cnn.py` | 1D-CNN + Transformer over per-token log-prob, entropy and rank of the LM pair |
-| `m3_text` | `models/deberta.py` | DeBERTa-v3 on a 512-token head + tail span |
-| `m3_fusion` | `models/deberta.py` | DeBERTa-v3 + M2 log-prob encoder + Binoculars, late fusion |
-| `m4` | `models/llm_lora.py` | small LLM (SmolLM2-1.7B) + LoRA classification head |
-
-M3 options: `--supcon binary|source` adds a supervised contrastive loss; `--knn` also writes a kNN-inference variant of
-the same training (K chosen on validation). Other options: `--seed`, `--backbone`, `--pair`, `--epochs`,
-`--batch-size` (see `python -m src.evaluation s1 --help`).
-
-## Evaluation
-
-- Threshold τ is set on the **validation humans** so that at most 1% of them are flagged; it is then fixed for every
-  test set. Reported: AUROC, TPR at τ (`TPR@val-1%`) and the false-positive rate τ actually gives on the test humans.
-- Every scenario uses the same 1,500 validation and 1,500 test human essays (PERSUADE pool A), so differences between
-  test sets come only from the AI side.
-- Test sets also have copies with 1% typos injected into every class, to check that detectors do not rely on
+- τ is set on the **validation humans** (at most 1% flagged) and kept fixed on every test set; the test FPR it actually
+  gives is always reported. All scenarios use PERSUADE humans; S1 / S3 share the same 1,500 val and 1,500 test humans,
+  so differences between their test sets come from the AI side.
+- 95% CIs: 2,000 bootstrap resamples of the essays; comparisons on the same essays are paired. Seeds: an essay's hit is
+  the share of seeds that flag it. Verdicts follow rules fixed before the results (supported / partially / not /
+  contradicted).
+- Test sets also have copies with typos in 1% of the words of every class, to check that detectors do not use
   "typos = human".
-- Results: `data/results/<S1|S3>_<model>.json` (metrics) and `data/results/scores/<...>.parquet` (one score per essay).
 
-## Status
+## Reproducibility
 
-See `PROGRESS.md` for the current results, open work and report checklist.
-
-
-### Reproducible training and checkpoint evaluation
-
-Use the upload `E:\2026.1\Projects\PlanDL_upload\dl-data.zip` (rebuilt after every change) for Kaggle. After the usual `scripts/setup.sh`, run:
+Every GPU run saves a checkpoint (`checkpoints/<run_id>/<scenario>/<model>/[<fold>/]`, not versioned: weights,
+ordered training rows, validation calibration, captured `source.zip`, SHA-256 of every artifact) and is replayed in a
+fresh process; a run whose replayed scores or metrics differ fails.
 
 ```bash
-# All core models: M0 variants, M1 once, M2, M3-text and M3-fusion (+ kNN).
-bash scripts/train_reproducible.sh s1 "0 1 2"
-# Later, repeat for S3; checkpoints are separate for every fold.
-# bash scripts/train_reproducible.sh s3 "0 1 2"
-# A subset of models: MODELS="m2 m3_text m3_fusion" bash scripts/train_reproducible.sh s3 "0"
-# Score a part added after training (e.g. Test C) with a saved checkpoint and its frozen thresholds:
-# python -m src.evaluation.score CHECKPOINT OUT --part test_C [--store data/processed/logprob/olmo2_1b]
+python -m src.evaluation.reproduce CHECKPOINT [--store data/processed/logprob/olmo2_1b]
+python -m src.evaluation.score CHECKPOINT OUT --part test_C      # score a part added after training
 ```
-
-Start with seed `"0"` to confirm the GPU environment. This script reloads every saved checkpoint in a separate Python process and fails if replayed scores/metrics do not match. M4 (optional) can be run separately with `scripts/train.sh m4 s1 0`; its full unmerged base/LoRA/classifier state is exported too, so allow disk space for the full model.
-
-Individual runs still work:
-
-```bash
-bash scripts/train.sh m2 s1 0 --run-id s1_m2_seed0_v1
-bash scripts/train.sh m3_text s1 0 --knn --run-id s1_text_seed0_v1
-bash scripts/train.sh m3_fusion s1 0 --knn --run-id s1_fusion_seed0_v1
-```
-
-Every invocation creates a unique UTC run ID by default. Explicit run IDs must be new; existing run directories are rejected, not overwritten. Download **both** `checkpoints/` and `data/results/`, and retain the original offline model assets and the exact log-prob store used during training:
-
-- `checkpoints/<run_id>/S1/<model_name>/` (S3 adds `<fold>/`): weights/tokenizers, metadata, exact ordered `train.parquet`, `evaluation.parquet` including actual typo inputs, validation `calibration.json`, `run.json`, captured `source.zip`, and artifact hashes in `sha256.json`.
-- `data/results/<run_id>/`: metrics JSON, per-essay scores, run manifest with result hashes, and `replay_*.json` from the reproducible script.
-- M0 stores the fitted vectorizers/scalers/classifier; M1 is zero-shot and records its store dependency; M2 stores the complete encoder/classifier and training normalization; M3 stores fine-tuned backbone/head, fusion normalization and optional train kNN embeddings/labels/K; M4 stores the full unmerged model and both tokenizers.
-
-Replay the frozen evaluation, without fitting or selecting K again:
-
-```bash
-python -m src.evaluation.reproduce checkpoints/s1_m2_seed0_v1/S1/m2_logprob_cnn_olmo2_1b_s0 --store data/processed/logprob/olmo2_1b
-python -m src.evaluation.reproduce checkpoints/s1_text_seed0_v1/S1/m3_text_deberta-v3-base_s0
-```
-
-The verifier checks artifact/source/store hashes, recomputes the threshold from saved validation humans, and requires score agreement (absolute tolerance 1e-6), identical threshold decisions and identical AUROC/TPR/FPR overall and by family. It fails on changes instead of silently accepting new numbers. Use the captured source and recorded Python/package versions for replay; an environment or GPU change may fail this check even with deterministic training.
-
-Inference on new preprocessed texts:
 
 ```python
 from src.models.checkpoint import load
-model = load("checkpoints/s1_text_seed0_v1/S1/m3_text_deberta-v3-base_s0")
-scores = model.score(["An essay to score."])
-# model.score_knn(texts) is available for M3 checkpoints trained with --knn.
-# For M1/M2/fusion, pass store_dir=... containing features for the new texts.
+model = load("checkpoints/<run_id>/S1/m3_text_deberta-v3-base_s0")
+scores = model.score(["An essay to score."])   # score_knn for M3 with --knn; M1 / M2 / fusion need store_dir
 ```
 
-For fresh training reproduction, use the run manifest's CLI arguments, ordered data snapshots, captured source, matching initial assets (SHA-256 recorded for local assets), and matching feature store. Keep the original dataset/assignments matching the recorded hash, or reconstruct scenario inputs from the saved rows. Training defaults to strict deterministic torch algorithms, cuDNN benchmarking off and TF32 off. Unsupported deterministic GPU operations raise; `--non-deterministic` is an explicit recorded opt-out, not a guarantee of identical training. The wrapper also fixes `PYTHONHASHSEED`, OMP/MKL thread counts and cuBLAS workspace. Seeds are passed to M0 too, and M0 result names now include their seed.
+Training is deterministic by default (deterministic torch algorithms, TF32 off, fixed thread counts and hash seed);
+M4 uses `--non-deterministic` (no deterministic attention backward for a decoder), so its scoring is replayed instead.
+M3 trains in FP32 weights with BF16 autocast and is rescored in FP32. Load joblib M0 artifacts only from trusted runs.
 
-These are final inference checkpoints, not optimizer/scheduler snapshots for interrupted-training resume. Same seed across different libraries/hardware is not a promise of bitwise-identical results. Previous runs without checkpoints must be rerun; this deterministic run may differ from the older nondeterministic numbers. Only report the newly exported and verified run's metrics. Load joblib M0 artifacts only from trusted runs.
+## Data and licenses
 
-### Kaggle notebook: three seeds and competition inference
-
-Import `notebooks/kaggle/dl-train-s1-m2-m3.ipynb` into Kaggle (the record copy holds the outputs of the run that made the S1 checkpoints; its first cell names that run's input paths). Attach the latest reproducible source dataset, DeBERTa assets, **both OLMo-2-1B base/instruct assets**, training feature store and competition data. Run All with GPU and internet off. Defaults train S1 seeds 0/1/2, verify checkpoints, then infer the attached `test_essays.csv`. Set `SOURCE_ROOT`/`TEST_CSV` in the first cell if discovery is ambiguous. The notebook exports per-seed scores and per-model means; final `submission.csv` is the predeclared M3-text softmax mean. Download checkpoints and results as described in its last cell. Public dummy test rows verify inference only, not accuracy. End-to-end Kaggle execution remains to be verified.
+Keep the repository **private**: the generated essays include Llama outputs, which must not be published under the
+Llama license, and PERSUADE / DAIGT keep their own licenses.

@@ -1,0 +1,125 @@
+{
+  "verified": true,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "all",
+      "n_ai": 397,
+      "n_human": 1199,
+      "auroc": 0.9980010630185103,
+      "tpr": 0.9672544080604534,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "gemma4_e4b",
+      "n_ai": 81,
+      "n_human": 1199,
+      "auroc": 0.9984760963354236,
+      "tpr": 0.9876543209876543,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "gpt_oss_20b",
+      "n_ai": 81,
+      "n_human": 1199,
+      "auroc": 0.9999588134144709,
+      "tpr": 1.0,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "llama_8b",
+      "n_ai": 80,
+      "n_human": 1199,
+      "auroc": 0.9986447039199333,
+      "tpr": 0.9625,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "mistral_8b",
+      "n_ai": 79,
+      "n_human": 1199,
+      "auroc": 0.9993137741366751,
+      "tpr": 0.9873417721518988,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "qwen_9b",
+      "n_ai": 76,
+      "n_human": 1199,
+      "auroc": 0.9933661823449366,
+      "tpr": 0.8947368421052632,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "all",
+      "n_ai": 602,
+      "n_human": 1798,
+      "auroc": 0.9985176404938674,
+      "tpr": 0.9767441860465116,
+      "fpr": 0.015016685205784204
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 122,
+      "n_human": 1798,
+      "auroc": 0.9985981691861632,
+      "tpr": 0.9590163934426229,
+      "fpr": 0.015016685205784204
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9994670003707824,
+      "tpr": 1.0,
+      "fpr": 0.015016685205784204
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9994670003707824,
+      "tpr": 1.0,
+      "fpr": 0.015016685205784204
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 119,
+      "n_human": 1798,
+      "auroc": 0.9986492928650882,
+      "tpr": 0.957983193277311,
+      "fpr": 0.015016685205784204
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 121,
+      "n_human": 1798,
+      "auroc": 0.9964239421211815,
+      "tpr": 0.9669421487603306,
+      "fpr": 0.015016685205784204
+    }
+  ]
+}

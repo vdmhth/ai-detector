@@ -1,0 +1,55 @@
+$ python -m src.evaluation s5 --model m2 --seed 0 --folds llama_8b_p2 --run-id s5_m2_s0_llama_8b_p2 --checkpoint-dir /kaggle/working/checkpoints
+Run: s5_m2_s0_llama_8b_p2
+Results: data/results/s5_m2_s0_llama_8b_p2
+Checkpoints: /kaggle/working/checkpoints/s5_m2_s0_llama_8b_p2
+[11:41:54] S5 m2_logprob_cnn_olmo2_1b_s0: fold llama_8b_p2 (1/1), fit on 5,595 essays
+  train: 5,595 essays, 5 epochs, 440 steps, batch 64, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/5 step 1/440 loss 0.6833 | 0.0 min, ETA 6.4 min
+  epoch 2/5 step 100/440 loss 0.1423 | 0.1 min, ETA 0.3 min
+  epoch 3/5 step 200/440 loss 0.2045 | 0.1 min, ETA 0.2 min
+  epoch 4/5 step 300/440 loss 0.2009 | 0.2 min, ETA 0.1 min
+  epoch 5/5 step 400/440 loss 0.0157 | 0.2 min, ETA 0.0 min
+  epoch 5/5 step 440/440 loss 0.0071 | 0.2 min, ETA 0.0 min
+[11:42:09] checkpoint saved: /kaggle/working/checkpoints/s5_m2_s0_llama_8b_p2/S5/m2_logprob_cnn_olmo2_1b_s0/llama_8b_p2
+[11:42:09] score val: 1,516 essays
+[11:42:10] score test: 1,920 essays
+-> data/results/s5_m2_s0_llama_8b_p2/S5_m2_logprob_cnn_olmo2_1b_s0.json
+{
+  "model": "m2_logprob_cnn_olmo2_1b_s0",
+  "scenario": "S5",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "llama_8b_p2": 0.8040984272956848
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9985902777777778,
+    "tpr": 0.9666666666666667,
+    "fpr": 0.008333333333333333
+  },
+  "results": [
+    {
+      "fold": "llama_8b_p2",
+      "part": "val",
+      "family": "all",
+      "n_ai": 316,
+      "n_human": 1200,
+      "auroc": 0.998353111814346,
+      "tpr": 0.9810126582278481,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "fold": "llama_8b_p2",
+      "part": "test",
+      "family": "all",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9985902777777778,
+      "tpr": 0.9666666666666667,
+      "fpr": 0.008333333333333333
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s5_m2_s0_llama_8b_p2/S5/m2_logprob_cnn_olmo2_1b_s0/llama_8b_p2 --store /tmp/dl/data/processed/logprob/olmo2_1b

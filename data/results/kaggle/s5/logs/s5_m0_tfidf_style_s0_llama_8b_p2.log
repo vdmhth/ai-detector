@@ -1,0 +1,58 @@
+$ python -m src.evaluation s5 --model m0_tfidf_style --seed 0 --folds llama_8b_p2 --run-id s5_m0_tfidf_style_s0_llama_8b_p2 --checkpoint-dir /kaggle/working/checkpoints
+Run: s5_m0_tfidf_style_s0_llama_8b_p2
+Results: data/results/s5_m0_tfidf_style_s0_llama_8b_p2
+Checkpoints: /kaggle/working/checkpoints/s5_m0_tfidf_style_s0_llama_8b_p2
+[11:46:08] S5 m0_tfidf_style_logreg_s0: fold llama_8b_p2 (1/1), fit on 5,595 essays
+[11:46:39] checkpoint saved: /kaggle/working/checkpoints/s5_m0_tfidf_style_s0_llama_8b_p2/S5/m0_tfidf_style_logreg_s0/llama_8b_p2
+[11:46:39] score val: 1,516 essays
+[11:46:46] score test: 1,920 essays
+[11:46:52] score test_typos: 1,920 essays
+-> data/results/s5_m0_tfidf_style_s0_llama_8b_p2/S5_m0_tfidf_style_logreg_s0.json
+{
+  "model": "m0_tfidf_style_logreg_s0",
+  "scenario": "S5",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "llama_8b_p2": 0.10507394822630689
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9404259259259259,
+    "tpr": 0.6666666666666666,
+    "fpr": 0.03666666666666667
+  },
+  "results": [
+    {
+      "fold": "llama_8b_p2",
+      "part": "val",
+      "family": "all",
+      "n_ai": 316,
+      "n_human": 1200,
+      "auroc": 0.9910021097046413,
+      "tpr": 0.870253164556962,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "fold": "llama_8b_p2",
+      "part": "test",
+      "family": "all",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9404259259259259,
+      "tpr": 0.6666666666666666,
+      "fpr": 0.03666666666666667
+    },
+    {
+      "fold": "llama_8b_p2",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9384259259259259,
+      "tpr": 0.6916666666666667,
+      "fpr": 0.04111111111111111
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s5_m0_tfidf_style_s0_llama_8b_p2/S5/m0_tfidf_style_logreg_s0/llama_8b_p2

@@ -1,0 +1,86 @@
+$ python -m src.evaluation s3 --model m4 --m4-backbone HuggingFaceTB/SmolLM2-1.7B --seed 1 --folds gpt_oss_20b --non-deterministic --run-id s3_m4_s1_gpt_oss_20b --checkpoint-dir /tmp/m4
+Run: s3_m4_s1_gpt_oss_20b
+Results: data/results/s3_m4_s1_gpt_oss_20b
+Checkpoints: /tmp/m4/s3_m4_s1_gpt_oss_20b
+[06:17:24] S3 m4_lora_SmolLM2-1.7B_s1: fold gpt_oss_20b (1/1), fit on 8,150 essays
+[transformers] The tokenizer you are loading from '/tmp/assets/microsoft__deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 218/218 [00:00<00:00, 5403.34it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: /tmp/assets/HuggingFaceTB__SmolLM2-1.7B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  train: 8,150 essays, 1 epochs, 1,019 steps, batch 8, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+  epoch 1/1 step 1/1019 loss 0.5768 | 0.0 min, ETA 47.5 min
+  epoch 1/1 step 100/1019 loss 0.0000 | 3.5 min, ETA 32.0 min
+  epoch 1/1 step 200/1019 loss 0.0000 | 6.9 min, ETA 28.3 min
+  epoch 1/1 step 300/1019 loss 0.0000 | 10.4 min, ETA 24.9 min
+  epoch 1/1 step 400/1019 loss 0.0003 | 13.9 min, ETA 21.5 min
+  epoch 1/1 step 500/1019 loss 0.0000 | 17.3 min, ETA 18.0 min
+  epoch 1/1 step 600/1019 loss 0.0001 | 20.8 min, ETA 14.5 min
+  epoch 1/1 step 700/1019 loss 0.0000 | 24.2 min, ETA 11.0 min
+  epoch 1/1 step 800/1019 loss 0.0001 | 27.7 min, ETA 7.6 min
+  epoch 1/1 step 900/1019 loss 0.0000 | 31.1 min, ETA 4.1 min
+  epoch 1/1 step 1000/1019 loss 0.0000 | 34.6 min, ETA 0.7 min
+  epoch 1/1 step 1019/1019 loss 0.0000 | 35.3 min, ETA 0.0 min
+[06:53:02] checkpoint saved: /tmp/m4/s3_m4_s1_gpt_oss_20b/S3/m4_lora_SmolLM2-1.7B_s1/gpt_oss_20b
+[06:53:03] score val: 1,740 essays
+[06:54:48] score test: 2,097 essays
+[06:56:56] score test_typos: 2,097 essays
+-> data/results/s3_m4_s1_gpt_oss_20b/S3_m4_lora_SmolLM2-1.7B_s1.json
+{
+  "model": "m4_lora_SmolLM2-1.7B_s1",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "gpt_oss_20b": 0.0009697519126348197
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9999754327191513,
+    "tpr": 1.0,
+    "fpr": 0.015333333333333332
+  },
+  "results": [
+    {
+      "fold": "gpt_oss_20b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "gpt_oss_20b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9999754327191513,
+      "tpr": 1.0,
+      "fpr": 0.015333333333333332
+    },
+    {
+      "fold": "gpt_oss_20b",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9999854829704076,
+      "tpr": 1.0,
+      "fpr": 0.011333333333333334
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /tmp/m4/s3_m4_s1_gpt_oss_20b/S3/m4_lora_SmolLM2-1.7B_s1/gpt_oss_20b --atol 1e-4 --auroc-atol 1e-4
+/usr/local/lib/python3.13/dist-packages/peft/mapping_func.py:154: UserWarning: The PEFT config's `base_model_name_or_path` was renamed from '/tmp/assets/HuggingFaceTB__SmolLM2-1.7B' to '/tmp/m4/s3_m4_s1_gpt_oss_20b/S3/m4_lora_SmolLM2-1.7B_s1/gpt_oss_20b/backbone'. Please ensure that the correct base model is loaded when loading this checkpoint.
+  warnings.warn(

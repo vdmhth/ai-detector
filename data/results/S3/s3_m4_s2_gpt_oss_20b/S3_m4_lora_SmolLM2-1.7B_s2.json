@@ -1,0 +1,47 @@
+{
+  "model": "m4_lora_SmolLM2-1.7B_s2",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "gpt_oss_20b": 0.0004655269149225205
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 1.0,
+    "tpr": 1.0,
+    "fpr": 0.012666666666666666
+  },
+  "results": [
+    {
+      "fold": "gpt_oss_20b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "gpt_oss_20b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.012666666666666666
+    },
+    {
+      "fold": "gpt_oss_20b",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 597,
+      "n_human": 1500,
+      "auroc": 0.9999999999999999,
+      "tpr": 1.0,
+      "fpr": 0.008666666666666666
+    }
+  ]
+}

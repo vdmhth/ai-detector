@@ -1,0 +1,232 @@
+$ python -m src.evaluation s4c --model m3_fusion --seed 0 --folds p1 --run-id s4c_m3_fusion_s0_p1 --checkpoint-dir /tmp/s4/checkpoints --knn
+Run: s4c_m3_fusion_s0_p1
+Results: data/results/s4c_m3_fusion_s0_p1
+Checkpoints: /tmp/s4/checkpoints/s4c_m3_fusion_s0_p1
+[21:41:13] S4C m3_fusion_deberta-v3-base_olmo2_1b_s0: fold p1 (1/1), fit on 5,988 essays
+  train: 5,988 essays, 5 epochs, 470 steps, batch 64, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/5 step 1/470 loss 0.6906 | 0.0 min, ETA 6.8 min
+  epoch 2/5 step 100/470 loss 0.1156 | 0.1 min, ETA 0.3 min
+  epoch 3/5 step 200/470 loss 0.1593 | 0.1 min, ETA 0.2 min
+  epoch 4/5 step 300/470 loss 0.0158 | 0.2 min, ETA 0.1 min
+  epoch 5/5 step 400/470 loss 0.1538 | 0.2 min, ETA 0.0 min
+  epoch 5/5 step 470/470 loss 0.0021 | 0.3 min, ETA 0.0 min
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:07, 26.19it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1611.87it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: /tmp/assets/microsoft__deberta-v3-base
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] The tokenizer you are loading from '/tmp/assets/microsoft__deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+  train: 5,988 essays, 2 epochs, 750 steps, batch 16, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/2 step 1/750 loss 0.6885 | 0.1 min, ETA 49.9 min
+  epoch 1/2 step 100/750 loss 0.1107 | 6.5 min, ETA 42.4 min
+  epoch 1/2 step 200/750 loss 0.0410 | 13.1 min, ETA 35.9 min
+  epoch 1/2 step 300/750 loss 0.0252 | 19.6 min, ETA 29.4 min
+  epoch 2/2 step 400/750 loss 0.0185 | 26.1 min, ETA 22.8 min
+  epoch 2/2 step 500/750 loss 0.0237 | 32.6 min, ETA 16.3 min
+  epoch 2/2 step 600/750 loss 0.0113 | 39.1 min, ETA 9.8 min
+  epoch 2/2 step 700/750 loss 0.0104 | 45.7 min, ETA 3.3 min
+  epoch 2/2 step 750/750 loss 0.0103 | 48.9 min, ETA 0.0 min
+[22:32:53] choosing K on val
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.65it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.65it/s]
+[22:33:33] checkpoint saved: /tmp/s4/checkpoints/s4c_m3_fusion_s0_p1/S4C/m3_fusion_deberta-v3-base_olmo2_1b_s0/p1
+[22:33:33] score val: 1,596 essays
+[22:34:48] score test: 2,400 essays
+-> data/results/s4c_m3_fusion_s0_p1/S4C_m3_fusion_deberta-v3-base_olmo2_1b_s0.json
+{
+  "model": "m3_fusion_deberta-v3-base_olmo2_1b_s0",
+  "scenario": "S4C",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "p1": 0.012535898014903069
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9999981522474215,
+    "tpr": 1.0,
+    "fpr": 0.017241379310344827
+  },
+  "results": [
+    {
+      "fold": "p1",
+      "part": "val",
+      "family": "all",
+      "n_ai": 397,
+      "n_human": 1199,
+      "auroc": 0.9999747900748525,
+      "tpr": 1.0,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "all",
+      "n_ai": 602,
+      "n_human": 1798,
+      "auroc": 0.9999981522474215,
+      "tpr": 1.0,
+      "fpr": 0.017241379310344827
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 122,
+      "n_human": 1798,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.017241379310344827
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.017241379310344827
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9999999999999999,
+      "tpr": 1.0,
+      "fpr": 0.017241379310344827
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 119,
+      "n_human": 1798,
+      "auroc": 0.9999906525457791,
+      "tpr": 1.0,
+      "fpr": 0.017241379310344827
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 121,
+      "n_human": 1798,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.017241379310344827
+    }
+  ]
+}
+[22:36:43] S4C m3_fusion_deberta-v3-base_olmo2_1b_knn_s0: fold p1 (1/1), fit on 5,988 essays
+[22:36:43] score val: 1,596 essays
+[22:36:43] score test: 2,400 essays
+-> data/results/s4c_m3_fusion_s0_p1/S4C_m3_fusion_deberta-v3-base_olmo2_1b_knn_s0.json
+{
+  "model": "m3_fusion_deberta-v3-base_olmo2_1b_knn_s0",
+  "scenario": "S4C",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "p1": 0.0
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9994438264738598,
+    "tpr": 1.0,
+    "fpr": 0.0033370411568409346
+  },
+  "results": [
+    {
+      "fold": "p1",
+      "part": "val",
+      "family": "all",
+      "n_ai": 397,
+      "n_human": 1199,
+      "auroc": 0.9979044249721116,
+      "tpr": 0.9974811083123426,
+      "fpr": 0.0016680567139282735
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "all",
+      "n_ai": 602,
+      "n_human": 1798,
+      "auroc": 0.9994438264738598,
+      "tpr": 1.0,
+      "fpr": 0.0033370411568409346
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 122,
+      "n_human": 1798,
+      "auroc": 0.9994438264738598,
+      "tpr": 1.0,
+      "fpr": 0.0033370411568409346
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9994438264738598,
+      "tpr": 1.0,
+      "fpr": 0.0033370411568409346
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9994438264738598,
+      "tpr": 1.0,
+      "fpr": 0.0033370411568409346
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 119,
+      "n_human": 1798,
+      "auroc": 0.9994438264738598,
+      "tpr": 1.0,
+      "fpr": 0.0033370411568409346
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 121,
+      "n_human": 1798,
+      "auroc": 0.9994438264738598,
+      "tpr": 1.0,
+      "fpr": 0.0033370411568409346
+    }
+  ],
+  "k": [
+    5
+  ]
+}
+$ python -m src.evaluation.reproduce /tmp/s4/checkpoints/s4c_m3_fusion_s0_p1/S4C/m3_fusion_deberta-v3-base_olmo2_1b_s0/p1 --store /tmp/dl/data/processed/logprob/olmo2_1b --atol 1e-4 --auroc-atol 1e-4
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 5160.33it/s]
