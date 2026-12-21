@@ -1,0 +1,95 @@
+{
+  "verified": true,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "all",
+      "n_ai": 316,
+      "n_human": 1200,
+      "auroc": 0.9998813291139241,
+      "tpr": 1.0,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "gemma4_e4b",
+      "n_ai": 80,
+      "n_human": 1200,
+      "auroc": 0.9998645833333333,
+      "tpr": 1.0,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "gpt_oss_20b",
+      "n_ai": 79,
+      "n_human": 1200,
+      "auroc": 0.9998734177215189,
+      "tpr": 1.0,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "mistral_8b",
+      "n_ai": 79,
+      "n_human": 1200,
+      "auroc": 0.9999683544303797,
+      "tpr": 1.0,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "qwen_9b",
+      "n_ai": 78,
+      "n_human": 1200,
+      "auroc": 0.9998183760683761,
+      "tpr": 1.0,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "all",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9763981481481481,
+      "tpr": 0.55,
+      "fpr": 0.0022222222222222222
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9763981481481481,
+      "tpr": 0.55,
+      "fpr": 0.0022222222222222222
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9765138888888889,
+      "tpr": 0.5416666666666666,
+      "fpr": 0.0022222222222222222
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9765138888888889,
+      "tpr": 0.5416666666666666,
+      "fpr": 0.0022222222222222222
+    }
+  ]
+}

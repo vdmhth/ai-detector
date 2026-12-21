@@ -1,0 +1,185 @@
+{
+  "verified": true,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "all",
+      "n_ai": 394,
+      "n_human": 1202,
+      "auroc": 0.999355980303555,
+      "tpr": 0.9771573604060914,
+      "fpr": 0.009983361064891847
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "gemma4_e4b",
+      "n_ai": 80,
+      "n_human": 1202,
+      "auroc": 0.9997712146422629,
+      "tpr": 1.0,
+      "fpr": 0.009983361064891847
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "gpt_oss_20b",
+      "n_ai": 77,
+      "n_human": 1202,
+      "auroc": 0.9999567819867321,
+      "tpr": 1.0,
+      "fpr": 0.009983361064891847
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "llama_8b",
+      "n_ai": 80,
+      "n_human": 1202,
+      "auroc": 0.9971921797004992,
+      "tpr": 0.8875,
+      "fpr": 0.009983361064891847
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "mistral_8b",
+      "n_ai": 79,
+      "n_human": 1202,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009983361064891847
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "qwen_9b",
+      "n_ai": 78,
+      "n_human": 1202,
+      "auroc": 0.9999040061436069,
+      "tpr": 1.0,
+      "fpr": 0.009983361064891847
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "all",
+      "n_ai": 603,
+      "n_human": 1800,
+      "auroc": 0.9992951907131011,
+      "tpr": 0.9867330016583747,
+      "fpr": 0.005555555555555556
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9984305555555556,
+      "tpr": 0.975,
+      "fpr": 0.005555555555555556
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 122,
+      "n_human": 1800,
+      "auroc": 0.9999817850637523,
+      "tpr": 1.0,
+      "fpr": 0.005555555555555556
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 0.9992903828197945,
+      "tpr": 0.9663865546218487,
+      "fpr": 0.005555555555555556
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.005555555555555556
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 123,
+      "n_human": 1800,
+      "auroc": 0.998780487804878,
+      "tpr": 0.991869918699187,
+      "fpr": 0.005555555555555556
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 603,
+      "n_human": 1800,
+      "auroc": 0.9992334623180394,
+      "tpr": 0.9867330016583747,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "gemma4_e4b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9982222222222222,
+      "tpr": 0.975,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "gpt_oss_20b",
+      "n_ai": 122,
+      "n_human": 1800,
+      "auroc": 0.9999817850637523,
+      "tpr": 1.0,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "llama_8b",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 0.9992250233426704,
+      "tpr": 0.9663865546218487,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "mistral_8b",
+      "n_ai": 119,
+      "n_human": 1800,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "test_typos",
+      "family": "qwen_9b",
+      "n_ai": 123,
+      "n_human": 1800,
+      "auroc": 0.9987443541102078,
+      "tpr": 0.991869918699187,
+      "fpr": 0.006666666666666667
+    }
+  ]
+}

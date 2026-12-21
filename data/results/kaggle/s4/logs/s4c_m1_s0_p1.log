@@ -1,0 +1,97 @@
+$ python -m src.evaluation s4c --model m1 --seed 0 --folds p1 --run-id s4c_m1_s0_p1 --checkpoint-dir /kaggle/working/checkpoints
+Run: s4c_m1_s0_p1
+Results: data/results/s4c_m1_s0_p1
+Checkpoints: /kaggle/working/checkpoints/s4c_m1_s0_p1
+[00:57:27] S4C m1_binoculars_olmo2_1b: fold p1 (1/1), fit on 5,988 essays
+[00:57:27] checkpoint saved: /kaggle/working/checkpoints/s4c_m1_s0_p1/S4C/m1_binoculars_olmo2_1b/p1
+[00:57:27] score val: 1,596 essays
+[00:57:27] score test: 2,400 essays
+-> data/results/s4c_m1_s0_p1/S4C_m1_binoculars_olmo2_1b.json
+{
+  "model": "m1_binoculars_olmo2_1b",
+  "scenario": "S4C",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "p1": -0.831301748752594
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.976179697633768,
+    "tpr": 0.8637873754152824,
+    "fpr": 0.009454949944382647
+  },
+  "results": [
+    {
+      "fold": "p1",
+      "part": "val",
+      "family": "all",
+      "n_ai": 397,
+      "n_human": 1199,
+      "auroc": 0.9694224616231409,
+      "tpr": 0.8564231738035264,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "all",
+      "n_ai": 602,
+      "n_human": 1798,
+      "auroc": 0.976179697633768,
+      "tpr": 0.8637873754152824,
+      "fpr": 0.009454949944382647
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 122,
+      "n_human": 1798,
+      "auroc": 0.9864603657980634,
+      "tpr": 0.8770491803278688,
+      "fpr": 0.009454949944382647
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9905126065999258,
+      "tpr": 0.875,
+      "fpr": 0.009454949944382647
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9973118279569891,
+      "tpr": 0.95,
+      "fpr": 0.009454949944382647
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 119,
+      "n_human": 1798,
+      "auroc": 0.9484160738822781,
+      "tpr": 0.8235294117647058,
+      "fpr": 0.009454949944382647
+    },
+    {
+      "fold": "p1",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 121,
+      "n_human": 1798,
+      "auroc": 0.9579468463582125,
+      "tpr": 0.7933884297520661,
+      "fpr": 0.009454949944382647
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s4c_m1_s0_p1/S4C/m1_binoculars_olmo2_1b/p1 --store /tmp/dl/data/processed/logprob/olmo2_1b

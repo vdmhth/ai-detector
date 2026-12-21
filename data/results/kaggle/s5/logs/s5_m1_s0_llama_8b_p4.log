@@ -1,0 +1,47 @@
+$ python -m src.evaluation s5 --model m1 --seed 0 --folds llama_8b_p4 --run-id s5_m1_s0_llama_8b_p4 --checkpoint-dir /kaggle/working/checkpoints
+Run: s5_m1_s0_llama_8b_p4
+Results: data/results/s5_m1_s0_llama_8b_p4
+Checkpoints: /kaggle/working/checkpoints/s5_m1_s0_llama_8b_p4
+[11:47:41] S5 m1_binoculars_olmo2_1b: fold llama_8b_p4 (1/1), fit on 5,594 essays
+[11:47:41] checkpoint saved: /kaggle/working/checkpoints/s5_m1_s0_llama_8b_p4/S5/m1_binoculars_olmo2_1b/llama_8b_p4
+[11:47:41] score val: 1,516 essays
+[11:47:41] score test: 1,920 essays
+-> data/results/s5_m1_s0_llama_8b_p4/S5_m1_binoculars_olmo2_1b.json
+{
+  "model": "m1_binoculars_olmo2_1b",
+  "scenario": "S5",
+  "target_fpr": 0.01,
+  "typo_rate": null,
+  "tau": {
+    "llama_8b_p4": -0.82878178358078
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9884259259259259,
+    "tpr": 0.9583333333333334,
+    "fpr": 0.0038888888888888888
+  },
+  "results": [
+    {
+      "fold": "llama_8b_p4",
+      "part": "val",
+      "family": "all",
+      "n_ai": 316,
+      "n_human": 1200,
+      "auroc": 0.9920305907172996,
+      "tpr": 0.9018987341772152,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "fold": "llama_8b_p4",
+      "part": "test",
+      "family": "all",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9884259259259259,
+      "tpr": 0.9583333333333334,
+      "fpr": 0.0038888888888888888
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s5_m1_s0_llama_8b_p4/S5/m1_binoculars_olmo2_1b/llama_8b_p4 --store /tmp/dl/data/processed/logprob/olmo2_1b

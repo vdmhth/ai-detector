@@ -5,7 +5,8 @@ test_C = the control models, test_W = the within-family model (llama_3b), each w
 S3 (LOFO): fold <model_key> holds out one main generator (AI train / val = 90 / 10 by prompt; humans: pool C train,
 pool A val / test); fold "all" trains on every main generator and tests the test-only and within-family ones.
 S4: 5 folds of 3 test prompts mixing both task types, val = one prompt per task type. S4C: the same folds on random
-pseudo-prompts, so every test essay's real prompt is also in train."""
+pseudo-prompts, so every test essay's real prompt is also in train.
+S5: an S4 fold with one family out of train / val and as the only test AI; fold `<family>_<fold>`."""
 
 import random
 from collections import Counter
@@ -131,6 +132,20 @@ def make_s4(pools, ai, seed=42, control=False):
     return out
 
 
+S5_COMBOS = (("llama_8b", "p4"), ("llama_8b", "p2"), ("qwen_9b", "p4"))   # fixed before any S5 run
+
+
+def make_s5(pools, ai, seed=42, combos=S5_COMBOS):
+    s4 = make_s4(pools, ai, seed)
+    out = []
+    for family, fold in combos:
+        for r in s4:
+            if r["fold"] != fold or (r["label"] == "ai" and (r["family"] == family) != (r["part"] == "test")):
+                continue
+            out.append({**r, "scenario": "S5", "fold": f"{family}_{fold}"})
+    return out
+
+
 def check(assignments, texts):
     """Leakage checks per scenario and fold (raises ValueError); returns warnings. texts: {(table, id): text}."""
     problems, warnings = [], []
@@ -148,7 +163,7 @@ def check(assignments, texts):
         leaked = sorted(k for k in held if match_key(texts[k]) in train_keys)
         if leaked:
             problems.append(f"{name}: {len(leaked)} val/test texts also in train, e.g. {leaked[:3]}")
-        if key[0] == "S3":
+        if key[0] in ("S3", "S5"):
             fitted = {a["family"] for a in rows if a["part"] in ("train", "val")}
             tested = {a["family"] for a in rows if a["part"] == "test" and a["label"] == "ai"}
             if fitted & tested:

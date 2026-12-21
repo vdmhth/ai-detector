@@ -1,0 +1,158 @@
+$ python -m src.evaluation s4 --model m0_tfidf_style --seed 0 --folds p0 --run-id s4_m0_tfidf_style_s0_p0 --checkpoint-dir /kaggle/working/checkpoints
+Run: s4_m0_tfidf_style_s0_p0
+Results: data/results/s4_m0_tfidf_style_s0_p0
+Checkpoints: /kaggle/working/checkpoints/s4_m0_tfidf_style_s0_p0
+[00:50:56] S4 m0_tfidf_style_logreg_s0: fold p0 (1/1), fit on 5,991 essays
+[00:51:31] checkpoint saved: /kaggle/working/checkpoints/s4_m0_tfidf_style_s0_p0/S4/m0_tfidf_style_logreg_s0/p0
+[00:51:31] score val: 1,598 essays
+[00:51:38] score test: 2,398 essays
+[00:51:47] score test_typos: 2,398 essays
+-> data/results/s4_m0_tfidf_style_s0_p0/S4_m0_tfidf_style_logreg_s0.json
+{
+  "model": "m0_tfidf_style_logreg_s0",
+  "scenario": "S4",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "p0": 0.483335581761137
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9929347826086957,
+    "tpr": 0.9046822742474916,
+    "fpr": 0.010555555555555556
+  },
+  "results": [
+    {
+      "fold": "p0",
+      "part": "val",
+      "family": "all",
+      "n_ai": 398,
+      "n_human": 1200,
+      "auroc": 0.9789028475711894,
+      "tpr": 0.7663316582914573,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "all",
+      "n_ai": 598,
+      "n_human": 1800,
+      "auroc": 0.9929347826086957,
+      "tpr": 0.9046822742474916,
+      "fpr": 0.010555555555555556
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9991018518518519,
+      "tpr": 0.9833333333333333,
+      "fpr": 0.010555555555555556
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 118,
+      "n_human": 1800,
+      "auroc": 0.9992843691148775,
+      "tpr": 0.9915254237288136,
+      "fpr": 0.010555555555555556
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9675555555555556,
+      "tpr": 0.5583333333333333,
+      "fpr": 0.010555555555555556
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9998518518518519,
+      "tpr": 1.0,
+      "fpr": 0.010555555555555556
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9989861111111111,
+      "tpr": 0.9916666666666667,
+      "fpr": 0.010555555555555556
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 598,
+      "n_human": 1800,
+      "auroc": 0.9928205128205128,
+      "tpr": 0.9130434782608695,
+      "fpr": 0.012777777777777779
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "gemma4_e4b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9990648148148148,
+      "tpr": 0.9833333333333333,
+      "fpr": 0.012777777777777779
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "gpt_oss_20b",
+      "n_ai": 118,
+      "n_human": 1800,
+      "auroc": 0.9992749529190208,
+      "tpr": 0.9915254237288136,
+      "fpr": 0.012777777777777779
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9670972222222222,
+      "tpr": 0.6,
+      "fpr": 0.012777777777777779
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "mistral_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9998148148148148,
+      "tpr": 1.0,
+      "fpr": 0.012777777777777779
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "qwen_9b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9989583333333333,
+      "tpr": 0.9916666666666667,
+      "fpr": 0.012777777777777779
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s4_m0_tfidf_style_s0_p0/S4/m0_tfidf_style_logreg_s0/p0

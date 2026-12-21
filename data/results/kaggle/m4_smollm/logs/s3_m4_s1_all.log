@@ -1,0 +1,126 @@
+$ python -m src.evaluation s3 --model m4 --m4-backbone HuggingFaceTB/SmolLM2-1.7B --seed 1 --folds all --non-deterministic --run-id s3_m4_s1_all --checkpoint-dir /tmp/m4
+Run: s3_m4_s1_all
+Results: data/results/s3_m4_s1_all
+Checkpoints: /tmp/m4/s3_m4_s1_all
+[04:38:21] S3 m4_lora_SmolLM2-1.7B_s1: fold all (1/1), fit on 8,687 essays
+[transformers] The tokenizer you are loading from '/tmp/assets/microsoft__deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 218/218 [00:00<00:00, 5847.55it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: /tmp/assets/HuggingFaceTB__SmolLM2-1.7B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  train: 8,687 essays, 1 epochs, 1,086 steps, batch 8, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+  epoch 1/1 step 1/1086 loss 0.9291 | 0.0 min, ETA 49.7 min
+  epoch 1/1 step 100/1086 loss 0.0000 | 3.5 min, ETA 34.3 min
+  epoch 1/1 step 200/1086 loss 0.0000 | 7.0 min, ETA 30.9 min
+  epoch 1/1 step 300/1086 loss 0.1711 | 10.4 min, ETA 27.3 min
+  epoch 1/1 step 400/1086 loss 0.0002 | 13.9 min, ETA 23.8 min
+  epoch 1/1 step 500/1086 loss 0.0000 | 17.4 min, ETA 20.4 min
+  epoch 1/1 step 600/1086 loss 0.0000 | 20.9 min, ETA 16.9 min
+  epoch 1/1 step 700/1086 loss 0.0000 | 24.4 min, ETA 13.4 min
+  epoch 1/1 step 800/1086 loss 0.0000 | 27.8 min, ETA 10.0 min
+  epoch 1/1 step 900/1086 loss 0.0000 | 31.3 min, ETA 6.5 min
+  epoch 1/1 step 1000/1086 loss 0.0000 | 34.7 min, ETA 3.0 min
+  epoch 1/1 step 1086/1086 loss 0.0000 | 37.7 min, ETA 0.0 min
+[05:16:26] checkpoint saved: /tmp/m4/s3_m4_s1_all/S3/m4_lora_SmolLM2-1.7B_s1/all
+[05:16:27] score val: 1,800 essays
+[05:18:16] score test: 1,747 essays
+[05:20:02] score test_typos: 1,747 essays
+-> data/results/s3_m4_s1_all/S3_m4_lora_SmolLM2-1.7B_s1.json
+{
+  "model": "m4_lora_SmolLM2-1.7B_s1",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "all": 0.0002694791473913938
+  },
+  "lofo_mean": {
+    "n_folds": 0,
+    "auroc": null,
+    "tpr": null,
+    "fpr": null
+  },
+  "results": [
+    {
+      "fold": "all",
+      "part": "val",
+      "family": "all",
+      "n_ai": 300,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "all",
+      "n_ai": 247,
+      "n_human": 1500,
+      "auroc": 0.9995816464237517,
+      "tpr": 0.9919028340080972,
+      "fpr": 0.010666666666666666
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.010666666666666666
+    },
+    {
+      "fold": "all",
+      "part": "test",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9989455782312926,
+      "tpr": 0.9795918367346939,
+      "fpr": 0.010666666666666666
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 247,
+      "n_human": 1500,
+      "auroc": 0.9995182186234819,
+      "tpr": 0.9919028340080972,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "deepseek_flash",
+      "n_ai": 149,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "all",
+      "part": "test_typos",
+      "family": "llama_3b",
+      "n_ai": 98,
+      "n_human": 1500,
+      "auroc": 0.9987857142857143,
+      "tpr": 0.9795918367346939,
+      "fpr": 0.009333333333333334
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /tmp/m4/s3_m4_s1_all/S3/m4_lora_SmolLM2-1.7B_s1/all --atol 1e-4 --auroc-atol 1e-4
+/usr/local/lib/python3.13/dist-packages/peft/mapping_func.py:154: UserWarning: The PEFT config's `base_model_name_or_path` was renamed from '/tmp/assets/HuggingFaceTB__SmolLM2-1.7B' to '/tmp/m4/s3_m4_s1_all/S3/m4_lora_SmolLM2-1.7B_s1/all/backbone'. Please ensure that the correct base model is loaded when loading this checkpoint.
+  warnings.warn(

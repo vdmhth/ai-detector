@@ -1,0 +1,47 @@
+{
+  "model": "m4_lora_Llama-3.2-1B_s0",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "llama_8b": 3.224186784223093e-08
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9968322222222222,
+    "tpr": 0.97,
+    "fpr": 0.012
+  },
+  "results": [
+    {
+      "fold": "llama_8b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "llama_8b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9968322222222222,
+      "tpr": 0.97,
+      "fpr": 0.012
+    },
+    {
+      "fold": "llama_8b",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9958716666666667,
+      "tpr": 0.9566666666666667,
+      "fpr": 0.012
+    }
+  ]
+}

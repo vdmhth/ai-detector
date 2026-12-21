@@ -1,0 +1,23 @@
+[
+ "s5_m0_s0_llama_8b_p2",
+ "s5_m0_s0_llama_8b_p4",
+ "s5_m0_s0_qwen_9b_p4",
+ "s5_m0_style_s0_llama_8b_p2",
+ "s5_m0_style_s0_llama_8b_p4",
+ "s5_m0_style_s0_qwen_9b_p4",
+ "s5_m0_tfidf_style_s0_llama_8b_p2",
+ "s5_m0_tfidf_style_s0_llama_8b_p4",
+ "s5_m0_tfidf_style_s0_qwen_9b_p4",
+ "s5_m1_s0_llama_8b_p2",
+ "s5_m1_s0_llama_8b_p4",
+ "s5_m1_s0_qwen_9b_p4",
+ "s5_m2_s0_llama_8b_p2",
+ "s5_m2_s0_llama_8b_p4",
+ "s5_m2_s0_qwen_9b_p4",
+ "s5_m3_fusion_s0_llama_8b_p2",
+ "s5_m3_fusion_s0_llama_8b_p4",
+ "s5_m3_fusion_s0_qwen_9b_p4",
+ "s5_m3_text_s0_llama_8b_p2",
+ "s5_m3_text_s0_llama_8b_p4",
+ "s5_m3_text_s0_qwen_9b_p4"
+]

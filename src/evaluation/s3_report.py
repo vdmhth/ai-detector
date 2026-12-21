@@ -140,6 +140,67 @@ def h2c_drops(scores, reference="m0_tfidf_logreg", n_boot=2000, alpha=0.05):
     return pd.DataFrame(rows), pd.DataFrame(versus)
 
 
+def h2d_compare(scores, seed=0, n_boot=2000, alpha=0.05):
+    """TPR of the S5 test AI in S5, S3 fold <family> and S4 fold <fold> (one seed) -> (per model: means and
+    S3 - S5, S4 - S5 with paired CIs; per model and fold)."""
+    scores = scores[(scores["seed"] == seed) & (scores["part"] == "test")]
+    scores = scores.assign(hit=(scores["score"] > scores["tau"]).astype(float))
+    summary, detail = [], []
+    for model, runs in scores.groupby("model"):
+        s5_folds = sorted(runs.loc[runs["scenario"] == "S5", "fold"].unique())
+        if not s5_folds:
+            continue
+        tpr, boots, fpr = {s: [] for s in ("S3", "S4", "S5")}, {"S3": [], "S4": []}, {s: [] for s in ("S3", "S4", "S5")}
+        for fold in s5_folds:
+            family, prompt_fold = fold.rsplit("_", 1)
+            sources = {"S5": fold, "S3": family, "S4": prompt_fold}
+            rows = {s: runs[(runs["scenario"] == s) & (runs["fold"] == f)] for s, f in sources.items()}
+            if any(r.empty for r in rows.values()):
+                raise ValueError(f"{model} {fold}: needs S3 fold {family} and S4 fold {prompt_fold} (seed {seed})")
+            ai = rows["S5"].loc[rows["S5"]["y"] == 1, ["table", "id", "hit"]].sort_values(["table", "id"])
+            hits = {"S5": ai["hit"].to_numpy()}
+            for s in ("S3", "S4"):
+                other = rows[s].set_index(["table", "id"])["hit"]
+                index = ai.set_index(["table", "id"]).index
+                if not index.isin(other.index).all():
+                    raise ValueError(f"{model} {fold}: some S5 test essays are not in the {s} test part")
+                hits[s] = other.loc[index].to_numpy()
+            idx = np.random.default_rng(zlib.crc32(f"H2d {fold}".encode())).integers(0, len(ai), (n_boot, len(ai)))
+            for s in ("S3", "S4"):
+                boots[s].append((hits[s] - hits["S5"])[idx].mean(axis=1))
+            row = {"model": model, "fold": fold, "n_ai": len(ai)}
+            for s in ("S3", "S4", "S5"):
+                tpr[s].append(hits[s].mean())
+                fpr[s].append(rows[s].loc[rows[s]["y"] == 0, "hit"].mean())
+                row |= {f"tpr_{s}": tpr[s][-1], f"fpr_{s}": fpr[s][-1]}
+            detail.append(row)
+        row = {"model": model, "folds": len(s5_folds), **{f"tpr_{s}": float(np.mean(v)) for s, v in tpr.items()},
+               **{f"fpr_{s}": float(np.mean(v)) for s, v in fpr.items()}}
+        for s in ("S3", "S4"):
+            lo, hi = np.quantile(np.mean(boots[s], axis=0), [alpha / 2, 1 - alpha / 2])
+            row |= {f"{s}_minus_S5": row[f"tpr_{s}"] - row["tpr_S5"], f"{s}_lo": float(lo), f"{s}_hi": float(hi)}
+        row["harder"] = row["S3_lo"] > 0 and row["S4_lo"] > 0
+        summary.append(row)
+    return pd.DataFrame(summary), pd.DataFrame(detail)
+
+
+def family_advantage(x, y, target, others, ceiling=0.99, alpha=0.05):
+    """M4 family overlap: (TPR(x) - TPR(y)) on `target` minus its mean on `others`, paired over essays.
+    `x` / `y`: per-set CIs of the in-family and the other backbone."""
+    delta = {}
+    for name in (target, *others):
+        if not np.array_equal(x[name]["ids"], y[name]["ids"]):
+            raise ValueError(f"{name}: the two backbones were scored on different essays")
+        delta[name] = (x[name]["tpr"] - y[name]["tpr"], x[name]["boots"] - y[name]["boots"])
+    rest = np.mean([delta[name][1] for name in others], axis=0)
+    lo, hi = np.quantile(delta[target][1] - rest, [alpha / 2, 1 - alpha / 2])
+    rest_point = float(np.mean([delta[name][0] for name in others]))
+    at_ceiling = min(x[target]["tpr"], y[target]["tpr"]) >= ceiling
+    return {"target": target, "tpr_x": x[target]["tpr"], "tpr_y": y[target]["tpr"], "delta_target": delta[target][0],
+            "delta_others": rest_point, "advantage": delta[target][0] - rest_point, "lo": float(lo), "hi": float(hi),
+            "verdict": "ceiling" if at_ceiling else "found" if lo > 0 else "none"}
+
+
 def paired_gain(cis, x, y, name="LOFO mean", threshold=H2A_GAIN, alpha=0.05):
     """TPR(x) - TPR(y) on set `name`, paired over essays, with its verdict."""
     a, b = cis[(x, name)], cis[(y, name)]

@@ -1,0 +1,245 @@
+{
+  "verified": true,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "all",
+      "n_ai": 397,
+      "n_human": 1199,
+      "auroc": 0.9999747900748525,
+      "tpr": 1.0,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "gemma4_e4b",
+      "n_ai": 81,
+      "n_human": 1199,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "gpt_oss_20b",
+      "n_ai": 81,
+      "n_human": 1199,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "llama_8b",
+      "n_ai": 80,
+      "n_human": 1199,
+      "auroc": 0.9998748957464554,
+      "tpr": 1.0,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "mistral_8b",
+      "n_ai": 79,
+      "n_human": 1199,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "method": "softmax",
+      "part": "val",
+      "family": "qwen_9b",
+      "n_ai": 76,
+      "n_human": 1199,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009174311926605505
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "all",
+      "n_ai": 602,
+      "n_human": 1798,
+      "auroc": 0.9999981522474215,
+      "tpr": 1.0,
+      "fpr": 0.017241379310344827
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 122,
+      "n_human": 1798,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.017241379310344827
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.017241379310344827
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9999999999999999,
+      "tpr": 1.0,
+      "fpr": 0.017241379310344827
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 119,
+      "n_human": 1798,
+      "auroc": 0.9999906525457791,
+      "tpr": 1.0,
+      "fpr": 0.017241379310344827
+    },
+    {
+      "method": "softmax",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 121,
+      "n_human": 1798,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.017241379310344827
+    },
+    {
+      "method": "knn",
+      "part": "val",
+      "family": "all",
+      "n_ai": 397,
+      "n_human": 1199,
+      "auroc": 0.9979044249721116,
+      "tpr": 0.9974811083123426,
+      "fpr": 0.0016680567139282735
+    },
+    {
+      "method": "knn",
+      "part": "val",
+      "family": "gemma4_e4b",
+      "n_ai": 81,
+      "n_human": 1199,
+      "auroc": 0.9991659716430359,
+      "tpr": 1.0,
+      "fpr": 0.0016680567139282735
+    },
+    {
+      "method": "knn",
+      "part": "val",
+      "family": "gpt_oss_20b",
+      "n_ai": 81,
+      "n_human": 1199,
+      "auroc": 0.9991659716430359,
+      "tpr": 1.0,
+      "fpr": 0.0016680567139282735
+    },
+    {
+      "method": "knn",
+      "part": "val",
+      "family": "llama_8b",
+      "n_ai": 80,
+      "n_human": 1199,
+      "auroc": 0.9929055462885739,
+      "tpr": 0.9875,
+      "fpr": 0.0016680567139282735
+    },
+    {
+      "method": "knn",
+      "part": "val",
+      "family": "mistral_8b",
+      "n_ai": 79,
+      "n_human": 1199,
+      "auroc": 0.9991659716430359,
+      "tpr": 1.0,
+      "fpr": 0.0016680567139282735
+    },
+    {
+      "method": "knn",
+      "part": "val",
+      "family": "qwen_9b",
+      "n_ai": 76,
+      "n_human": 1199,
+      "auroc": 0.9991659716430359,
+      "tpr": 1.0,
+      "fpr": 0.0016680567139282735
+    },
+    {
+      "method": "knn",
+      "part": "test",
+      "family": "all",
+      "n_ai": 602,
+      "n_human": 1798,
+      "auroc": 0.9994438264738598,
+      "tpr": 1.0,
+      "fpr": 0.0033370411568409346
+    },
+    {
+      "method": "knn",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 122,
+      "n_human": 1798,
+      "auroc": 0.9994438264738598,
+      "tpr": 1.0,
+      "fpr": 0.0033370411568409346
+    },
+    {
+      "method": "knn",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9994438264738598,
+      "tpr": 1.0,
+      "fpr": 0.0033370411568409346
+    },
+    {
+      "method": "knn",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1798,
+      "auroc": 0.9994438264738598,
+      "tpr": 1.0,
+      "fpr": 0.0033370411568409346
+    },
+    {
+      "method": "knn",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 119,
+      "n_human": 1798,
+      "auroc": 0.9994438264738598,
+      "tpr": 1.0,
+      "fpr": 0.0033370411568409346
+    },
+    {
+      "method": "knn",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 121,
+      "n_human": 1798,
+      "auroc": 0.9994438264738598,
+      "tpr": 1.0,
+      "fpr": 0.0033370411568409346
+    }
+  ]
+}

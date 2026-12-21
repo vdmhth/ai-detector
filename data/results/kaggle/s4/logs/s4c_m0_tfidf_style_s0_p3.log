@@ -1,0 +1,158 @@
+$ python -m src.evaluation s4c --model m0_tfidf_style --seed 0 --folds p3 --run-id s4c_m0_tfidf_style_s0_p3 --checkpoint-dir /kaggle/working/checkpoints
+Run: s4c_m0_tfidf_style_s0_p3
+Results: data/results/s4c_m0_tfidf_style_s0_p3
+Checkpoints: /kaggle/working/checkpoints/s4c_m0_tfidf_style_s0_p3
+[00:56:10] S4C m0_tfidf_style_logreg_s0: fold p3 (1/1), fit on 5,995 essays
+[00:56:45] checkpoint saved: /kaggle/working/checkpoints/s4c_m0_tfidf_style_s0_p3/S4C/m0_tfidf_style_logreg_s0/p3
+[00:56:45] score val: 1,595 essays
+[00:56:52] score test: 2,395 essays
+[00:57:01] score test_typos: 2,395 essays
+-> data/results/s4c_m0_tfidf_style_s0_p3/S4C_m0_tfidf_style_logreg_s0.json
+{
+  "model": "m0_tfidf_style_logreg_s0",
+  "scenario": "S4C",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "p3": 0.327794289118863
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9996186181638709,
+    "tpr": 0.9966329966329966,
+    "fpr": 0.015546918378678512
+  },
+  "results": [
+    {
+      "fold": "p3",
+      "part": "val",
+      "family": "all",
+      "n_ai": 400,
+      "n_human": 1195,
+      "auroc": 0.9998096234309624,
+      "tpr": 0.9975,
+      "fpr": 0.009205020920502092
+    },
+    {
+      "fold": "p3",
+      "part": "test",
+      "family": "all",
+      "n_ai": 594,
+      "n_human": 1801,
+      "auroc": 0.9996186181638709,
+      "tpr": 0.9966329966329966,
+      "fpr": 0.015546918378678512
+    },
+    {
+      "fold": "p3",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 123,
+      "n_human": 1801,
+      "auroc": 0.9998510312698907,
+      "tpr": 1.0,
+      "fpr": 0.015546918378678512
+    },
+    {
+      "fold": "p3",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 117,
+      "n_human": 1801,
+      "auroc": 0.9999098316699649,
+      "tpr": 1.0,
+      "fpr": 0.015546918378678512
+    },
+    {
+      "fold": "p3",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 116,
+      "n_human": 1801,
+      "auroc": 0.9983581918091482,
+      "tpr": 0.9827586206896551,
+      "fpr": 0.015546918378678512
+    },
+    {
+      "fold": "p3",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 119,
+      "n_human": 1801,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.015546918378678512
+    },
+    {
+      "fold": "p3",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 119,
+      "n_human": 1801,
+      "auroc": 0.9999393427554253,
+      "tpr": 1.0,
+      "fpr": 0.015546918378678512
+    },
+    {
+      "fold": "p3",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 594,
+      "n_human": 1801,
+      "auroc": 0.9996102053292504,
+      "tpr": 0.9966329966329966,
+      "fpr": 0.02109938922820655
+    },
+    {
+      "fold": "p3",
+      "part": "test_typos",
+      "family": "gemma4_e4b",
+      "n_ai": 123,
+      "n_human": 1801,
+      "auroc": 0.9998690880856616,
+      "tpr": 1.0,
+      "fpr": 0.02109938922820655
+    },
+    {
+      "fold": "p3",
+      "part": "test_typos",
+      "family": "gpt_oss_20b",
+      "n_ai": 117,
+      "n_human": 1801,
+      "auroc": 0.9999193230731265,
+      "tpr": 1.0,
+      "fpr": 0.02109938922820655
+    },
+    {
+      "fold": "p3",
+      "part": "test_typos",
+      "family": "llama_8b",
+      "n_ai": 116,
+      "n_human": 1801,
+      "auroc": 0.9983007524555324,
+      "tpr": 0.9827586206896551,
+      "fpr": 0.02109938922820655
+    },
+    {
+      "fold": "p3",
+      "part": "test_typos",
+      "family": "mistral_8b",
+      "n_ai": 119,
+      "n_human": 1801,
+      "auroc": 0.9999906681162193,
+      "tpr": 1.0,
+      "fpr": 0.02109938922820655
+    },
+    {
+      "fold": "p3",
+      "part": "test_typos",
+      "family": "qwen_9b",
+      "n_ai": 119,
+      "n_human": 1801,
+      "auroc": 0.999934676813535,
+      "tpr": 1.0,
+      "fpr": 0.02109938922820655
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s4c_m0_tfidf_style_s0_p3/S4C/m0_tfidf_style_logreg_s0/p3

@@ -3,7 +3,7 @@ from collections import Counter
 
 import pytest
 
-from src.splits.assign import ai_parts, check, make_s1, make_s3, make_s4, s4_layout
+from src.splits.assign import ai_parts, check, make_s1, make_s3, make_s4, make_s5, s4_layout
 from src.splits.daigt import assign_parts, remove_overlap
 from src.splits.minhash import near_duplicates
 from src.splits.pools import allocate, assign_pools
@@ -173,3 +173,22 @@ def test_s4_prompt_folds_and_the_in_prompt_control():
     train0 = {prompt[r["id"]] for r in control if r["fold"] == "p0" and r["part"] == "train"}
     assert len(test0) > 3 and test0 <= train0                                            # real prompts seen in training
     assert make_s4(pools, ai, control=True) == control
+
+
+def test_s5_holds_out_one_family_on_the_s4_test_prompts():
+    tasks = {f"i{k}": "independent" for k in range(8)} | {f"s{k}": "source-based" for k in range(7)}
+    pools = [{"id": f"H{p}{k}", "pool": pool, "part": "test" if pool == "A" else None, "essay_prompt_name": p}
+             for p in tasks for k, pool in enumerate("AACCCC")]
+    ai = [{**new_ai(f"{m}-{p}-{k}", m, prompt=p), "task": t} for p, t in tasks.items() for m in ("qwen", "llama", "gemma")
+          for k in range(6)]
+    s4 = [r for r in make_s4(pools, ai) if r["fold"] == "p1"]
+    rows = make_s5(pools, ai, combos=[("llama", "p1")])
+    assert {(r["scenario"], r["fold"]) for r in rows} == {("S5", "llama_p1")}
+    key = lambda r: (r["part"], r["table"], r["id"])
+    assert {key(r) for r in rows if r["label"] == "human"} == {key(r) for r in s4 if r["label"] == "human"}
+    test_ai = {key(r) for r in rows if r["label"] == "ai" and r["part"] == "test"}
+    assert test_ai == {key(r) for r in s4 if r["family"] == "llama" and r["part"] == "test"} and test_ai
+    assert not any(r["family"] == "llama" for r in rows if r["part"] != "test")                # held out of train / val
+    assert {key(r) for r in rows if r["label"] == "ai" and r["part"] != "test"} ==         {key(r) for r in s4 if r["label"] == "ai" and r["part"] != "test" and r["family"] != "llama"}
+    texts = {("human", r["id"]): r["id"] for r in pools} | {("ai", r["id"]): r["id"] for r in ai}
+    check(rows, texts)

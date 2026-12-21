@@ -3,7 +3,7 @@
 python -m src.evaluation.collect ZIP [--root .]
 
 Destinations by top folder in the zip:
-  S3/ S4/ S4C/<job>/            -> data/results/<scenario>/<job>/
+  S3/ S4/ S4C/ S5/<job>/        -> data/results/<scenario>/<job>/
   S1/<run>/                     -> data/results/S1/<checkpoint>/ (S1_supcon/ for SupCon runs), as an S1 export
   test_C/ test_W/<checkpoint>/  -> data/results/S1/<checkpoint>/<part>/
   tfia/ tfia_s3/                -> data/results/<folder>/
@@ -21,7 +21,7 @@ from pathlib import Path, PurePosixPath
 import pandas as pd
 
 JOIN = ["part", "table", "id"]
-FOLD_SCENARIOS = ("S3", "S4", "S4C")
+FOLD_SCENARIOS = ("S3", "S4", "S4C", "S5")
 
 
 def _s1_export(members):

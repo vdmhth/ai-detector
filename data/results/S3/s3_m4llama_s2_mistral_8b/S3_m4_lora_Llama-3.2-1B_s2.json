@@ -1,0 +1,47 @@
+{
+  "model": "m4_lora_Llama-3.2-1B_s2",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "mistral_8b": 6.605214002775028e-05
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9999988757729061,
+    "tpr": 1.0,
+    "fpr": 0.012
+  },
+  "results": [
+    {
+      "fold": "mistral_8b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "mistral_8b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 0.9999988757729061,
+      "tpr": 1.0,
+      "fpr": 0.012
+    },
+    {
+      "fold": "mistral_8b",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.014666666666666666
+    }
+  ]
+}

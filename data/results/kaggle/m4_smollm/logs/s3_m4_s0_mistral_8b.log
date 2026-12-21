@@ -1,0 +1,86 @@
+$ python -m src.evaluation s3 --model m4 --m4-backbone HuggingFaceTB/SmolLM2-1.7B --seed 0 --folds mistral_8b --non-deterministic --run-id s3_m4_s0_mistral_8b --checkpoint-dir /tmp/m4
+Run: s3_m4_s0_mistral_8b
+Results: data/results/s3_m4_s0_mistral_8b
+Checkpoints: /tmp/m4/s3_m4_s0_mistral_8b
+[03:49:13] S3 m4_lora_SmolLM2-1.7B_s0: fold mistral_8b (1/1), fit on 8,154 essays
+[transformers] The tokenizer you are loading from '/tmp/assets/microsoft__deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 218/218 [00:00<00:00, 5465.71it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: /tmp/assets/HuggingFaceTB__SmolLM2-1.7B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  train: 8,154 essays, 1 epochs, 1,020 steps, batch 8, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+  epoch 1/1 step 1/1020 loss 0.8472 | 0.0 min, ETA 45.5 min
+  epoch 1/1 step 100/1020 loss 0.0005 | 3.5 min, ETA 32.0 min
+  epoch 1/1 step 200/1020 loss 0.0000 | 6.9 min, ETA 28.4 min
+  epoch 1/1 step 300/1020 loss 0.0001 | 10.4 min, ETA 25.0 min
+  epoch 1/1 step 400/1020 loss 0.0000 | 13.9 min, ETA 21.5 min
+  epoch 1/1 step 500/1020 loss 0.0000 | 17.3 min, ETA 18.0 min
+  epoch 1/1 step 600/1020 loss 0.0000 | 20.8 min, ETA 14.6 min
+  epoch 1/1 step 700/1020 loss 0.0000 | 24.3 min, ETA 11.1 min
+  epoch 1/1 step 800/1020 loss 0.0000 | 27.7 min, ETA 7.6 min
+  epoch 1/1 step 900/1020 loss 0.0000 | 31.2 min, ETA 4.2 min
+  epoch 1/1 step 1000/1020 loss 0.0000 | 34.7 min, ETA 0.7 min
+  epoch 1/1 step 1020/1020 loss 0.0000 | 35.4 min, ETA 0.0 min
+[04:25:02] checkpoint saved: /tmp/m4/s3_m4_s0_mistral_8b/S3/m4_lora_SmolLM2-1.7B_s0/mistral_8b
+[04:25:02] score val: 1,740 essays
+[04:26:47] score test: 2,093 essays
+[04:28:55] score test_typos: 2,093 essays
+-> data/results/s3_m4_s0_mistral_8b/S3_m4_lora_SmolLM2-1.7B_s0.json
+{
+  "model": "m4_lora_SmolLM2-1.7B_s0",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "mistral_8b": 0.00015356240328401327
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 1.0,
+    "tpr": 1.0,
+    "fpr": 0.012
+  },
+  "results": [
+    {
+      "fold": "mistral_8b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "mistral_8b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.012
+    },
+    {
+      "fold": "mistral_8b",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 593,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.011333333333333334
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /tmp/m4/s3_m4_s0_mistral_8b/S3/m4_lora_SmolLM2-1.7B_s0/mistral_8b --atol 1e-4 --auroc-atol 1e-4
+/usr/local/lib/python3.13/dist-packages/peft/mapping_func.py:154: UserWarning: The PEFT config's `base_model_name_or_path` was renamed from '/tmp/assets/HuggingFaceTB__SmolLM2-1.7B' to '/tmp/m4/s3_m4_s0_mistral_8b/S3/m4_lora_SmolLM2-1.7B_s0/mistral_8b/backbone'. Please ensure that the correct base model is loaded when loading this checkpoint.
+  warnings.warn(

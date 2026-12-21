@@ -1,0 +1,83 @@
+$ python -m src.evaluation s3 --model m4 --m4-backbone meta-llama/Llama-3.2-1B --seed 2 --folds llama_8b --non-deterministic --run-id s3_m4llama_s2_llama_8b --checkpoint-dir /tmp/m4
+Run: s3_m4llama_s2_llama_8b
+Results: data/results/s3_m4llama_s2_llama_8b
+Checkpoints: /tmp/m4/s3_m4llama_s2_llama_8b
+[23:05:55] S3 m4_lora_Llama-3.2-1B_s2: fold llama_8b (1/1), fit on 8,147 essays
+[transformers] The tokenizer you are loading from '/tmp/assets/microsoft__deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 5349.69it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: /tmp/assets/meta-llama__Llama-3.2-1B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  train: 8,147 essays, 1 epochs, 1,019 steps, batch 8, cuda, bf16
+  trainable parameter dtypes: ['torch.float32']
+  epoch 1/1 step 1/1019 loss 0.8097 | 0.0 min, ETA 25.6 min
+  epoch 1/1 step 100/1019 loss 0.0000 | 1.5 min, ETA 13.5 min
+  epoch 1/1 step 200/1019 loss 0.0000 | 2.9 min, ETA 12.0 min
+  epoch 1/1 step 300/1019 loss 0.0000 | 4.4 min, ETA 10.6 min
+  epoch 1/1 step 400/1019 loss 0.0000 | 5.9 min, ETA 9.1 min
+  epoch 1/1 step 500/1019 loss 0.0000 | 7.4 min, ETA 7.6 min
+  epoch 1/1 step 600/1019 loss 0.0000 | 8.9 min, ETA 6.2 min
+  epoch 1/1 step 700/1019 loss 0.0000 | 10.3 min, ETA 4.7 min
+  epoch 1/1 step 800/1019 loss 0.0000 | 11.8 min, ETA 3.2 min
+  epoch 1/1 step 900/1019 loss 0.0000 | 13.3 min, ETA 1.8 min
+  epoch 1/1 step 1000/1019 loss 0.0000 | 14.8 min, ETA 0.3 min
+  epoch 1/1 step 1019/1019 loss 0.0000 | 15.0 min, ETA 0.0 min
+[23:21:20] checkpoint saved: /tmp/m4/s3_m4llama_s2_llama_8b/S3/m4_lora_Llama-3.2-1B_s2/llama_8b
+[23:21:21] score val: 1,740 essays
+[23:22:25] score test: 2,100 essays
+[23:23:42] score test_typos: 2,100 essays
+-> data/results/s3_m4llama_s2_llama_8b/S3_m4_lora_Llama-3.2-1B_s2.json
+{
+  "model": "m4_lora_Llama-3.2-1B_s2",
+  "scenario": "S3",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "llama_8b": 4.271353759577323e-08
+  },
+  "lofo_mean": {
+    "n_folds": 1,
+    "auroc": 0.9990677777777779,
+    "tpr": 0.99,
+    "fpr": 0.014
+  },
+  "results": [
+    {
+      "fold": "llama_8b",
+      "part": "val",
+      "family": "all",
+      "n_ai": 240,
+      "n_human": 1500,
+      "auroc": 1.0,
+      "tpr": 1.0,
+      "fpr": 0.009333333333333334
+    },
+    {
+      "fold": "llama_8b",
+      "part": "test",
+      "family": "all",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9990677777777779,
+      "tpr": 0.99,
+      "fpr": 0.014
+    },
+    {
+      "fold": "llama_8b",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 600,
+      "n_human": 1500,
+      "auroc": 0.9990455555555556,
+      "tpr": 0.9866666666666667,
+      "fpr": 0.008666666666666666
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /tmp/m4/s3_m4llama_s2_llama_8b/S3/m4_lora_Llama-3.2-1B_s2/llama_8b --atol 1e-4 --auroc-atol 1e-4
+/usr/local/lib/python3.13/dist-packages/peft/mapping_func.py:154: UserWarning: The PEFT config's `base_model_name_or_path` was renamed from '/tmp/assets/meta-llama__Llama-3.2-1B' to '/tmp/m4/s3_m4llama_s2_llama_8b/S3/m4_lora_Llama-3.2-1B_s2/llama_8b/backbone'. Please ensure that the correct base model is loaded when loading this checkpoint.
+  warnings.warn(

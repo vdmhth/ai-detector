@@ -1,4 +1,4 @@
-"""python -m src.evaluation {s1,s3,s4,s4c} --model MODEL [--seed N] [options]
+"""python -m src.evaluation {s1,s3,s4,s4c,s5} --model MODEL [--seed N] [options]
 
 Writes <S>_<model>.json and scores/<S>_<model>.parquet under data/results/<run id>/; with --knn (M3) also the kNN
 variant of the same training. M0 runs on CPU, M2-M4 need a GPU."""
@@ -20,7 +20,8 @@ from .lofo import run_folds, run_s3
 M0_MODELS = {"m0": M0, "m0_style": M0Style, "m0_tfidf_style": M0TfidfStyle}
 MODELS = [*M0_MODELS, "m1", "m2", "m3_text", "m3_fusion", "m4"]
 USES_STORE = {"m1", "m2", "m3_fusion"}   # no log-prob features for the typo copies
-RUNNERS = {"s1": run_s1, "s3": run_s3, "s4": partial(run_folds, scenario="S4"), "s4c": partial(run_folds, scenario="S4C")}
+RUNNERS = {"s1": run_s1, "s3": run_s3, "s4": partial(run_folds, scenario="S4"), "s4c": partial(run_folds, scenario="S4C"),
+           "s5": partial(run_folds, scenario="S5")}
 
 
 def parser():
@@ -29,7 +30,8 @@ def parser():
     for name, help_text in (("s1", "RQ1 forward drift: DAIGT train → Test A / Test B"),
                             ("s3", "RQ2 LOFO: one fit per held-out generator, plus fold all → unseen generators"),
                             ("s4", "RQ2 cross-prompt: one fit per fold of 3 held-out prompts"),
-                            ("s4c", "in-prompt control of s4 (same fold sizes, prompts seen in training)")):
+                            ("s4c", "in-prompt control of s4 (same fold sizes, prompts seen in training)"),
+                            ("s5", "new prompts + new family: one fit per fixed (family, S4 fold)")):
         command = commands.add_parser(name, help=help_text)
         command.add_argument("--model", choices=MODELS, default="m0")
         command.add_argument("--seed", type=int, default=0)

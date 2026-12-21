@@ -1,0 +1,158 @@
+$ python -m src.evaluation s4 --model m0_style --seed 0 --folds p0 --run-id s4_m0_style_s0_p0 --checkpoint-dir /kaggle/working/checkpoints
+Run: s4_m0_style_s0_p0
+Results: data/results/s4_m0_style_s0_p0
+Checkpoints: /kaggle/working/checkpoints/s4_m0_style_s0_p0
+[00:49:44] S4 m0_style_hgb_s0: fold p0 (1/1), fit on 5,991 essays
+[00:49:52] checkpoint saved: /kaggle/working/checkpoints/s4_m0_style_s0_p0/S4/m0_style_hgb_s0/p0
+[00:49:53] score val: 1,598 essays
+[00:49:55] score test: 2,398 essays
+[00:49:57] score test_typos: 2,398 essays
+-> data/results/s4_m0_style_s0_p0/S4_m0_style_hgb_s0.json
+{
+  "model": "m0_style_hgb_s0",
+  "scenario": "S4",
+  "target_fpr": 0.01,
+  "typo_rate": 0.01,
+  "tau": {
+    "p0": 0.9193112502561155
+  },
+  "fold_mean": {
+    "n_folds": 1,
+    "auroc": 0.9890013006317354,
+    "tpr": 0.8963210702341137,
+    "fpr": 0.013333333333333334
+  },
+  "results": [
+    {
+      "fold": "p0",
+      "part": "val",
+      "family": "all",
+      "n_ai": 398,
+      "n_human": 1200,
+      "auroc": 0.9690515075376884,
+      "tpr": 0.7160804020100503,
+      "fpr": 0.009166666666666667
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "all",
+      "n_ai": 598,
+      "n_human": 1800,
+      "auroc": 0.9890013006317354,
+      "tpr": 0.8963210702341137,
+      "fpr": 0.013333333333333334
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "gemma4_e4b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9948472222222222,
+      "tpr": 0.9166666666666666,
+      "fpr": 0.013333333333333334
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "gpt_oss_20b",
+      "n_ai": 118,
+      "n_human": 1800,
+      "auroc": 0.9982721280602637,
+      "tpr": 0.9830508474576272,
+      "fpr": 0.013333333333333334
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9562777777777778,
+      "tpr": 0.6666666666666666,
+      "fpr": 0.013333333333333334
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "mistral_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.999824074074074,
+      "tpr": 1.0,
+      "fpr": 0.013333333333333334
+    },
+    {
+      "fold": "p0",
+      "part": "test",
+      "family": "qwen_9b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9959398148148149,
+      "tpr": 0.9166666666666666,
+      "fpr": 0.013333333333333334
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "all",
+      "n_ai": 598,
+      "n_human": 1800,
+      "auroc": 0.9882803790412487,
+      "tpr": 0.8862876254180602,
+      "fpr": 0.014444444444444444
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "gemma4_e4b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9944490740740741,
+      "tpr": 0.9083333333333333,
+      "fpr": 0.014444444444444444
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "gpt_oss_20b",
+      "n_ai": 118,
+      "n_human": 1800,
+      "auroc": 0.9975329566854991,
+      "tpr": 0.9661016949152542,
+      "fpr": 0.014444444444444444
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "llama_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9550879629629629,
+      "tpr": 0.6583333333333333,
+      "fpr": 0.014444444444444444
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "mistral_8b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9992546296296296,
+      "tpr": 0.9916666666666667,
+      "fpr": 0.014444444444444444
+    },
+    {
+      "fold": "p0",
+      "part": "test_typos",
+      "family": "qwen_9b",
+      "n_ai": 120,
+      "n_human": 1800,
+      "auroc": 0.9952314814814814,
+      "tpr": 0.9083333333333333,
+      "fpr": 0.014444444444444444
+    }
+  ]
+}
+$ python -m src.evaluation.reproduce /kaggle/working/checkpoints/s4_m0_style_s0_p0/S4/m0_style_hgb_s0/p0

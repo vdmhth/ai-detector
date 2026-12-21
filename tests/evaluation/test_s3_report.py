@@ -4,7 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.evaluation.s3_report import coverage, h2c_drops, paired_gain, read_s3, s3_report
+from src.evaluation.metrics import hits_ci
+from src.evaluation.s3_report import (coverage, family_advantage, h2c_drops, h2d_compare, paired_gain, read_s3,
+                                      s3_report)
 
 
 def _rows(fold, ai_hits, family, part="test"):
@@ -82,6 +84,61 @@ def test_paired_gain_h2a(tmp_path):
     cis[("m3_text_x", "LOFO mean")]["ids"] = cis[("m3_text_x", "LOFO mean")]["ids"][::-1]
     with pytest.raises(ValueError, match="different essays"):
         paired_gain(cis, "m3_fusion_x", "m3_text_x")
+
+
+def _cis(hits_per_set):
+    """set name -> hits_ci with the same per-set seed as the reports (paired across backbones)."""
+    out = {}
+    for name, hits in hits_per_set.items():
+        out[name] = hits_ci(hits, n_boot=500, seed=len(name)) | {"ids": np.array([f"{name}/{k}" for k in range(len(hits))])}
+    return out
+
+
+def test_family_advantage():
+    others = {"gemma": [1] * 20, "qwen": [1] * 10 + [0] * 10}
+    # in-family backbone: +0.5 on the target family, equal elsewhere -> A = 0.5, CI above 0
+    llama = _cis({"llama_8b": [1] * 20, **others})
+    smol = _cis({"llama_8b": [1] * 10 + [0] * 10, **others})
+    found = family_advantage(llama, smol, "llama_8b", ["gemma", "qwen"])
+    assert found["advantage"] == pytest.approx(0.5) and found["delta_others"] == 0 and found["lo"] > 0
+    assert found["verdict"] == "found"
+    # the same advantage on every family -> A = 0 exactly
+    flat = family_advantage(llama, _cis({"llama_8b": [1] * 10 + [0] * 10, "gemma": [1] * 20, "qwen": [0] * 20}),
+                            "llama_8b", ["qwen"])
+    assert flat["advantage"] == pytest.approx(0.0) and flat["verdict"] == "none"
+    # both at >= 99% on the target -> ceiling, whatever the CI
+    assert family_advantage(llama, llama, "llama_8b", ["gemma"])["verdict"] == "ceiling"
+    smol["qwen"]["ids"] = smol["qwen"]["ids"][::-1]
+    with pytest.raises(ValueError, match="different essays"):
+        family_advantage(llama, smol, "llama_8b", ["gemma", "qwen"])
+
+
+def _scenario(model, scenario, fold, ai_hits, human_hits=(0, 0, 1, 0), extra_ai=0, seed=0):
+    """Test rows of one fold: AI essays e0.. (hits given) plus `extra_ai` other AI essays, and humans of that scenario."""
+    rows = [{"fold": fold, "part": "test", "table": "ai", "id": f"e{k}", "family": "llama_8b", "y": 1, "score": float(h)}
+            for k, h in enumerate(ai_hits)]
+    rows += [{"fold": fold, "part": "test", "table": "ai", "id": f"x{k}", "family": "qwen_9b", "y": 1, "score": 1.0}
+             for k in range(extra_ai)]
+    rows += [{"fold": fold, "part": "test", "table": "human", "id": f"{scenario}h{k}", "family": "human", "y": 0,
+              "score": float(h)} for k, h in enumerate(human_hits)]
+    return pd.DataFrame(rows).assign(model=model, seed=seed, tau=0.5, scenario=scenario)
+
+
+def test_h2d_compare_pairs_the_same_essays():
+    rows = pd.concat([_scenario("m", "S5", "llama_8b_p4", [1] * 5 + [0] * 15),
+                      _scenario("m", "S3", "llama_8b", [1] * 20, extra_ai=0),
+                      _scenario("m", "S4", "p4", [1] * 10 + [0] * 10, extra_ai=7),      # other families ignored
+                      _scenario("m", "S5", "llama_8b_p4", [1] * 20, seed=1)])          # other seed ignored
+    summary, detail = h2d_compare(rows)
+    r = summary.iloc[0]
+    assert (r["tpr_S5"], r["tpr_S3"], r["tpr_S4"]) == pytest.approx((0.25, 1.0, 0.5))
+    assert r["S3_minus_S5"] == pytest.approx(0.75) and r["S3_lo"] > 0 and r["S4_lo"] > 0 and r["harder"]
+    assert r["fpr_S5"] == pytest.approx(0.25) and detail.iloc[0]["n_ai"] == 20
+    easy = pd.concat([_scenario("m", "S5", "llama_8b_p4", [1] * 20), _scenario("m", "S3", "llama_8b", [1] * 20),
+                      _scenario("m", "S4", "p4", [1] * 20)])
+    assert not h2d_compare(easy)[0].iloc[0]["harder"]
+    with pytest.raises(ValueError, match="needs S3 fold"):
+        h2d_compare(rows[rows["scenario"] != "S3"])
 
 
 def _s4(model, scenario, ai_hits, human_hits, seed=0):
