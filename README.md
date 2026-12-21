@@ -111,10 +111,11 @@ Local, CPU, in this order (each finds the repo root itself):
 sessions. `generation/generate_vllm_offline` is a record of the generation notebook (the generation code lives in a
 separate project).
 
-**`notebooks/kaggle/`** keeps one folder per Kaggle GPU notebook. `<notebook>/<notebook>.ipynb` is the code as run;
-when one notebook ran in several sessions (e.g. `dl-m4` with `PART = "smollm"`, `"smollm_s4"`, `"llama"`, or a resumed
-`dl-run-all`), each session's copy with its outputs goes next to it as `<export>.ipynb`, named like its export zip and
-like its log folder `data/results/kaggle/<export>/`.
+**`notebooks/kaggle/`** keeps one folder per Kaggle GPU notebook, holding the copy of every session that produced
+results, downloaded with its outputs. Each is named like its export zip and its log folder
+`data/results/kaggle/<export>/`: e.g. `dl-m4/` has `m4_smollm.ipynb`, `m4_smollm_s4.ipynb`, `m4_llama.ipynb` (one per
+`PART`), `dl-run-all/` has `run_all.ipynb` and the resumed `run_all_v2.ipynb`. To run one again, upload it to Kaggle
+with the inputs named in its first cell.
 
 | Kaggle notebook | Produced | Imported into |
 |---|---|---|
