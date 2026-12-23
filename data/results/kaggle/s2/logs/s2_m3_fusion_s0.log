@@ -1,0 +1,42 @@
+$ python -m src.evaluation.score /tmp/s2/s2_m3_fusion_s0/m3_fusion_deberta-v3-base_olmo2_1b_s0 data/results/s2_m3_fusion_s0/test_A --scenario S1 --part test_A --store /tmp/dl/data/processed/logprob/olmo2_1b --atol 1e-4
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 5436.63it/s]
+{
+  "checkpoint": "m3_fusion_deberta-v3-base_olmo2_1b_s0",
+  "scenario": "S1",
+  "part": "test_A",
+  "fold": null,
+  "calibration": {
+    "softmax": 0.006686114240437746,
+    "target_fpr": 0.01,
+    "knn": 0.0
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0,
+    "knn": 0.0
+  },
+  "atol": 0.0001,
+  "results_all": [
+    {
+      "method": "softmax",
+      "part": "test_A",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9985019312475859,
+      "tpr": 0.9942062572421785,
+      "fpr": 0.008666666666666666
+    },
+    {
+      "method": "knn",
+      "part": "test_A",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9920475086906141,
+      "tpr": 0.9860950173812283,
+      "fpr": 0.002
+    }
+  ]
+}

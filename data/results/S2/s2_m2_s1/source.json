@@ -1,0 +1,4 @@
+{
+ "s3_job": "s3_m2_s1_all",
+ "checkpoint": "/kaggle/input/datasets/doanvancuong/output-dl-run-all-v1/checkpoints/s3_m2_s1_all/S3/m2_logprob_cnn_olmo2_1b_s1/all"
+}

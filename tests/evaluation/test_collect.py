@@ -69,6 +69,12 @@ def test_collect_places_files_and_reports_checks(tmp_path):
                                             "S4/s4_m2_s0_p0/replay_p0.json": "{}"}), root)
     assert (root / "data/results/S4C/s4c_m2_s0_p1/S4C_m2_s0.json").exists()
     assert s4[2]["s3_runs_without_replay"] == ["s4c_m2_s0_p1"]
+    s2 = collect(_zip(tmp_path / "s2.zip", {
+        "S2/s2_m2_s1/source.json": '{"s3_job": "s3_m2_s1_all"}', "S2/s2_m2_s1/test_A/score.json": "{}",
+        "S2/s2_m4_s0/S3_m4_lora_SmolLM2-1.7B_s0.json": "{}", "S2/s2_m4_s0/test_A/score.json": "{}",   # replay missing
+        "S2/s2_m3_text_s1/S3_m3_text_deberta-v3-base_s1.json": "{}", "S2/s2_m3_text_s1/replay_all.json": "{}"}), root)
+    assert (root / "data/results/S2/s2_m2_s1/test_A/score.json").exists()
+    assert s2[2]["s3_runs_without_replay"] == ["s2_m4_s0"] and s2[2]["test_C_tau"] == []
     tfia = _zip(tmp_path / "tfia_embed.zip", {"tfia/m3_text_s0.npz": b"npz",
                                               "tfia/jobs.csv": "checkpoint,status\nm3_text_s0,OK\nm3_text_s1,FAIL x\n"})
     assert collect(tfia, root)[2]["jobs_not_ok"] == [["m3_text_s1", "FAIL x"]]

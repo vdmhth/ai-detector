@@ -1,0 +1,58 @@
+{
+  "checkpoint": "m3_text_deberta-v3-base_s0",
+  "scenario": "S1",
+  "part": "test_A",
+  "fold": null,
+  "calibration": {
+    "softmax": 0.006145056802779436,
+    "target_fpr": 0.01,
+    "knn": 0.0
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0,
+    "knn": 0.0
+  },
+  "atol": 0.0001,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "test_A",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9978132483584395,
+      "tpr": 0.9930475086906141,
+      "fpr": 0.007333333333333333
+    },
+    {
+      "method": "softmax",
+      "part": "test_A",
+      "family": "daigt_ai",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9978132483584395,
+      "tpr": 0.9930475086906141,
+      "fpr": 0.007333333333333333
+    },
+    {
+      "method": "knn",
+      "part": "test_A",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9933236770954036,
+      "tpr": 0.9866743916570104,
+      "fpr": 0.0013333333333333333
+    },
+    {
+      "method": "knn",
+      "part": "test_A",
+      "family": "daigt_ai",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9933236770954036,
+      "tpr": 0.9866743916570104,
+      "fpr": 0.0013333333333333333
+    }
+  ]
+}

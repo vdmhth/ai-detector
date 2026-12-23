@@ -3,7 +3,8 @@ import pandas as pd
 import pytest
 
 from src.evaluation.metrics import difference_ci, tpr_ci, verdict
-from src.evaluation.report import drop_difference, h1b_pairs, h1b_report, s1_exports, s1_report, s1_test_c
+from src.evaluation.report import (drop_difference, h1b_pairs, h1b_report, s1_exports, s1_report, s1_test_c,
+                                   s2_runs)
 
 
 def test_tpr_ci_and_prompt_balanced_mean():
@@ -176,3 +177,39 @@ def test_s1_exports_and_test_c_loaders(tmp_path):
     w_runs, w_taus = s1_test_c(tmp_path, "test_W")
     assert list(w_runs) == ["m3_text", "m3_text_knn"] and len(w_runs["m3_text"]) == 1      # only seed 1 has test_W
     assert sorted(w_runs["m3_text"][0][0]["part"].unique()) == ["test_B", "test_W"] and "tau_test_W" in w_taus
+
+
+def _s3_run(folder, model, tau, tpr):
+    """An S3 fold `all` result JSON (only the fields s2_runs reads)."""
+    import json
+    folder.mkdir(parents=True, exist_ok=True)
+    results = [{"fold": "all", "part": "test", "family": "all", "tpr": tpr, "fpr": 0.01}]
+    (folder / f"S3_{model}.json").write_text(json.dumps({"model": model, "tau": {"all": tau}, "results": results}))
+
+
+def _s2_job(folder, calibration, knn=False):
+    """An S2 job's Test A scores like src.evaluation.score writes them."""
+    import json
+    d = folder / "test_A"
+    d.mkdir(parents=True)
+    pd.DataFrame({"part": "test_A", "id": ["a", "h"], "family": ["daigt_ai", "human"], "y": [1, 0], "score": [0.9, 0.1],
+                  **({"knn_score": [0.7, 0.0]} if knn else {})}).to_parquet(d / "scores.parquet", index=False)
+    (d / "score.json").write_text(json.dumps({"calibration": calibration}))
+
+
+def test_s2_runs_reads_kept_and_retrained_jobs(tmp_path):
+    s2, s3 = tmp_path / "S2", tmp_path / "S3"
+    _s3_run(s3 / "s3_m2_s0_all", "m2_logprob_cnn_olmo2_1b_s0", 0.5, 0.9)                  # kept checkpoint
+    _s2_job(s2 / "s2_m2_s0", {"softmax": 0.5, "target_fpr": 0.01})
+    _s2_job(s2 / "s2_m3_text_s1", {"softmax": 0.2, "knn": 0.0, "target_fpr": 0.01}, knn=True)   # retrained
+    for model, tau in (("m3_text_deberta-v3-base_s1", 0.2), ("m3_text_deberta-v3-base_knn_s1", 0.0)):
+        _s3_run(s3 / "s3_m3_text_s1_all", model, tau, 0.99)
+        _s3_run(s2 / "s2_m3_text_s1", model, tau, 0.98)
+    runs, taus = s2_runs(s2, s3)
+    assert {m: len(r) for m, r in runs.items()} == {"m2_logprob_cnn": 1, "m3_text": 1, "m3_text_knn": 1}
+    rows, tau = runs["m3_text_knn"][0]
+    assert tau == 0.0 and rows["score"].tolist() == [0.7, 0.0]
+    t = taus.set_index("model")
+    assert not t.loc["m2_logprob_cnn", "retrained"] and t.loc["m2_logprob_cnn", "tpr_S3_test"] == 0.9
+    assert t.loc["m3_text", "retrained"] and t.loc["m3_text", "tpr_S3_test"] == 0.98       # the retrained run's own
+    assert (taus["tau_S2"] == taus["tau_S3_run"]).all() and (taus["tau_S3_run"] == taus["tau_S3_collected"]).all()
