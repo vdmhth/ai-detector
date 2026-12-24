@@ -1,0 +1,11 @@
+model,fold,k,n_ai,nn_ai_heldout,nn_ai_humans
+m3_fusion_knn,gemma4_e4b,5,600,0.99833333,0.002
+m3_fusion_knn,gpt_oss_20b,5,597,0.99832493,0.002
+m3_fusion_knn,llama_8b,1,600,0.70166665,0.00066666666
+m3_fusion_knn,mistral_8b,1,593,0.99325466,0.0013333333
+m3_fusion_knn,qwen_9b,1,597,0.99832493,0.0013333333
+m3_text_knn,gemma4_e4b,1,600,0.9916667,0.0
+m3_text_knn,gpt_oss_20b,50,597,1.0,0.0
+m3_text_knn,llama_8b,1,600,0.6016667,0.00066666666
+m3_text_knn,mistral_8b,1,593,0.99325466,0.00066666666
+m3_text_knn,qwen_9b,50,597,1.0,0.0

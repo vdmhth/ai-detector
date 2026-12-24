@@ -28,6 +28,13 @@ def top_k(queries, index, index_y, k, chunk=4096):
     return np.concatenate(sims), np.concatenate(labels).astype(np.float32)
 
 
+def nearest_neighbour(arrays, part="test"):
+    """Per family of `part`: share of essays whose nearest index row is AI (the 1-NN TPR, or FPR for humans)."""
+    frame, z = _part(arrays, part)
+    _, labels = top_k(z, np.asarray(arrays["index"], np.float32), np.asarray(arrays["index_y"]), 1)
+    return (frame.assign(nn_ai=labels[:, 0]).groupby("family")["nn_ai"].agg(n="size", nn_ai="mean").reset_index())
+
+
 def scores(base, queries, support_z, k, prior_ai):
     """kNN AI score of `queries` from their stored top K (`base`) plus the AI rows `support_z`."""
     sims, labels = base
