@@ -132,7 +132,7 @@ deep-learning-project/
 │   │   │                         are drawn by report_figures)
 │   │   ├── report_thresholds.ipynb   val-5% / oracle thresholds, FPR per prompt and grade → thresholds_report_*.csv
 │   │   ├── tfia_s1.ipynb         TFIA on DeepSeek (H1d) → S1_report_tfia.csv
-│   │   ├── tfia_s3.ipynb         TFIA on the S3 held-out family → S3_report_tfia.csv
+│   │   ├── tfia_s3.ipynb         TFIA on the S3 held-out family, nearest neighbours → S3_report_tfia.csv, S3_report_knn_neighbours.csv
 │   │   └── report_figures.ipynb  report figures → data/results/figures/
 │   ├── kaggle/<notebook>/        GPU notebooks as run on Kaggle, with outputs (table below)
 │   └── generation/generate_vllm_offline.ipynb   record of the generation notebook (code in a separate project)

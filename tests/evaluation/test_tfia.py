@@ -2,12 +2,23 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.evaluation.tfia import scores, tfia_checkpoint, tfia_summary, top_k
+from src.evaluation.tfia import nearest_neighbour, scores, tfia_checkpoint, tfia_summary, top_k
 from src.models.deberta import knn_scores
 
 
 def _unit(x):
     return (x / np.linalg.norm(x, axis=1, keepdims=True)).astype(np.float32)
+
+
+def test_nearest_neighbour_shares_per_family():
+    index = _unit(np.array([[1, 0], [0, 1]], dtype=float))                 # row 0 human, row 1 AI
+    test = _unit(np.array([[0.1, 1], [1, 0.2], [0.2, 1], [1, 0.1]], dtype=float))
+    arrays = {"index": index, "index_y": np.array([0, 1]), "test/z": test,
+              "test/table": np.array(["ai", "ai", "ai", "human"]), "test/id": np.array(["a", "b", "c", "h"]),
+              "test/family": np.array(["llama_8b", "llama_8b", "qwen_9b", "human"]), "test/y": np.array([1, 1, 1, 0])}
+    out = nearest_neighbour(arrays).set_index("family")
+    assert out.loc["llama_8b", "nn_ai"] == 0.5 and out.loc["llama_8b", "n"] == 2   # one of two lands next to the human
+    assert out.loc["qwen_9b", "nn_ai"] == 1.0 and out.loc["human", "nn_ai"] == 0.0
 
 
 def test_fast_scores_equal_knn_scores_on_the_extended_index():
