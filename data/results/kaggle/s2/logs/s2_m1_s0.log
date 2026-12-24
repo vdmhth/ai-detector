@@ -1,0 +1,27 @@
+$ python -m src.evaluation.score /tmp/s2/s2_m1_s0/m1_binoculars_olmo2_1b data/results/s2_m1_s0/test_A --scenario S1 --part test_A --store /tmp/dl/data/processed/logprob/olmo2_1b --atol 1e-6
+{
+  "checkpoint": "m1_binoculars_olmo2_1b",
+  "scenario": "S1",
+  "part": "test_A",
+  "fold": null,
+  "calibration": {
+    "softmax": -0.8283702731132507,
+    "target_fpr": 0.01
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0
+  },
+  "atol": 1e-06,
+  "results_all": [
+    {
+      "method": "softmax",
+      "part": "test_A",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9795807261490924,
+      "tpr": 0.891657010428737,
+      "fpr": 0.01
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+ "s3_job": "s3_m0_tfidf_style_s0_all",
+ "checkpoint": "/kaggle/input/datasets/doanvancuong/output-dl-run-all-v1/checkpoints/s3_m0_tfidf_style_s0_all/S3/m0_tfidf_style_logreg_s0/all"
+}

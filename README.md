@@ -34,7 +34,9 @@ rate τ actually gives on the test humans next to it; 95% bootstrap CIs over ess
 
 Also measured: M4 reaches M3 fusion's level (S1 Test B 99.7, S3 LOFO 99.8) with the highest test FPR (1.3–1.5%); a
 Llama backbone does not catch the held-out Llama family better (advantage −1.4 [−2.3, −0.7]); on a held-out prompt
-the lexical M0 flags up to 25% of that prompt's human essays and M4 up to 12% (`report_thresholds`).
+the lexical M0 flags up to 25% of that prompt's human essays and M4 up to 12% (`report_thresholds`). Backward drift
+(S2: trained on the new LLMs, tested on DAIGT AI): M2 / M3 / M4 still catch 98.5–99.4% and M0 TF-IDF 86.5% (vs 57.3
+forward), so drift is mostly one-way except for the stylometric M0 (≈ 43 points both ways) (`report_s2`).
 
 Numbers: `data/results/*_report_*.csv`. Figures: `data/results/figures/`. Notebooks with their outputs (readable on
 GitHub): `notebooks/models/`.
@@ -125,6 +127,9 @@ deep-learning-project/
 │   │   ├── report_s3.ipynb       S3: LOFO, unseen generators, H2a, M4 family overlap → S3_report_*.csv
 │   │   ├── report_s4.ipynb       S4 / S4C: H2c, by task type → S4_report_*.csv
 │   │   ├── report_s5.ipynb       S5: H2d against S3 / S4 on the same essays → S5_report_*.csv
+│   │   ├── report_s2.ipynb       S2: backward drift (S3 fold `all` models on S1 Test A) → S2_report.csv
+│   │   │                         (working figure s2_backward; report figures s2_backward_drift / s2_forward_backward
+│   │   │                         are drawn by report_figures)
 │   │   ├── report_thresholds.ipynb   val-5% / oracle thresholds, FPR per prompt and grade → thresholds_report_*.csv
 │   │   ├── tfia_s1.ipynb         TFIA on DeepSeek (H1d) → S1_report_tfia.csv
 │   │   ├── tfia_s3.ipynb         TFIA on the S3 held-out family → S3_report_tfia.csv
@@ -158,14 +163,17 @@ deep-learning-project/
         ├── S1_supcon/<checkpoint>/   SupCon runs, same layout
         ├── S3|S4|S4C|S5/<job>/   one model, seed and fold: <S>_<model>.json (metrics, τ per fold),
         │                         scores/<S>_<model>.parquet, run.json, replay_<fold>.json
+        ├── S2/<job>/             S1 Test A scored by an S3 fold `all` model: test_A/ (score.json + scores.parquet)
+        │                         and source.json (kept checkpoint) or the retrained S3 run with its replay
         ├── tfia/, tfia_s3/       TFIA: K and kNN index per checkpoint (*.json); embeddings *.npz not versioned
         ├── kaggle/<export>/      one Kaggle session: jobs.csv (status per job), jobs_done.json, logs/<job>.log
-        ├── S1_report_*.csv, S3_report_*.csv, S4_report_*.csv, S5_report_*.csv, thresholds_report_*.csv
+        ├── S1_report_*.csv, S2_report.csv, S3_report_*.csv, S4_report_*.csv, S5_report_*.csv, thresholds_report_*.csv
         │                         report tables (the source of every number in the report)
         ├── S1_tfia_*rows.csv, S3_tfia_rows.csv   TFIA per draw
         ├── figures/              report figures (PNG, 300 dpi)
-        └── S3_m0_tfidf_logreg.json, S3_m1_binoculars_olmo2_1b.json, scores/
-                                  first S3 runs of M0 / M1 in the old one-file layout; superseded by S3/<job>/
+        ├── S3_m0_tfidf_logreg.json, S3_m1_binoculars_olmo2_1b.json, scores/
+        │                         first S3 runs of M0 / M1 in the old one-file layout; superseded by S3/<job>/
+        └── old_paths.md          where each file of the old layout is now
 ```
 
 ### Kaggle GPU notebooks (`notebooks/kaggle/`)
@@ -186,6 +194,7 @@ Kaggle with the inputs named in its first cell.
 | `dl-s4/`: `s4` | S4 and S4C, M0–M3 | `S4/`, `S4C/` |
 | `dl-m4/`: `m4_smollm`, `m4_smollm_s4`, `m4_llama` | M4 on S1 / S3 / S4 / S4C; Llama-1B backbone on S1 / S3 | `S1/`, `S3/`, `S4/`, `S4C/` |
 | `dl-s5/`: `s5` | S5, M0–M3, seed 0 | `S5/` |
+| `dl-s2/`: `s2` | S2: S3 fold `all` models (9 kept, 10 retrained) on S1 Test A | `S2/` |
 
 ## Installation
 

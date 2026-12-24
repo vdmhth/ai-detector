@@ -3,7 +3,7 @@
 python -m src.evaluation.collect ZIP [--root .]
 
 Destinations by top folder in the zip:
-  S3/ S4/ S4C/ S5/<job>/        -> data/results/<scenario>/<job>/
+  S2/ S3/ S4/ S4C/ S5/<job>/    -> data/results/<scenario>/<job>/
   S1/<run>/                     -> data/results/S1/<checkpoint>/ (S1_supcon/ for SupCon runs), as an S1 export
   test_C/ test_W/<checkpoint>/  -> data/results/S1/<checkpoint>/<part>/
   tfia/ tfia_s3/                -> data/results/<folder>/
@@ -21,7 +21,8 @@ from pathlib import Path, PurePosixPath
 import pandas as pd
 
 JOIN = ["part", "table", "id"]
-FOLD_SCENARIOS = ("S3", "S4", "S4C", "S5")
+FOLD_SCENARIOS = ("S2", "S3", "S4", "S4C", "S5")
+RUN_PREFIX = {"S2": "S3"}                            # S2 jobs retrain S3 fold `all`
 
 
 def _s1_export(members):
@@ -93,7 +94,7 @@ def checks(files, root="."):
     for path in files:
         scenario = path.parent.parent.name
         if (scenario in FOLD_SCENARIOS and path.parent.parent.parent == root / "data/results"
-                and re.fullmatch(rf"{scenario}_.+\.json", path.name)):
+                and re.fullmatch(rf"{RUN_PREFIX.get(scenario, scenario)}_.+\.json", path.name)):
             if not any(p.parent == path.parent and p.name.startswith("replay_") and files[p] for p in files):
                 out["s3_runs_without_replay"].append(path.parent.name)
         if path.name == "score.json" and path.parent.name in ("test_C", "test_W"):

@@ -1,0 +1,58 @@
+{
+  "checkpoint": "all",
+  "scenario": "S1",
+  "part": "test_A",
+  "fold": null,
+  "calibration": {
+    "softmax": 0.006795278284698725,
+    "target_fpr": 0.01,
+    "knn": 0.0
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0,
+    "knn": 0.0
+  },
+  "atol": 0.0001,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "test_A",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9972213209733488,
+      "tpr": 0.9942062572421785,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "method": "softmax",
+      "part": "test_A",
+      "family": "daigt_ai",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9972213209733488,
+      "tpr": 0.9942062572421785,
+      "fpr": 0.006666666666666667
+    },
+    {
+      "method": "knn",
+      "part": "test_A",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9923808420239475,
+      "tpr": 0.9860950173812283,
+      "fpr": 0.0013333333333333333
+    },
+    {
+      "method": "knn",
+      "part": "test_A",
+      "family": "daigt_ai",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9923808420239475,
+      "tpr": 0.9860950173812283,
+      "fpr": 0.0013333333333333333
+    }
+  ]
+}

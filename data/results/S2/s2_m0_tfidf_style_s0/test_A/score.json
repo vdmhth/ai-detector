@@ -1,0 +1,36 @@
+{
+  "checkpoint": "m0_tfidf_style_logreg_s0",
+  "scenario": "S1",
+  "part": "test_A",
+  "fold": null,
+  "calibration": {
+    "softmax": 0.3482909451609217,
+    "target_fpr": 0.01
+  },
+  "replay_max_abs_change": {
+    "softmax": 0.0
+  },
+  "atol": 1e-06,
+  "results": [
+    {
+      "method": "softmax",
+      "part": "test_A",
+      "family": "all",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9527806102742371,
+      "tpr": 0.6761297798377752,
+      "fpr": 0.01
+    },
+    {
+      "method": "softmax",
+      "part": "test_A",
+      "family": "daigt_ai",
+      "n_ai": 1726,
+      "n_human": 1500,
+      "auroc": 0.9527806102742371,
+      "tpr": 0.6761297798377752,
+      "fpr": 0.01
+    }
+  ]
+}

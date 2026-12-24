@@ -64,6 +64,29 @@ def s1_test_c(folder, part="test_C"):
     return runs, pd.DataFrame(taus)
 
 
+def s2_runs(s2_dir, s3_dir):
+    """S2 jobs (Test A scored with an S3 fold `all` model) -> ({model: [(Test A rows, tau)]}, one row per job and
+    method with the thresholds and the S3 test TPR / FPR of that model)."""
+    runs, rows = defaultdict(list), []
+    for job in sorted(p for p in Path(s2_dir).iterdir() if (p / "test_A" / "score.json").exists()):
+        tau_s2 = json.loads((job / "test_A" / "score.json").read_text(encoding="utf-8"))["calibration"]
+        scores = pd.read_parquet(job / "test_A" / "scores.parquet")
+        s3_job = Path(s3_dir) / f"s3_{job.name[3:]}_all"
+        own = sorted(job.glob("S3_*.json"))
+        for path in own or sorted(s3_job.glob("S3_*.json")):
+            run = json.loads(path.read_text(encoding="utf-8"))
+            method, column = METHODS[1] if "_knn" in run["model"] else METHODS[0]
+            model = _model_name(run["model"])
+            test = next(r for r in run["results"] if (r["fold"], r["part"], r["family"]) == ("all", "test", "all"))
+            runs[model].append((scores[["part", "id", "family", "y", column]].rename(columns={column: "score"}),
+                                tau_s2[method]))
+            s3_tau = json.loads((s3_job / path.name).read_text(encoding="utf-8"))["tau"]["all"]
+            rows.append({"job": job.name, "model": model, "retrained": bool(own), "tau_S2": tau_s2[method],
+                         "tau_S3_run": run["tau"]["all"], "tau_S3_collected": s3_tau,
+                         "tpr_S3_test": test["tpr"], "fpr_S3_test": test["fpr"]})
+    return runs, pd.DataFrame(rows)
+
+
 def s1_meta(s1_dir="data/processed/s1"):
     """Prompt and off-topic flag per (part, id), also for the typo copies."""
     meta = pd.concat([pd.read_parquet(f"{s1_dir}/{part}.parquet", columns=["id", "prompt", "off_topic"]).assign(part=part)
